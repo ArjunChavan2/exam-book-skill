@@ -1,0 +1,541 @@
+{
+ "items": [
+  {
+   "k": "h",
+   "t": "## Drills"
+  },
+  {
+   "k": "n",
+   "q": "x̄ ∈ R². \\(\\phi(\\bar{x}) = [x_1, x_2, x_1 + x_2, 2x_1, x_1x_2]^T\\), separator \\(\\bar{\\theta}^* = [2, -1, 1, -1, 0]^T\\). Collapse \\(\\bar{\\theta}^* \\cdot \\phi(\\bar{x})\\) into \\(\\bar{\\theta} \\cdot \\bar{x}\\). Give θ̄.",
+   "f": [
+    {
+     "l": "θ1",
+     "a": 1.0
+    },
+    {
+     "l": "θ2",
+     "a": 0.0
+    }
+   ],
+   "why": "\\(\\bar{\\theta}^* \\cdot \\phi = 2x_1 - x_2 + (x_1 + x_2) - 2x_1 + 0 = x_1\\). So \\(\\bar{\\theta} = [1, 0]^T\\).",
+   "hints": [
+    "Expand the dot product. Start by writing each weight next to its feature: \\(2 \\cdot x_1\\), \\(-1 \\cdot x_2\\), and so on. No collecting yet.",
+    "$$\\bar{\\theta}^* \\cdot \\phi(\\bar{x}) = 2x_1 - 1 \\cdot x_2 + 1 \\cdot (x_1 + x_2) - 1 \\cdot (2x_1) + 0 \\cdot x_1x_2$$ Now group the x1 terms and the x2 terms.",
+    "x1 terms: \\(2x_1 + x_1 - 2x_1\\). x2 terms: \\(-x_2 + x_2\\). So \\(\\bar{\\theta} = [\\ ?,\\ ?]^T\\)."
+   ],
+   "steps": "Collapse the dot product term by term because every feature is linear except x1x2, which has weight 0.\n\n1. Write each weight times its feature: \\(2x_1\\), \\(-x_2\\), \\(1 \\cdot (x_1 + x_2)\\), \\(-1 \\cdot 2x_1\\), \\(0 \\cdot x_1x_2\\).\n2. Expand the third term: \\(x_1 + x_2\\).\n3. Expand the fourth term: \\(-2x_1\\).\n4. The fifth term is 0.\n5. Collect x1: \\(2 + 1 - 2 = 1\\), so \\(1 \\cdot x_1\\).\n6. Collect x2: \\(-1 + 1 = 0\\), so \\(0 \\cdot x_2\\).\n7. So \\(\\bar{\\theta}^* \\cdot \\phi(\\bar{x}) = 1 \\cdot x_1 + 0 \\cdot x_2 = \\bar{\\theta} \\cdot \\bar{x}\\).\n\n**Answer:** θ1 = 1, θ2 = 0."
+  },
+  {
+   "k": "n",
+   "q": "K valid with map φ, c ≥ 0, \\(K_1(\\bar{x},\\bar{z}) = 8c^2 K(\\bar{x},\\bar{z})\\). Then \\(\\phi_1(\\bar{x}) = k \\cdot c \\cdot \\phi(\\bar{x})\\). Find k.",
+   "f": [
+    {
+     "l": "k",
+     "a": 2.8284271247461903
+    }
+   ],
+   "why": "\\(\\sqrt{8c^2} = \\sqrt{8}\\, c = 2\\sqrt{2}\\, c \\approx 2.8284\\) (c ≥ 0, so no |c|).",
+   "hints": [
+    "Scaling a kernel by a means scaling the map by \\(\\sqrt{a}\\). Start by writing \\(a = 8c^2\\).",
+    "$$\\phi_1(\\bar{x}) = \\sqrt{8c^2}\\, \\phi(\\bar{x})$$ Split the root into \\(\\sqrt{8} \\cdot \\sqrt{c^2}\\). Use c ≥ 0.",
+    "\\(\\sqrt{c^2} = c\\), so \\(\\phi_1 = \\sqrt{8}\\, c\\, \\phi\\). \\(k = \\sqrt{8} = 2\\sqrt{2} \\approx\\ ?\\)"
+   ],
+   "steps": "Use the scaling rule: if \\(K_1 = aK\\) with a ≥ 0, then \\(\\phi_1 = \\sqrt{a}\\, \\phi\\).\n\n1. Here \\(a = 8c^2\\), which is ≥ 0.\n2. \\(\\phi_1(\\bar{x}) = \\sqrt{8c^2}\\, \\phi(\\bar{x})\\).\n3. \\(\\sqrt{8c^2} = \\sqrt{8} \\cdot \\sqrt{c^2}\\).\n4. c ≥ 0, so \\(\\sqrt{c^2} = c\\) (no |c|).\n5. \\(\\sqrt{8} = \\sqrt{4 \\cdot 2} = 2\\sqrt{2}\\).\n6. \\(2\\sqrt{2} \\approx 2 \\times 1.4142 = 2.8284\\).\n7. Check: \\(\\phi_1 \\cdot \\phi_1 = (2\\sqrt{2}\\, c)^2\\, \\phi \\cdot \\phi = 8c^2 K\\).\n\n**Answer:** k = \\(2\\sqrt{2}\\) ≈ 2.83."
+  },
+  {
+   "k": "n",
+   "q": "Evaluate \\(K(\\bar{x},\\bar{z}) = (1 + \\bar{x} \\cdot \\bar{z})^3\\) at x̄ = (1, −1), z̄ = (2, 1).",
+   "f": [
+    {
+     "l": "K",
+     "a": 8.0
+    }
+   ],
+   "why": "\\(\\bar{x} \\cdot \\bar{z} = 2 - 1 = 1\\), so \\(K = 2^3 = 8\\).",
+   "hints": [
+    "This is plugging into a polynomial kernel. Start with the dot product \\(\\bar{x} \\cdot \\bar{z}\\).",
+    "$$\\bar{x} \\cdot \\bar{z} = 1 \\cdot 2 + (-1) \\cdot 1$$ then \\(K = (1 + \\bar{x} \\cdot \\bar{z})^3\\).",
+    "\\(\\bar{x} \\cdot \\bar{z} = 1\\), so \\(K = (1 + 1)^3 = 2^3 = \\ ?\\)"
+   ],
+   "steps": "Evaluate the kernel directly: dot product, add 1, cube.\n\n1. \\(\\bar{x} \\cdot \\bar{z} = 1 \\cdot 2 + (-1) \\cdot 1\\).\n2. \\(= 2 - 1 = 1\\).\n3. \\(1 + \\bar{x} \\cdot \\bar{z} = 1 + 1 = 2\\).\n4. \\(K = 2^3 = 8\\).\n\n**Answer:** K = 8."
+  },
+  {
+   "k": "n",
+   "q": "\\(K(\\bar{x},\\bar{z}) = (\\bar{x} \\cdot \\bar{z})^2\\). Build the 2×2 Gram matrix for points (1,0) and (1,1), then give its determinant.",
+   "f": [
+    {
+     "l": "det G",
+     "a": 3.0000000000000004
+    }
+   ],
+   "why": "\\(G = \\begin{bmatrix} 1 & 1 \\\\ 1 & 4 \\end{bmatrix}\\), \\(\\det G = 4 - 1 = 3 > 0\\) and diagonal ≥ 0, so PSD as expected for a valid kernel.",
+   "hints": [
+    "A Gram matrix holds the kernel of every pair of points. Start with entry \\(G_{11} = K(\\bar{x}^{(1)}, \\bar{x}^{(1)})\\) for (1,0) with itself.",
+    "$$G = \\begin{bmatrix} ((1,0)\\cdot(1,0))^2 & ((1,0)\\cdot(1,1))^2 \\\\ ((1,1)\\cdot(1,0))^2 & ((1,1)\\cdot(1,1))^2 \\end{bmatrix}$$ Then \\(\\det G = G_{11}G_{22} - G_{12}G_{21}\\).",
+    "\\(G = \\begin{bmatrix} 1 & 1 \\\\ 1 & 4 \\end{bmatrix}\\), so \\(\\det G = 1 \\cdot 4 - 1 \\cdot 1 = \\ ?\\)"
+   ],
+   "steps": "Build the Gram matrix entry by entry with \\(G_{ij} = (\\bar{x}^{(i)} \\cdot \\bar{x}^{(j)})^2\\), then take the 2×2 determinant.\n\n1. \\(G_{11}\\): \\((1,0) \\cdot (1,0) = 1\\), squared is 1.\n2. \\(G_{12}\\): \\((1,0) \\cdot (1,1) = 1\\), squared is 1.\n3. \\(G_{21} = G_{12} = 1\\) (kernels are symmetric).\n4. \\(G_{22}\\): \\((1,1) \\cdot (1,1) = 2\\), squared is 4.\n5. \\(G = \\begin{bmatrix} 1 & 1 \\\\ 1 & 4 \\end{bmatrix}\\).\n6. \\(\\det G = 1 \\cdot 4 - 1 \\cdot 1 = 4 - 1 = 3\\).\n7. Det > 0 and diagonal ≥ 0, so G is PSD, as a valid kernel requires.\n\n**Answer:** det G = 3."
+  },
+  {
+   "k": "n",
+   "q": "\\(\\phi(\\bar{x}) = [2x_1^2, 2x_2^2, 2\\sqrt{2}\\, x_1x_2]^T\\). Write \\(K(\\bar{x},\\bar{z}) = C \\cdot (\\bar{x} \\cdot \\bar{z})^p\\). Give C and p.",
+   "f": [
+    {
+     "l": "C",
+     "a": 4
+    },
+    {
+     "l": "p",
+     "a": 2
+    }
+   ],
+   "why": "\\(K = 4x_1^2z_1^2 + 4x_2^2z_2^2 + 8x_1x_2z_1z_2 = 4(x_1z_1 + x_2z_2)^2 = 4(\\bar{x} \\cdot \\bar{z})^2\\). C = 4, p = 2.",
+   "hints": [
+    "The kernel is \\(\\phi(\\bar{x}) \\cdot \\phi(\\bar{z})\\). Start by multiplying the first entries: \\(2x_1^2 \\cdot 2z_1^2\\).",
+    "$$K = 2x_1^2 \\cdot 2z_1^2 + 2x_2^2 \\cdot 2z_2^2 + 2\\sqrt{2}\\, x_1x_2 \\cdot 2\\sqrt{2}\\, z_1z_2$$ Factor out the common constant and compare the bracket with \\((a + b)^2 = a^2 + b^2 + 2ab\\).",
+    "\\(K = 4x_1^2z_1^2 + 4x_2^2z_2^2 + 8x_1x_2z_1z_2 = 4\\left[(x_1z_1)^2 + (x_2z_2)^2 + 2(x_1z_1)(x_2z_2)\\right]\\). That bracket is \\((\\bar{x} \\cdot \\bar{z})^{?}\\)."
+   ],
+   "steps": "Compute \\(K = \\sum_j \\phi_j(\\bar{x})\\, \\phi_j(\\bar{z})\\), then factor into a closed form.\n\n1. First entries: \\(2x_1^2 \\cdot 2z_1^2 = 4x_1^2z_1^2\\).\n2. Second entries: \\(2x_2^2 \\cdot 2z_2^2 = 4x_2^2z_2^2\\).\n3. Third entries: \\(2\\sqrt{2} \\cdot 2\\sqrt{2} = 4 \\cdot 2 = 8\\), so \\(8x_1x_2z_1z_2\\).\n4. Sum: \\(K = 4x_1^2z_1^2 + 4x_2^2z_2^2 + 8x_1x_2z_1z_2\\).\n5. Factor out 4: \\(K = 4\\left[x_1^2z_1^2 + x_2^2z_2^2 + 2x_1z_1x_2z_2\\right]\\).\n6. Let \\(a = x_1z_1\\), \\(b = x_2z_2\\). The bracket is \\(a^2 + b^2 + 2ab = (a + b)^2\\).\n7. \\(a + b = \\bar{x} \\cdot \\bar{z}\\), so \\(K = 4(\\bar{x} \\cdot \\bar{z})^2\\).\n\n**Answer:** C = 4, p = 2."
+  },
+  {
+   "k": "h",
+   "t": "## Traps"
+  },
+  {
+   "k": "m",
+   "q": "If the perceptron converges in φ-space, it must converge in the original space.",
+   "o": [
+    "True",
+    "False"
+   ],
+   "a": 1,
+   "why": "False. Only if θ̄* puts zero weight on every nonlinear feature. XOR is separable with an x1x2 feature but not in R².",
+   "hints": [
+    "This is a True/False about separability. Start by asking: what if the separator in φ-space uses a nonlinear feature like x1x2?",
+    "Check the claim against a known counterexample. Think of XOR: points (1,1), (−1,−1) labeled +, and (1,−1), (−1,1) labeled −. Is it separable using the feature x1x2? Is it separable by a line in R²?",
+    "With x1x2 the sign of \\(x_1x_2\\) separates XOR, so the perceptron converges in φ-space. No line separates XOR in R². So the claim is T or F?"
+   ],
+   "steps": "Test the claim with a counterexample.\n\n1. The perceptron converges if and only if the data are linearly separable in the space it runs in.\n2. Take XOR: (1,1) and (−1,−1) are +, (1,−1) and (−1,1) are −.\n3. With \\(\\phi(\\bar{x}) = [x_1, x_2, x_1x_2]^T\\), \\(\\bar{\\theta}^* = [0, 0, 1]^T\\) gives \\(\\bar{\\theta}^* \\cdot \\phi = x_1x_2\\): positive on + points, negative on − points. So it converges in φ-space.\n4. In R², no line separates XOR, so the perceptron does not converge there.\n5. The claim only holds when θ̄* puts zero weight on every nonlinear feature.\n\n**Answer:** False.\n- True is wrong: XOR converges in φ-space but not in R²."
+  },
+  {
+   "k": "m",
+   "q": "\\(K(\\bar{u},\\bar{v}) = -\\bar{u} \\cdot \\bar{v}\\) is a valid kernel.",
+   "o": [
+    "True",
+    "False"
+   ],
+   "a": 1,
+   "why": "False. For x̄ = (1,0) the 1×1 Gram matrix is [−1], not PSD.",
+   "hints": [
+    "A valid kernel must give a PSD Gram matrix for every set of points. Start with the smallest test: one point.",
+    "Pick x̄ = (1, 0). The 1×1 Gram matrix is \\([K(\\bar{x}, \\bar{x})] = [-\\bar{x} \\cdot \\bar{x}]\\). Check whether its single entry is ≥ 0.",
+    "\\(K(\\bar{x}, \\bar{x}) = -(1 \\cdot 1 + 0 \\cdot 0) = -1\\). A 1×1 PSD matrix needs entry ≥ 0. So T or F?"
+   ],
+   "steps": "Test PSD on the simplest Gram matrix.\n\n1. A valid kernel needs \\(K(\\bar{x}, \\bar{x}) = \\phi(\\bar{x}) \\cdot \\phi(\\bar{x}) = \\|\\phi(\\bar{x})\\|^2 \\ge 0\\) for every x̄.\n2. Take x̄ = (1, 0).\n3. \\(K(\\bar{x}, \\bar{x}) = -(\\bar{x} \\cdot \\bar{x}) = -(1 + 0) = -1\\).\n4. The Gram matrix [−1] has a negative eigenvalue, so it is not PSD.\n5. Negative scaling breaks validity; only scaling by a ≥ 0 is allowed.\n\n**Answer:** False.\n- True is wrong: the 1×1 Gram matrix [−1] is not PSD."
+  },
+  {
+   "k": "m",
+   "q": "If K1 and K2 are valid kernels, then \\(K_1 + 3K_2\\) is a valid kernel.",
+   "o": [
+    "True",
+    "False"
+   ],
+   "a": 0,
+   "why": "True. Positive scaling and sums keep validity: stack \\([\\phi_1; \\sqrt{3}\\, \\phi_2]\\).",
+   "hints": [
+    "Use the closure rules for kernels. Start by asking: is 3K2 valid? Then is a sum of two valid kernels valid?",
+    "Scaling: \\(3K_2\\) has map \\(\\sqrt{3}\\, \\phi_2\\). Sum: \\(K_1 + 3K_2\\) has the stacked map \\([\\phi_1; \\sqrt{3}\\, \\phi_2]\\). Check that its dot product gives \\(K_1 + 3K_2\\).",
+    "\\([\\phi_1(\\bar{x}); \\sqrt{3}\\phi_2(\\bar{x})] \\cdot [\\phi_1(\\bar{z}); \\sqrt{3}\\phi_2(\\bar{z})] = K_1 + 3K_2\\). An explicit map exists, so T or F?"
+   ],
+   "steps": "Build an explicit feature map from the closure rules.\n\n1. 3 ≥ 0, so \\(3K_2\\) is valid with map \\(\\sqrt{3}\\, \\phi_2\\).\n2. Stack the maps: \\(\\phi(\\bar{x}) = [\\phi_1(\\bar{x}); \\sqrt{3}\\, \\phi_2(\\bar{x})]\\).\n3. \\(\\phi(\\bar{x}) \\cdot \\phi(\\bar{z}) = \\phi_1(\\bar{x}) \\cdot \\phi_1(\\bar{z}) + 3\\, \\phi_2(\\bar{x}) \\cdot \\phi_2(\\bar{z})\\).\n4. That equals \\(K_1(\\bar{x}, \\bar{z}) + 3K_2(\\bar{x}, \\bar{z})\\).\n5. A kernel with an explicit feature map is valid.\n\n**Answer:** True.\n- False is wrong: positive scaling and sums both keep validity."
+  },
+  {
+   "k": "m",
+   "q": "Removing a feature can turn non-separable data into separable data.",
+   "o": [
+    "True",
+    "False"
+   ],
+   "a": 1,
+   "why": "False. A separator on fewer features, padded with 0, separates the full data, so the full data would already be separable.",
+   "hints": [
+    "Think about the contrapositive. Start by supposing the smaller feature set is separable by some θ̄.",
+    "Take a separator θ̄ on the fewer features. Pad it with 0 for the removed feature. What does the padded θ̄ give on the full feature vector?",
+    "The padded θ̄ gives the same score on every point, so it separates the full data too. Then the full data was already separable. So T or F?"
+   ],
+   "steps": "Show that separable-after-removal implies separable-before.\n\n1. Suppose after removing feature j the data are separable by θ̄.\n2. Build θ̄' on all features: copy θ̄ and put 0 at position j.\n3. For every point, \\(\\bar{\\theta}' \\cdot \\bar{x}_{\\text{full}} = \\bar{\\theta} \\cdot \\bar{x}_{\\text{reduced}} + 0 \\cdot x_j\\).\n4. So θ̄' has the same sign as θ̄ on every point, and it separates the full data.\n5. So the full data were already separable. Removing a feature cannot create separability.\n\n**Answer:** False.\n- True is wrong: any separator on fewer features, padded with 0, already separates the full data."
+  },
+  {
+   "k": "m",
+   "q": "Changing the order in which points are shown can change whether the perceptron converges.",
+   "o": [
+    "True",
+    "False"
+   ],
+   "a": 1,
+   "why": "False. Convergence depends only on separability. Order changes only the final θ̄ and the number of updates.",
+   "hints": [
+    "Recall the perceptron convergence theorem. Start by asking: what is the only condition for convergence?",
+    "The theorem says: converges if and only if the data are linearly separable. Does point order change whether the data are separable?",
+    "Order changes only the final θ̄ and the number of updates. Separability is a property of the data set. So T or F?"
+   ],
+   "steps": "Apply the perceptron convergence theorem.\n\n1. The perceptron converges if and only if the data are linearly separable.\n2. Separability depends only on the set of points and labels, not on their order.\n3. Reordering can change which mistakes happen first, so the final θ̄ and the number of updates can differ.\n4. It cannot change whether the algorithm converges.\n\n**Answer:** False.\n- True is wrong: convergence depends only on separability, which order does not affect."
+  },
+  {
+   "k": "m",
+   "q": "In an RBF SVM, raising γ gives a smoother boundary.",
+   "o": [
+    "True",
+    "False"
+   ],
+   "a": 1,
+   "why": "False. Big γ means narrow local bumps: a wiggly boundary that overfits.",
+   "hints": [
+    "Look at what γ does in \\(K(\\bar{x}, \\bar{z}) = e^{-\\gamma \\|\\bar{x} - \\bar{z}\\|^2}\\). Start by asking: as γ grows, how fast does K drop with distance?",
+    "Big γ makes \\(e^{-\\gamma d^2}\\) fall to 0 quickly, so each support vector affects only a tiny area. Small γ makes each point's influence wide. Which one gives a smooth boundary?",
+    "Narrow bumps around each point give a wiggly boundary that can wrap single points (overfit). So raising γ makes it smoother: T or F?"
+   ],
+   "steps": "Reason about the RBF width.\n\n1. \\(K(\\bar{x}, \\bar{z}) = e^{-\\gamma \\|\\bar{x} - \\bar{z}\\|^2}\\).\n2. Large γ: K drops to near 0 a short distance from each point. Each support vector is a narrow bump.\n3. A sum of narrow bumps gives a wiggly boundary that can fit single points, which means overfitting.\n4. Small γ: wide bumps, so the boundary is smooth.\n5. So raising γ makes the boundary less smooth.\n\n**Answer:** False.\n- True is wrong: big γ gives a more wiggly boundary, small γ gives a smoother one."
+  },
+  {
+   "k": "h",
+   "t": "## Your turn\n\n(a) x̄ ∈ R². \\(\\phi(\\bar{x}) = [x_1, x_2, 2x_1 + x_2, x_1 - 3x_2, x_2^2]^T\\). A zero-training-error separator is \\(\\bar{\\theta}^* = [1, 1, 2, 1, 0]^T\\). Does the perceptron converge in the original space? Give θ̄.\n\n(b) K is valid with map φ, c ≥ 0. Find φ1 for \\(K_1(\\bar{x},\\bar{z}) = \\frac{c^2}{2} K(\\bar{x},\\bar{z})\\).\n\n(c) \\(\\phi(\\bar{x}) = [\\sqrt{2}, 2x_1, 2x_2, \\sqrt{2}\\, x_1^2, \\sqrt{2}\\, x_2^2, 2x_1x_2]^T\\). Find \\(K(\\bar{x},\\bar{z})\\), fully simplified."
+  },
+  {
+   "k": "n",
+   "q": "(a) Collapse \\(\\bar{\\theta}^* \\cdot \\phi(\\bar{x})\\) into \\(\\bar{\\theta} \\cdot \\bar{x}\\). Give θ̄.",
+   "f": [
+    {
+     "l": "θ1",
+     "a": 6.0
+    },
+    {
+     "l": "θ2",
+     "a": 0.0
+    }
+   ],
+   "why": "\\(x_1 + x_2 + 4x_1 + 2x_2 + x_1 - 3x_2 + 0 \\cdot x_2^2 = 6x_1\\). \\(\\bar{\\theta} = [6, 0]^T\\).",
+   "hints": [
+    "Expand the dot product. Start by writing each weight next to its feature: \\(1 \\cdot x_1\\), \\(1 \\cdot x_2\\), \\(2 \\cdot (2x_1 + x_2)\\), and so on.",
+    "$$\\bar{\\theta}^* \\cdot \\phi(\\bar{x}) = x_1 + x_2 + 2(2x_1 + x_2) + 1 \\cdot (x_1 - 3x_2) + 0 \\cdot x_2^2$$ Expand the brackets, then group x1 and x2 terms.",
+    "x1 terms: \\(x_1 + 4x_1 + x_1\\). x2 terms: \\(x_2 + 2x_2 - 3x_2\\). So \\(\\bar{\\theta} = [\\ ?,\\ ?]^T\\)."
+   ],
+   "steps": "Collapse term by term; the only nonlinear feature \\(x_2^2\\) has weight 0.\n\n1. \\(1 \\cdot x_1 = x_1\\).\n2. \\(1 \\cdot x_2 = x_2\\).\n3. \\(2(2x_1 + x_2) = 4x_1 + 2x_2\\).\n4. \\(1 \\cdot (x_1 - 3x_2) = x_1 - 3x_2\\).\n5. \\(0 \\cdot x_2^2 = 0\\).\n6. Collect x1: \\(1 + 4 + 1 = 6\\).\n7. Collect x2: \\(1 + 2 - 3 = 0\\).\n8. So \\(\\bar{\\theta}^* \\cdot \\phi(\\bar{x}) = 6x_1 + 0 \\cdot x_2\\).\n\n**Answer:** θ1 = 6, θ2 = 0."
+  },
+  {
+   "k": "m",
+   "q": "(a) Does the perceptron converge on the original data?",
+   "o": [
+    "Yes",
+    "No",
+    "Cannot tell"
+   ],
+   "a": 0,
+   "why": "Yes. The x2² weight is 0, so \\(\\bar{\\theta} = [6, 0]^T\\) (boundary x1 = 0) separates the data in R². A zero x2 weight is fine. Perceptron converges on separable data.",
+   "hints": [
+    "Use the Part 1 recipe. Start by checking the weight θ̄* puts on the nonlinear feature \\(x_2^2\\).",
+    "The \\(x_2^2\\) weight is the 5th entry of θ̄*. If it is 0, the score equals \\(\\bar{\\theta} \\cdot \\bar{x}\\) with the θ̄ you found in (a). Check each option: Yes needs an explicit separator in R², No needs proof none exists, Cannot tell fits a nonzero nonlinear weight.",
+    "The weight is 0, so \\(\\bar{\\theta} = [6, 0]^T\\) separates the data in R². That rules out No and Cannot tell. Answer starts with Y or N?"
+   ],
+   "steps": "Apply the Part 1 recipe.\n\n1. The 5th entry of θ̄* (weight on \\(x_2^2\\)) is 0.\n2. So \\(\\bar{\\theta}^* \\cdot \\phi(\\bar{x}) = 6x_1 = \\bar{\\theta} \\cdot \\bar{x}\\) with \\(\\bar{\\theta} = [6, 0]^T\\) for every point.\n3. θ̄* has zero training error, so \\(\\bar{\\theta} \\cdot \\bar{x}\\) has the right sign on every point.\n4. So the data are linearly separable in R² (boundary x1 = 0).\n5. The perceptron converges on separable data. A zero x2 weight is fine.\n\n**Answer:** Yes.\n- No is wrong: we found an explicit separator in R².\n- Cannot tell is wrong: that is only for a nonzero weight on a nonlinear feature."
+  },
+  {
+   "k": "n",
+   "q": "(b) \\(\\phi_1(\\bar{x}) = k \\cdot c \\cdot \\phi(\\bar{x})\\). Find k.",
+   "f": [
+    {
+     "l": "k",
+     "a": 0.7071067811865476
+    }
+   ],
+   "why": "\\(\\sqrt{c^2/2} = \\frac{c}{\\sqrt{2}}\\), so \\(k = \\frac{1}{\\sqrt{2}} = \\frac{\\sqrt{2}}{2} \\approx 0.7071\\). Check: \\(\\phi_1 \\cdot \\phi_1 = \\frac{c^2}{2} K\\).",
+   "hints": [
+    "Use the scaling rule \\(\\phi_1 = \\sqrt{a}\\, \\phi\\). Start by writing \\(a = \\frac{c^2}{2}\\).",
+    "$$\\phi_1(\\bar{x}) = \\sqrt{\\frac{c^2}{2}}\\, \\phi(\\bar{x})$$ Split into \\(\\frac{\\sqrt{c^2}}{\\sqrt{2}}\\). Use c ≥ 0.",
+    "\\(\\sqrt{c^2} = c\\), so \\(\\phi_1 = \\frac{1}{\\sqrt{2}}\\, c\\, \\phi\\). \\(k = \\frac{1}{\\sqrt{2}} = \\frac{\\sqrt{2}}{2} \\approx\\ ?\\)"
+   ],
+   "steps": "Use the scaling rule: \\(K_1 = aK\\) with a ≥ 0 gives \\(\\phi_1 = \\sqrt{a}\\, \\phi\\).\n\n1. Here \\(a = \\frac{c^2}{2} \\ge 0\\).\n2. \\(\\phi_1(\\bar{x}) = \\sqrt{\\frac{c^2}{2}}\\, \\phi(\\bar{x})\\).\n3. \\(\\sqrt{\\frac{c^2}{2}} = \\frac{\\sqrt{c^2}}{\\sqrt{2}}\\).\n4. c ≥ 0, so \\(\\sqrt{c^2} = c\\).\n5. So \\(\\phi_1 = \\frac{1}{\\sqrt{2}}\\, c\\, \\phi\\), and \\(k = \\frac{1}{\\sqrt{2}} = \\frac{\\sqrt{2}}{2}\\).\n6. \\(\\frac{1.4142}{2} = 0.7071\\).\n7. Check: \\(\\phi_1 \\cdot \\phi_1 = \\frac{c^2}{2}\\, \\phi \\cdot \\phi = \\frac{c^2}{2} K\\).\n\n**Answer:** k = \\(\\frac{\\sqrt{2}}{2}\\) ≈ 0.71."
+  },
+  {
+   "k": "n",
+   "q": "(c) Spot check: evaluate the entry-by-entry sum \\(\\sum_j \\phi_j(\\bar{x})\\, \\phi_j(\\bar{z})\\) at x̄ = (1,2), z̄ = (3,−1).",
+   "f": [
+    {
+     "l": "K",
+     "a": 8.0
+    }
+   ],
+   "why": "2 + 12 − 8 + 18 + 8 − 24 = 8.",
+   "hints": [
+    "The kernel is the entry-by-entry sum \\(\\sum_j \\phi_j(\\bar{x})\\, \\phi_j(\\bar{z})\\). Start by multiplying the first entries: \\(\\sqrt{2} \\cdot \\sqrt{2} = 2\\).",
+    "$$K = 2 + 4x_1z_1 + 4x_2z_2 + 2x_1^2z_1^2 + 2x_2^2z_2^2 + 4x_1x_2z_1z_2$$ Plug in x1 = 1, x2 = 2, z1 = 3, z2 = −1.",
+    "Terms: \\(2,\\ 12,\\ -8,\\ 18,\\ 8,\\ -24\\). Sum \\(= \\ ?\\)"
+   ],
+   "steps": "Multiply each entry pair, then plug in the point.\n\n1. Products: \\(\\sqrt{2}\\cdot\\sqrt{2} = 2\\); \\(2x_1 \\cdot 2z_1 = 4x_1z_1\\); \\(4x_2z_2\\); \\(\\sqrt{2}x_1^2 \\cdot \\sqrt{2}z_1^2 = 2x_1^2z_1^2\\); \\(2x_2^2z_2^2\\); \\(2x_1x_2 \\cdot 2z_1z_2 = 4x_1x_2z_1z_2\\).\n2. Constant: 2.\n3. \\(4x_1z_1 = 4 \\cdot 1 \\cdot 3 = 12\\).\n4. \\(4x_2z_2 = 4 \\cdot 2 \\cdot (-1) = -8\\).\n5. \\(2x_1^2z_1^2 = 2 \\cdot 1 \\cdot 9 = 18\\).\n6. \\(2x_2^2z_2^2 = 2 \\cdot 4 \\cdot 1 = 8\\).\n7. \\(4x_1x_2z_1z_2 = 4 \\cdot 1 \\cdot 2 \\cdot 3 \\cdot (-1) = -24\\).\n8. Sum: \\(2 + 12 = 14\\), \\(14 - 8 = 6\\), \\(6 + 18 = 24\\), \\(24 + 8 = 32\\), \\(32 - 24 = 8\\).\n\n**Answer:** K = 8."
+  },
+  {
+   "k": "n",
+   "q": "(c) Write \\(K(\\bar{x},\\bar{z}) = C \\cdot (1 + \\bar{x} \\cdot \\bar{z})^p\\). Give C and p.",
+   "f": [
+    {
+     "l": "C",
+     "a": 2
+    },
+    {
+     "l": "p",
+     "a": 2
+    }
+   ],
+   "why": "\\(K = 2\\left[1 + 2(\\bar{x} \\cdot \\bar{z}) + (\\bar{x} \\cdot \\bar{z})^2\\right] = 2(1 + \\bar{x} \\cdot \\bar{z})^2\\). At the spot-check point \\(\\bar{x} \\cdot \\bar{z} = 1\\), so \\(2 \\cdot 2^2 = 8\\) matches.",
+   "hints": [
+    "Factor the expanded kernel. Start by pulling out the common constant from \\(2 + 4x_1z_1 + 4x_2z_2 + 2x_1^2z_1^2 + 2x_2^2z_2^2 + 4x_1x_2z_1z_2\\).",
+    "$$K = 2\\left[1 + 2(x_1z_1 + x_2z_2) + (x_1z_1)^2 + (x_2z_2)^2 + 2x_1z_1x_2z_2\\right]$$ Let \\(u = \\bar{x} \\cdot \\bar{z}\\) and compare with \\(1 + 2u + u^2\\).",
+    "The bracket is \\(1 + 2u + u^2 = (1 + u)^{?}\\), so \\(K = 2(1 + \\bar{x} \\cdot \\bar{z})^{?}\\)."
+   ],
+   "steps": "Factor out the constant, then match a perfect square.\n\n1. Every term has a factor 2: \\(K = 2\\left[1 + 2x_1z_1 + 2x_2z_2 + x_1^2z_1^2 + x_2^2z_2^2 + 2x_1x_2z_1z_2\\right]\\).\n2. Let \\(u = x_1z_1 + x_2z_2 = \\bar{x} \\cdot \\bar{z}\\).\n3. \\(2x_1z_1 + 2x_2z_2 = 2u\\).\n4. \\(x_1^2z_1^2 + x_2^2z_2^2 + 2x_1z_1x_2z_2 = u^2\\).\n5. Bracket \\(= 1 + 2u + u^2 = (1 + u)^2\\).\n6. \\(K = 2(1 + \\bar{x} \\cdot \\bar{z})^2\\).\n7. Spot check at x̄ = (1,2), z̄ = (3,−1): \\(u = 3 - 2 = 1\\), so \\(2 \\cdot 2^2 = 8\\), matching the sum.\n\n**Answer:** C = 2, p = 2."
+  }
+ ],
+ "discover": [
+  {
+   "k": "m",
+   "q": "Four points on a number line: x = −3 (+), −1 (−), 1 (−), 3 (+). A linear classifier in 1D is a single threshold: one side +, the other side −. Can any threshold get all four right?",
+   "o": [
+    "Yes",
+    "No"
+   ],
+   "a": 1,
+   "why": "No. Any threshold splits the line into two halves, but the + points are on both outer ends. The data are not linearly separable in 1D.",
+   "hints": [
+    "A 1D linear classifier is one cut point. Start by placing the four labels in order on the line: +, −, −, +.",
+    "Try a threshold t. Everything above t gets one label, everything below gets the other. Check: can the leftmost point (−3) and the rightmost point (3) get the same label while the middle two get the other?",
+    "Any cut puts −3 and 3 on opposite sides unless both are on the same side as the middle points. Either way at least one point is wrong. Yes or No?"
+   ],
+   "steps": "Check every possible threshold.\n\n1. Order on the line: −3 (+), −1 (−), 1 (−), 3 (+).\n2. A threshold splits the line into a left half and a right half, each with one label.\n3. The + points are at both ends, so they must be in the same half.\n4. A half that contains both −3 and 3 also contains −1 and 1, which are −.\n5. So no threshold gets all four right. The data are not linearly separable in 1D.\n\n**Answer:** No.\n- Yes is wrong: + points on both ends can't share a half without the − points in the middle."
+  },
+  {
+   "k": "n",
+   "q": "Map each point to a feature vector \\(\\phi(x) = [1, x^2]^T\\) and use \\(\\bar{\\theta}^* = [-4, 1]^T\\). Compute \\(\\bar{\\theta}^* \\cdot \\phi(x)\\) at x = 3 and at x = 1.",
+   "f": [
+    {
+     "l": "at x = 3",
+     "a": 5
+    },
+    {
+     "l": "at x = 1",
+     "a": -3
+    }
+   ],
+   "why": "At x = 3: −4 + 9 = 5 (positive, label +). At x = 1: −4 + 1 = −3 (negative, label −). By symmetry x = −3 and x = −1 work too, so θ̄* separates all four in φ-space.",
+   "hints": [
+    "Map each point first, then take a dot product. Start with x = 3: write \\(\\phi(3) = [1, 3^2]^T\\).",
+    "$$\\bar{\\theta}^* \\cdot \\phi(x) = -4 \\cdot 1 + 1 \\cdot x^2$$ Plug in x = 3 and x = 1.",
+    "At x = 3: \\(-4 + 9 = \\ ?\\). At x = 1: \\(-4 + 1 = \\ ?\\)"
+   ],
+   "steps": "Map with φ, then dot with θ̄*.\n\n1. \\(\\phi(3) = [1, 9]^T\\).\n2. \\(\\bar{\\theta}^* \\cdot \\phi(3) = -4 \\cdot 1 + 1 \\cdot 9 = -4 + 9 = 5\\). Positive, label +.\n3. \\(\\phi(1) = [1, 1]^T\\).\n4. \\(\\bar{\\theta}^* \\cdot \\phi(1) = -4 \\cdot 1 + 1 \\cdot 1 = -4 + 1 = -3\\). Negative, label −.\n5. x² is the same for ±x, so −3 and −1 give the same values. All four are correct.\n\n**Answer:** at x = 3: 5; at x = 1: −3."
+  },
+  {
+   "k": "insight",
+   "t": "**Lifting to a feature space.** Data that no line separates in the original space can become linearly separable after a map φ. The classifier is \\(\\operatorname{sign}(\\bar{\\theta} \\cdot \\phi(\\bar{x}))\\).\n\nThe perceptron (on a mistake, \\(y(\\bar{\\theta} \\cdot \\bar{x}) \\le 0\\), update \\(\\bar{\\theta} \\mathrel{+}= y\\, \\bar{x}\\)) **converges if and only if the data are linearly separable** in the space it runs in. Point order changes only the final θ̄ and the number of updates."
+  },
+  {
+   "k": "n",
+   "q": "Now x̄ ∈ R². \\(\\phi(\\bar{x}) = [x_1, x_2, x_1 + 2x_2, x_1x_2]^T\\), and \\(\\bar{\\theta}^* = [1, -1, 3, 0]^T\\) separates the data in φ-space. Expand \\(\\bar{\\theta}^* \\cdot \\phi(\\bar{x})\\) and collect terms into \\(\\bar{\\theta} \\cdot \\bar{x}\\). Give θ̄.",
+   "f": [
+    {
+     "l": "θ1",
+     "a": 4
+    },
+    {
+     "l": "θ2",
+     "a": 5
+    }
+   ],
+   "why": "\\(1 \\cdot x_1 - 1 \\cdot x_2 + 3(x_1 + 2x_2) + 0 \\cdot x_1x_2 = 4x_1 + 5x_2\\). So \\(\\bar{\\theta} = [4, 5]^T\\).",
+   "hints": [
+    "Expand the dot product. Start by writing each weight next to its feature: \\(1 \\cdot x_1\\), \\(-1 \\cdot x_2\\), \\(3 \\cdot (x_1 + 2x_2)\\), \\(0 \\cdot x_1x_2\\).",
+    "$$\\bar{\\theta}^* \\cdot \\phi(\\bar{x}) = x_1 - x_2 + 3(x_1 + 2x_2) + 0 \\cdot x_1x_2$$ Expand the bracket, then group x1 and x2 terms.",
+    "x1 terms: \\(x_1 + 3x_1\\). x2 terms: \\(-x_2 + 6x_2\\). So \\(\\bar{\\theta} = [\\ ?,\\ ?]^T\\)."
+   ],
+   "steps": "Expand and collect terms.\n\n1. \\(1 \\cdot x_1 = x_1\\).\n2. \\(-1 \\cdot x_2 = -x_2\\).\n3. \\(3(x_1 + 2x_2) = 3x_1 + 6x_2\\).\n4. \\(0 \\cdot x_1x_2 = 0\\).\n5. Collect x1: \\(1 + 3 = 4\\).\n6. Collect x2: \\(-1 + 6 = 5\\).\n7. So \\(\\bar{\\theta}^* \\cdot \\phi(\\bar{x}) = 4x_1 + 5x_2 = \\bar{\\theta} \\cdot \\bar{x}\\).\n\n**Answer:** θ1 = 4, θ2 = 5."
+  },
+  {
+   "k": "m",
+   "q": "Run the perceptron on the same data in the original R² (no φ). Does it converge?",
+   "o": [
+    "Yes",
+    "No",
+    "Cannot tell"
+   ],
+   "a": 0,
+   "why": "Yes. \\(\\bar{\\theta} \\cdot \\bar{x} = \\bar{\\theta}^* \\cdot \\phi(\\bar{x})\\) has the right sign on every training point, so \\(\\bar{\\theta} = [4, 5]^T\\) separates the data in R², and the perceptron converges on separable data.",
+   "hints": [
+    "The perceptron converges if and only if the data are linearly separable. Start by asking: do you already have a line in R² that separates the data?",
+    "For every point, \\(\\bar{\\theta} \\cdot \\bar{x} = \\bar{\\theta}^* \\cdot \\phi(\\bar{x})\\) with the θ̄ you found. θ̄* separates the data. Check each option: Yes needs a separator in R², No needs proof none exists, Cannot tell means you lack information.",
+    "θ̄ = [4, 5]ᵀ gives the same sign as θ̄* on every point, so it is a separator in R². That rules out No and Cannot tell. Answer starts with Y or N?"
+   ],
+   "steps": "Use the θ̄ from the previous step as a separator in R².\n\n1. For every point, \\(\\bar{\\theta} \\cdot \\bar{x} = \\bar{\\theta}^* \\cdot \\phi(\\bar{x})\\), with \\(\\bar{\\theta} = [4, 5]^T\\).\n2. θ̄* separates the data in φ-space, so these scores have the right sign on every point.\n3. So θ̄ separates the data in R².\n4. The perceptron converges on separable data.\n\n**Answer:** Yes.\n- No is wrong: an explicit separator in R² exists.\n- Cannot tell is wrong: the zero weight on x1x2 gives us a definite separator."
+  },
+  {
+   "k": "m",
+   "q": "Same φ, but now \\(\\bar{\\theta}^* = [1, -1, 3, 2]^T\\) (weight 2 on x1x2). Does the perceptron converge in the original R²?",
+   "o": [
+    "Yes",
+    "No",
+    "Cannot tell"
+   ],
+   "a": 2,
+   "why": "Cannot tell. The sum is \\(4x_1 + 5x_2 + 2x_1x_2\\), which is not \\(\\bar{\\theta} \\cdot \\bar{x}\\). The data might still be separable some other way, or might not (XOR is separable with x1x2 but not in R²). So no conclusion.",
+   "hints": [
+    "Try the same collapse as before. Start by asking: does the x1x2 term go away this time?",
+    "$$\\bar{\\theta}^* \\cdot \\phi(\\bar{x}) = 4x_1 + 5x_2 + 2x_1x_2$$ Can \\(2x_1x_2\\) be written as \\(a x_1 + b x_2\\)? If not, think about XOR: separable with x1x2, not by a line.",
+    "\\(2x_1x_2\\) is not linear, so θ̄* gives no line in R². That rules out Yes. But it does not prove that no line exists, so it is not No either. Which is left?"
+   ],
+   "steps": "Try the collapse and see where it fails.\n\n1. \\(\\bar{\\theta}^* \\cdot \\phi(\\bar{x}) = x_1 - x_2 + 3(x_1 + 2x_2) + 2x_1x_2 = 4x_1 + 5x_2 + 2x_1x_2\\).\n2. \\(2x_1x_2\\) is not a linear combination of x1 and x2, so this is not \\(\\bar{\\theta} \\cdot \\bar{x}\\).\n3. So θ̄* does not give us a separator in R².\n4. But some other line might still separate the data. Or not: XOR is separable with x1x2 but not in R².\n5. We don't know the data, so we can't decide.\n\n**Answer:** Cannot tell.\n- Yes is wrong: we have no separator in R².\n- No is wrong: failing to collapse θ̄* does not prove no line exists."
+  },
+  {
+   "k": "insight",
+   "t": "**Part 1 recipe: separable in φ-space → original space?**\n1. Write \\(\\bar{\\theta}^* \\cdot \\phi(\\bar{x})\\) term by term.\n2. If every nonlinear feature (x1x2, x2², …) has weight 0, collect the x terms into \\(\\bar{\\theta} \\cdot \\bar{x}\\).\n3. Then answer **Yes**, give θ̄ explicitly: it separates the original data, so the perceptron converges.\n4. A nonzero weight on a nonlinear feature means you **cannot conclude** separability."
+  },
+  {
+   "k": "n",
+   "q": "Take the plain kernel \\(K(\\bar{x},\\bar{z}) = \\bar{x} \\cdot \\bar{z}\\), so \\(\\phi(\\bar{x}) = \\bar{x}\\). At x̄ = (1, 2), z̄ = (2, 1): compute K. Then double the map, \\(\\phi_1(\\bar{x}) = 2\\phi(\\bar{x})\\), and compute \\(\\phi_1(\\bar{x}) \\cdot \\phi_1(\\bar{z})\\).",
+   "f": [
+    {
+     "l": "K",
+     "a": 4
+    },
+    {
+     "l": "\\(\\phi_1 \\cdot \\phi_1\\)",
+     "a": 16
+    }
+   ],
+   "why": "K = 2 + 2 = 4. \\(\\phi_1 \\cdot \\phi_1 = 8 + 8 = 16\\).",
+   "hints": [
+    "Compute the kernel two ways. Start with \\(K = \\bar{x} \\cdot \\bar{z}\\) at x̄ = (1, 2), z̄ = (2, 1).",
+    "$$K = 1 \\cdot 2 + 2 \\cdot 1, \\quad \\phi_1(\\bar{x}) \\cdot \\phi_1(\\bar{z}) = (2, 4) \\cdot (4, 2) = 2 \\cdot 4 + 4 \\cdot 2$$",
+    "\\(K = 2 + 2 = \\ ?\\). \\(\\phi_1 \\cdot \\phi_1 = 8 + 8 = \\ ?\\)"
+   ],
+   "steps": "Evaluate both dot products directly.\n\n1. \\(K = \\bar{x} \\cdot \\bar{z} = 1 \\cdot 2 + 2 \\cdot 1\\).\n2. \\(= 2 + 2 = 4\\).\n3. \\(\\phi_1(\\bar{x}) = 2(1, 2) = (2, 4)\\).\n4. \\(\\phi_1(\\bar{z}) = 2(2, 1) = (4, 2)\\).\n5. \\(\\phi_1(\\bar{x}) \\cdot \\phi_1(\\bar{z}) = 2 \\cdot 4 + 4 \\cdot 2 = 8 + 8 = 16\\).\n\n**Answer:** K = 4; \\(\\phi_1 \\cdot \\phi_1\\) = 16."
+  },
+  {
+   "k": "m",
+   "q": "Multiplying the feature map by s multiplied the kernel by what?",
+   "o": [
+    "s",
+    "s²",
+    "√s",
+    "2s"
+   ],
+   "a": 1,
+   "why": "s². \\((s\\phi(\\bar{x})) \\cdot (s\\phi(\\bar{z})) = s^2 \\phi(\\bar{x}) \\cdot \\phi(\\bar{z})\\). Here 2² = 4, and 16 = 4·4. So to scale a kernel by a, scale φ by √a.",
+   "hints": [
+    "Compare the two numbers from the last step. Start by dividing the new kernel by the old one: 16 / 4.",
+    "The ratio is 4 and the map scale was s = 2. Check each option with s = 2: s = 2, s² = 4, √s ≈ 1.41, 2s = 4. Two options give 4, so check the algebra: \\((s\\phi(\\bar{x})) \\cdot (s\\phi(\\bar{z}))\\).",
+    "The scale s comes out of each vector once, so it appears twice. That rules out s, √s and 2s. Which is left?"
+   ],
+   "steps": "Pull the scale factor out of the dot product.\n\n1. Ratio: 16 / 4 = 4.\n2. With s = 2, both s² = 4 and 2s = 4 match the number, so use algebra to decide.\n3. \\((s\\phi(\\bar{x})) \\cdot (s\\phi(\\bar{z})) = s \\cdot s\\, \\phi(\\bar{x}) \\cdot \\phi(\\bar{z}) = s^2 K\\).\n4. So the kernel scales by s².\n5. To scale a kernel by a, scale φ by √a.\n\n**Answer:** s².\n- s is wrong: 2 ≠ 4.\n- √s is wrong: ≈ 1.41 ≠ 4.\n- 2s is wrong: it matches only at s = 2 (try s = 3: 9 vs 6)."
+  },
+  {
+   "k": "n",
+   "q": "K is valid with map φ, and c ≥ 0. \\(K_1(\\bar{x},\\bar{z}) = 7c^2 K(\\bar{x},\\bar{z})\\). Write \\(\\phi_1(\\bar{x}) = k \\cdot c \\cdot \\phi(\\bar{x})\\). Find k.",
+   "f": [
+    {
+     "l": "k",
+     "a": 2.6457513110645907
+    }
+   ],
+   "why": "\\(\\sqrt{7c^2} = \\sqrt{7}\\, c\\) (c ≥ 0, so \\(\\sqrt{c^2} = c\\)). \\(k = \\sqrt{7} \\approx 2.6458\\). Check: \\((\\sqrt{7}\\, c)^2 \\phi \\cdot \\phi = 7c^2 K\\).",
+   "hints": [
+    "Use what you found: scaling φ by s scales K by s². Start by asking which s makes \\(s^2 = 7c^2\\).",
+    "$$s = \\sqrt{7c^2} = \\sqrt{7} \\cdot \\sqrt{c^2}$$ Use c ≥ 0.",
+    "\\(\\sqrt{c^2} = c\\), so \\(s = \\sqrt{7}\\, c\\) and \\(k = \\sqrt{7} \\approx\\ ?\\)"
+   ],
+   "steps": "Invert the s² rule: scaling K by a needs φ scaled by √a.\n\n1. We need \\(\\phi_1 \\cdot \\phi_1 = 7c^2 K\\).\n2. If \\(\\phi_1 = s\\phi\\), then \\(\\phi_1 \\cdot \\phi_1 = s^2 K\\).\n3. So \\(s^2 = 7c^2\\) and \\(s = \\sqrt{7c^2}\\).\n4. \\(\\sqrt{7c^2} = \\sqrt{7} \\cdot \\sqrt{c^2}\\).\n5. c ≥ 0, so \\(\\sqrt{c^2} = c\\). So \\(s = \\sqrt{7}\\, c\\).\n6. \\(k = \\sqrt{7} \\approx 2.6458\\).\n\n**Answer:** k = \\(\\sqrt{7}\\) ≈ 2.65."
+  },
+  {
+   "k": "insight",
+   "t": "**Part 2: scaled kernel.** If \\(K_1 = a K\\) with a ≥ 0, then **\\(\\phi_1(\\bar{x}) = \\sqrt{a}\\, \\phi(\\bar{x})\\)**.\nCheck in one line: \\(\\phi_1(\\bar{x}) \\cdot \\phi_1(\\bar{z}) = a\\, \\phi(\\bar{x}) \\cdot \\phi(\\bar{z}) = a K(\\bar{x},\\bar{z})\\).\nWith \\(a = 7c^2\\) and c ≥ 0, write \\(\\sqrt{7}\\, c\\), not |c| or ±c. (a < 0 fails: −K is not a valid kernel.)"
+  },
+  {
+   "k": "n",
+   "q": "\\(\\phi(\\bar{x}) = [x_1^2, x_2^2, \\sqrt{2}\\, x_1x_2]^T\\). At x̄ = (1, 2), z̄ = (3, 1): compute \\(\\phi(\\bar{x}) \\cdot \\phi(\\bar{z})\\), and also \\(\\bar{x} \\cdot \\bar{z}\\).",
+   "f": [
+    {
+     "l": "\\(\\phi(\\bar{x}) \\cdot \\phi(\\bar{z})\\)",
+     "a": 25
+    },
+    {
+     "l": "\\(\\bar{x} \\cdot \\bar{z}\\)",
+     "a": 5
+    }
+   ],
+   "why": "\\(\\phi \\cdot \\phi = 9 + 4 + 2\\sqrt{2} \\cdot 3\\sqrt{2} = 9 + 4 + 12 = 25\\). \\(\\bar{x} \\cdot \\bar{z} = 3 + 2 = 5\\).",
+   "hints": [
+    "Map each point first. Start with \\(\\phi(1, 2) = [1^2, 2^2, \\sqrt{2} \\cdot 1 \\cdot 2]^T\\).",
+    "$$\\phi(\\bar{x}) = [1, 4, 2\\sqrt{2}], \\quad \\phi(\\bar{z}) = [9, 1, 3\\sqrt{2}]$$ Dot them entry by entry. Separately compute \\(\\bar{x} \\cdot \\bar{z} = 1 \\cdot 3 + 2 \\cdot 1\\).",
+    "\\(\\phi \\cdot \\phi = 9 + 4 + 2\\sqrt{2} \\cdot 3\\sqrt{2} = 9 + 4 + 12 = \\ ?\\). \\(\\bar{x} \\cdot \\bar{z} = 3 + 2 = \\ ?\\)"
+   ],
+   "steps": "Map both points, then take dot products.\n\n1. \\(\\phi(\\bar{x}) = [1^2, 2^2, \\sqrt{2} \\cdot 1 \\cdot 2] = [1, 4, 2\\sqrt{2}]\\).\n2. \\(\\phi(\\bar{z}) = [3^2, 1^2, \\sqrt{2} \\cdot 3 \\cdot 1] = [9, 1, 3\\sqrt{2}]\\).\n3. First entries: \\(1 \\cdot 9 = 9\\).\n4. Second entries: \\(4 \\cdot 1 = 4\\).\n5. Third entries: \\(2\\sqrt{2} \\cdot 3\\sqrt{2} = 6 \\cdot 2 = 12\\).\n6. \\(\\phi(\\bar{x}) \\cdot \\phi(\\bar{z}) = 9 + 4 + 12 = 25\\).\n7. \\(\\bar{x} \\cdot \\bar{z} = 1 \\cdot 3 + 2 \\cdot 1 = 3 + 2 = 5\\).\n\n**Answer:** \\(\\phi(\\bar{x}) \\cdot \\phi(\\bar{z})\\) = 25; \\(\\bar{x} \\cdot \\bar{z}\\) = 5."
+  },
+  {
+   "k": "m",
+   "q": "What do you notice? Which closed form matches \\(\\phi(\\bar{x}) \\cdot \\phi(\\bar{z})\\) for this φ?",
+   "o": [
+    "\\(\\bar{x} \\cdot \\bar{z}\\)",
+    "\\((\\bar{x} \\cdot \\bar{z})^2\\)",
+    "\\(1 + \\bar{x} \\cdot \\bar{z}\\)",
+    "\\((\\bar{x} \\cdot \\bar{z})^3\\)"
+   ],
+   "a": 1,
+   "why": "\\((\\bar{x} \\cdot \\bar{z})^2\\). Entry by entry: \\(x_1^2z_1^2 + x_2^2z_2^2 + 2x_1z_1x_2z_2 = (x_1z_1 + x_2z_2)^2\\). At the point: \\(5^2 = 25\\).",
+   "hints": [
+    "Compare 25 with 5. Start by evaluating each option at \\(\\bar{x} \\cdot \\bar{z} = 5\\).",
+    "Options at 5: \\(5\\), \\(5^2\\), \\(1 + 5\\), \\(5^3\\). Only one gives 25. To confirm, expand \\(\\phi(\\bar{x}) \\cdot \\phi(\\bar{z}) = x_1^2z_1^2 + x_2^2z_2^2 + 2x_1x_2z_1z_2\\).",
+    "5, 6 and 125 are not 25, so only \\((\\bar{x} \\cdot \\bar{z})^{?}\\) is left. The expansion is \\(a^2 + b^2 + 2ab\\) with \\(a = x_1z_1\\), \\(b = x_2z_2\\)."
+   ],
+   "steps": "Test each option at the point, then confirm with algebra.\n\n1. At the point, \\(\\bar{x} \\cdot \\bar{z} = 5\\) and \\(\\phi \\cdot \\phi = 25\\).\n2. \\(\\bar{x} \\cdot \\bar{z} = 5\\), not 25.\n3. \\((\\bar{x} \\cdot \\bar{z})^2 = 25\\). Match.\n4. \\(1 + \\bar{x} \\cdot \\bar{z} = 6\\), not 25.\n5. \\((\\bar{x} \\cdot \\bar{z})^3 = 125\\), not 25.\n6. Algebra: \\(\\phi(\\bar{x}) \\cdot \\phi(\\bar{z}) = x_1^2z_1^2 + x_2^2z_2^2 + 2x_1z_1x_2z_2 = (x_1z_1 + x_2z_2)^2 = (\\bar{x} \\cdot \\bar{z})^2\\).\n\n**Answer:** \\((\\bar{x} \\cdot \\bar{z})^2\\).\n- \\(\\bar{x} \\cdot \\bar{z}\\) is wrong: 5 ≠ 25.\n- \\(1 + \\bar{x} \\cdot \\bar{z}\\) is wrong: 6 ≠ 25.\n- \\((\\bar{x} \\cdot \\bar{z})^3\\) is wrong: 125 ≠ 25."
+  },
+  {
+   "k": "n",
+   "q": "\\(\\phi(\\bar{x}) = [\\sqrt{5}, \\sqrt{10}\\, x_1, \\sqrt{10}\\, x_2, \\sqrt{5}\\, x_1^2, \\sqrt{5}\\, x_2^2, \\sqrt{10}\\, x_1x_2]^T\\). Multiply entry by entry and factor out the common constant, so \\(K = C \\cdot (1 + \\bar{x} \\cdot \\bar{z})^p\\). Give C and p.",
+   "f": [
+    {
+     "l": "C",
+     "a": 5
+    },
+    {
+     "l": "p",
+     "a": 2
+    }
+   ],
+   "why": "\\(K = 5\\left[1 + 2(x_1z_1 + x_2z_2) + (x_1z_1 + x_2z_2)^2\\right] = 5(1 + \\bar{x} \\cdot \\bar{z})^2\\). C = 5, p = 2.",
+   "hints": [
+    "The kernel is the entry-by-entry sum. Start by multiplying the first entries: \\(\\sqrt{5} \\cdot \\sqrt{5}\\).",
+    "$$K = 5 + 10x_1z_1 + 10x_2z_2 + 5x_1^2z_1^2 + 5x_2^2z_2^2 + 10x_1x_2z_1z_2$$ Factor out the common constant, let \\(u = \\bar{x} \\cdot \\bar{z}\\), and compare with \\(1 + 2u + u^2\\).",
+    "\\(K = 5\\left[1 + 2u + u^2\\right] = 5(1 + u)^{?}\\)."
+   ],
+   "steps": "Multiply entries, factor out the constant, match a perfect square.\n\n1. \\(\\sqrt{5} \\cdot \\sqrt{5} = 5\\).\n2. \\(\\sqrt{10}\\, x_1 \\cdot \\sqrt{10}\\, z_1 = 10x_1z_1\\); same for x2: \\(10x_2z_2\\).\n3. \\(\\sqrt{5}\\, x_1^2 \\cdot \\sqrt{5}\\, z_1^2 = 5x_1^2z_1^2\\); same for x2: \\(5x_2^2z_2^2\\).\n4. \\(\\sqrt{10}\\, x_1x_2 \\cdot \\sqrt{10}\\, z_1z_2 = 10x_1x_2z_1z_2\\).\n5. Factor 5: \\(K = 5\\left[1 + 2x_1z_1 + 2x_2z_2 + x_1^2z_1^2 + x_2^2z_2^2 + 2x_1x_2z_1z_2\\right]\\).\n6. With \\(u = x_1z_1 + x_2z_2\\): bracket \\(= 1 + 2u + u^2 = (1 + u)^2\\).\n7. \\(K = 5(1 + \\bar{x} \\cdot \\bar{z})^2\\).\n\n**Answer:** C = 5, p = 2."
+  },
+  {
+   "k": "n",
+   "q": "Spot-check your closed form: evaluate the entry-by-entry sum \\(\\sum_j \\phi_j(\\bar{x})\\, \\phi_j(\\bar{z})\\) for the previous φ at x̄ = (1, 1), z̄ = (1, 0).",
+   "f": [
+    {
+     "l": "K",
+     "a": 20
+    }
+   ],
+   "why": "5 + 10 + 0 + 5 + 0 + 0 = 20. Closed form: \\(\\bar{x} \\cdot \\bar{z} = 1\\), so \\(5(1 + 1)^2 = 20\\). They match.",
+   "hints": [
+    "Plug the points into φ first. Start with \\(\\phi(1, 1)\\): every x1 and x2 becomes 1.",
+    "$$\\phi(\\bar{x}) = [\\sqrt{5}, \\sqrt{10}, \\sqrt{10}, \\sqrt{5}, \\sqrt{5}, \\sqrt{10}], \\quad \\phi(\\bar{z}) = [\\sqrt{5}, \\sqrt{10}, 0, \\sqrt{5}, 0, 0]$$ Multiply entry by entry and add.",
+    "Products: \\(5, 10, 0, 5, 0, 0\\). Sum \\(= \\ ?\\)"
+   ],
+   "steps": "Evaluate the sum directly, then compare with the closed form.\n\n1. \\(\\phi(1, 1) = [\\sqrt{5}, \\sqrt{10}, \\sqrt{10}, \\sqrt{5}, \\sqrt{5}, \\sqrt{10}]\\).\n2. \\(\\phi(1, 0) = [\\sqrt{5}, \\sqrt{10}, 0, \\sqrt{5}, 0, 0]\\).\n3. Products: \\(5,\\ 10,\\ 0,\\ 5,\\ 0,\\ 0\\).\n4. Sum: \\(5 + 10 = 15\\), \\(15 + 5 = 20\\).\n5. Closed form check: \\(\\bar{x} \\cdot \\bar{z} = 1\\), so \\(5(1 + 1)^2 = 5 \\cdot 4 = 20\\). They match.\n\n**Answer:** K = 20."
+  },
+  {
+   "k": "insight",
+   "t": "**Part 3: feature map → kernel.** \\(K = \\sum_j \\phi_j(\\bar{x})\\, \\phi_j(\\bar{z})\\). Multiply entry by entry, factor out the common constant, match the bracket to \\((\\bar{x} \\cdot \\bar{z})^p\\) or \\((1 + \\bar{x} \\cdot \\bar{z})^p\\), and **write the closed form** (no full credit for the expanded sum).\n\n**The whole recipe:**\n1. Separable in φ? Expand \\(\\bar{\\theta}^* \\cdot \\phi\\); if all nonlinear weights are 0, collect into \\(\\bar{\\theta} \\cdot \\bar{x}\\) → Yes, give θ̄. Otherwise cannot conclude.\n2. \\(K_1 = aK\\), a ≥ 0 → \\(\\phi_1 = \\sqrt{a}\\, \\phi\\) (\\(\\sqrt{c^2} = c\\) for c ≥ 0).\n3. φ → K: multiply entries, factor the constant, match a binomial, write e.g. \\(C(1 + \\bar{x} \\cdot \\bar{z})^p\\)."
+  }
+ ]
+}

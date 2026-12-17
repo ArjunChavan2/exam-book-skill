@@ -1,0 +1,714 @@
+{
+ "discover": [
+  {
+   "k": "n",
+   "q": "**Puzzle.** You may flag spam with ONE word only.\n\nFive messages, +1 = spam, −1 = not spam:\n\n| # | message | label |\n|---|---|---|\n| 1 | win | +1 |\n| 2 | cash | +1 |\n| 3 | meeting | −1 |\n| 4 | win cash | −1 |\n| 5 | win meeting | +1 |\n\nRule **[cash, +1]**: if \"cash\" is in the message say +1, otherwise say −1. How many of the 5 messages does it get wrong?",
+   "f": [
+    {
+     "l": "mistakes",
+     "a": 3,
+     "tol": 0
+    }
+   ],
+   "why": "Guesses: 1 → −1 (label +1, wrong), 2 → +1 (right), 3 → −1 (right), 4 → +1 (label −1, wrong), 5 → −1 (label +1, wrong). 3 mistakes: messages 1, 4, 5.",
+   "hints": [
+    "This is checking one rule against each message. Start with message 1: does it contain \"cash\"? That decides the rule's guess. Then compare the guess with the label.",
+    "[cash, +1] guesses +1 when \"cash\" is present, −1 otherwise. Its guesses for messages 1-5 are −1, +1, −1, +1, −1. The labels are +1, +1, −1, −1, +1.",
+    "Message 1 wrong, 2 right, 3 right, 4 wrong, 5 = ?. Count the wrong ones."
+   ],
+   "steps": "Check the rule one message at a time.\n\n1. Message 1 \"win\": no cash, guess −1. Label +1. Wrong.\n2. Message 2 \"cash\": cash, guess +1. Label +1. Right.\n3. Message 3 \"meeting\": no cash, guess −1. Label −1. Right.\n4. Message 4 \"win cash\": cash, guess +1. Label −1. Wrong.\n5. Message 5 \"win meeting\": no cash, guess −1. Label +1. Wrong.\n6. Wrong messages: 1, 4, 5. That is 3.\n\n**Answer:** 3 mistakes."
+  },
+  {
+   "k": "n",
+   "q": "Now the flipped rule **[cash, −1]**: \"cash\" present → −1, absent → +1. How many mistakes? What fraction of the 5 is that?",
+   "f": [
+    {
+     "l": "mistakes",
+     "a": 2,
+     "tol": 0
+    },
+    {
+     "l": "fraction wrong",
+     "a": 0.4
+    }
+   ],
+   "why": "It is wrong exactly where [cash, +1] was right: messages 2 and 3. 2 mistakes, 2/5 = 0.4 = 1 − 3/5.",
+   "hints": [
+    "The flipped rule guesses the opposite of [cash, +1] on every message. So it is wrong exactly where [cash, +1] was right. Start by listing where [cash, +1] was right.",
+    "[cash, +1] was right on messages 2 and 3. Fraction wrong = \\(\\frac{\\text{mistakes}}{5}\\).",
+    "Mistakes = 2. Fraction = \\(\\frac{2}{5} = \\ ?\\)"
+   ],
+   "steps": "Flip every guess of the last rule.\n\n1. [cash, +1] was wrong on 1, 4, 5 and right on 2, 3.\n2. [cash, −1] gives the opposite guess on each message.\n3. So it is right on 1, 4, 5 and wrong on 2, 3.\n4. Mistakes = 2.\n5. Fraction wrong = \\(\\frac{2}{5} = 0.4\\).\n6. Check: \\(1 - \\frac{3}{5} = \\frac{2}{5}\\).\n\n**Answer:** 2 mistakes, fraction wrong 0.4."
+  },
+  {
+   "k": "m",
+   "q": "Do the same for the other words (dictionary in alphabetical order: cash, meeting, win). Each rule's error is the fraction of messages it gets wrong. Which rule has the lowest error? If several tie, take the first word in that order, and y = +1 before y = −1.",
+   "o": [
+    "[cash, +1]",
+    "[cash, −1]",
+    "[meeting, −1]",
+    "[win, +1]",
+    "[win, −1]"
+   ],
+   "a": 1,
+   "why": "Errors (y=+1 / y=−1): cash 3/5 / 2/5, meeting 3/5 / 2/5, win 2/5 / 3/5. Three rules tie at 2/5; first in order is [cash, −1], which gets messages 2 and 3 wrong.",
+   "hints": [
+    "Compute the error of each word's +1 rule. The −1 rule's error is 1 minus that. Start with \"meeting\": it appears in messages 3 and 5.",
+    "For each option, check its fraction wrong. [meeting, +1] guesses +1 on 3, 5 and −1 elsewhere. [win, +1] guesses +1 on 1, 4, 5 and −1 elsewhere. Compare each guess with the labels +1, +1, −1, −1, +1.",
+    "[cash, +1] and [win, −1] both have error 3/5, so they are out. [win, +1] ties at 2/5 but \"win\" comes last in the order. That leaves [cash, −1] and [meeting, −1], both at 2/5. Which word comes first alphabetically?"
+   ],
+   "steps": "Find each rule's fraction wrong, then take the lowest, breaking ties by order.\n\n1. cash: [cash, +1] wrong on 1, 4, 5, error 3/5. [cash, −1] error \\(1 - \\frac{3}{5} = \\frac{2}{5}\\).\n2. meeting: [meeting, +1] guesses +1 on 3, 5. Wrong on 1, 2, 3. Error 3/5.\n3. [meeting, −1] error \\(1 - \\frac{3}{5} = \\frac{2}{5}\\) (wrong on 4, 5).\n4. win: [win, +1] guesses +1 on 1, 4, 5. Wrong on 2, 4. Error 2/5.\n5. [win, −1] error \\(1 - \\frac{2}{5} = \\frac{3}{5}\\).\n6. Lowest error is 2/5, a three-way tie: [cash, −1], [meeting, −1], [win, +1].\n7. Order is cash, meeting, win. The first is [cash, −1].\n\n**Answer:** [cash, −1].\n\nWhy the others are wrong:\n- [cash, +1]: error 3/5, not the lowest.\n- [meeting, −1]: ties at 2/5, but \"meeting\" comes after \"cash\".\n- [win, +1]: ties at 2/5, but \"win\" comes last.\n- [win, −1]: error 3/5, not the lowest."
+  },
+  {
+   "k": "insight",
+   "t": "**You found the weak learner and how round 1 picks it.**\n\nWith X_j = +1 if word j is present and −1 if not, a word stump is \\(h(X; [j, y]) = y \\cdot X_j\\). There are 2 × (dictionary size) of them, here 6.\n\nIts error is the total weight of the points it gets wrong. Round 1 starts with \\(w_0(i) = \\frac{1}{n}\\), so error = fraction wrong. Flipping y gives error 1 − error.\n\nAdaBoost takes the stump with the lowest error: \\(\\theta_1 = \\operatorname{argmin}\\), \\(\\epsilon_1\\) = that error (here [cash, −1], \\(\\epsilon_1 = \\frac{2}{5}\\)). Ties: any is possible; to be definite take the first in dictionary order, y = +1 first."
+  },
+  {
+   "k": "m",
+   "q": "[cash, −1] gets messages 2 and 3 wrong. You will now pick a SECOND stump with the same error rule, and you want it to focus on fixing messages 2 and 3. What should you change before picking it?",
+   "o": [
+    "Delete messages 1, 4, 5",
+    "Give messages 2 and 3 more weight and messages 1, 4, 5 less, then measure error as total weight wrong",
+    "Keep all weights at 1/5",
+    "Flip the labels of messages 2 and 3"
+   ],
+   "a": 1,
+   "why": "Reweight: mistakes count more, correct points count less. Error becomes the weighted total of the points a stump gets wrong. Deleting points throws away information; flipping labels changes the task.",
+   "hints": [
+    "This is the core trick of boosting: make the hard points count more. Start by asking which option keeps all the data but makes mistakes on 2 and 3 cost more.",
+    "Check each option: does it keep every message? Does it keep the labels the same? Does it make a mistake on message 2 or 3 more costly than a mistake on 1, 4, 5?",
+    "Deleting messages throws data away, so it is out. Flipping labels changes the task, so it is out. That leaves \"keep all weights at 1/5\" and \"reweight\". Which one makes 2 and 3 matter more?"
+   ],
+   "steps": "Boosting changes how much each point counts, not the data itself.\n\n1. You want the next stump to care about messages 2 and 3.\n2. A mistake on 2 or 3 should cost more than a mistake elsewhere.\n3. Give 2 and 3 more weight and 1, 4, 5 less weight.\n4. Measure a stump's error as the total weight of the points it gets wrong.\n\n**Answer:** Give messages 2 and 3 more weight and messages 1, 4, 5 less, then measure error as total weight wrong.\n\nWhy the others are wrong:\n- Delete messages 1, 4, 5: throws away data the next stump still has to get right.\n- Keep all weights at 1/5: nothing changes, so round 2 would pick the same stump.\n- Flip the labels of 2 and 3: changes the task you are solving."
+  },
+  {
+   "k": "n",
+   "q": "Multiply the weight of each wrong message (2, 3) by c and each right message (1, 4, 5) by 1/c. Choose c > 1 so that, under the new weights, [cash, −1] is a pure coin flip: its wrong total EQUALS its right total. Give c and ln c.",
+   "f": [
+    {
+     "l": "c",
+     "a": 1.224744871391589
+    },
+    {
+     "l": "ln c",
+     "a": 0.2027325540540822
+    }
+   ],
+   "why": "\\(\\tfrac{2}{5} c = \\tfrac{3}{5} / c \\rightarrow c^2 = \\frac{3}{2} \\rightarrow c = \\sqrt{1.5} \\approx 1.2247\\). \\(\\ln c = \\frac{1}{2}\\ln\\frac{3}{2} \\approx 0.2027\\).",
+   "hints": [
+    "Write the wrong total after scaling and the right total after scaling, then set them equal. Start with the totals before scaling: wrong (messages 2, 3) and right (messages 1, 4, 5), each message at 1/5.",
+    "Wrong total before = \\(\\frac{2}{5}\\), right total before = \\(\\frac{3}{5}\\). Set $$\\frac{2}{5} \\cdot c = \\frac{3}{5} \\cdot \\frac{1}{c}$$",
+    "Multiply both sides by \\(\\frac{5c}{2}\\): \\(c^2 = \\frac{3}{2}\\). So \\(c = \\sqrt{1.5} = \\ ?\\) and \\(\\ln c = \\frac{1}{2}\\ln 1.5 = \\ ?\\)"
+   ],
+   "steps": "Make the wrong total equal the right total after scaling.\n\n1. Before scaling, wrong total = \\(2 \\cdot \\frac{1}{5} = \\frac{2}{5}\\).\n2. Right total = \\(3 \\cdot \\frac{1}{5} = \\frac{3}{5}\\).\n3. After scaling, wrong total = \\(\\frac{2}{5} c\\), right total = \\(\\frac{3}{5} \\cdot \\frac{1}{c}\\).\n4. Set them equal: \\(\\frac{2}{5} c = \\frac{3}{5c}\\).\n5. Multiply both sides by \\(\\frac{5c}{2}\\): \\(c^2 = \\frac{3}{2} = 1.5\\).\n6. Take the positive root: \\(c = \\sqrt{1.5} \\approx 1.2247\\).\n7. \\(\\ln c = \\frac{1}{2}\\ln 1.5 = \\frac{1}{2} \\cdot 0.4055 \\approx 0.2027\\).\n\n**Answer:** c ≈ 1.2247, ln c ≈ 0.2027."
+  },
+  {
+   "k": "n",
+   "q": "Now scale so the five weights sum to 1. Give the new weight of a wrong message (2 or 3) and of a right message (1, 4 or 5).",
+   "f": [
+    {
+     "l": "wrong (msg 2)",
+     "a": 0.25
+    },
+    {
+     "l": "right (msg 1)",
+     "a": 0.16666666666666666
+    }
+   ],
+   "why": "Wrong total ½ shared by 2 messages: 1/4 each. Right total ½ shared by 3: 1/6 each. Check: \\(2 \\cdot \\frac{1}{4} + 3 \\cdot \\frac{1}{6} = 1\\). Same as \\(\\frac{w}{2\\epsilon} = \\frac{1/5}{4/5}\\) and \\(\\frac{w}{2(1-\\epsilon)} = \\frac{1/5}{6/5}\\).",
+   "hints": [
+    "The wrong total and the right total are now equal. Weights must sum to 1, so each total is ½. Start by splitting the ½ for the wrong messages.",
+    "Wrong: ½ shared by 2 messages, \\(\\frac{1/2}{2}\\). Right: ½ shared by 3 messages, \\(\\frac{1/2}{3}\\).",
+    "Wrong weight = \\(\\frac{1}{4} = 0.25\\). Right weight = \\(\\frac{1}{6} = \\ ?\\)"
+   ],
+   "steps": "Two equal totals that sum to 1 are each ½.\n\n1. Wrong total = right total, and they sum to 1, so each is ½.\n2. Wrong messages 2, 3 share ½ equally: \\(\\frac{1}{2} \\div 2 = \\frac{1}{4} = 0.25\\).\n3. Right messages 1, 4, 5 share ½ equally: \\(\\frac{1}{2} \\div 3 = \\frac{1}{6} \\approx 0.1667\\).\n4. Check: \\(2 \\cdot \\frac{1}{4} + 3 \\cdot \\frac{1}{6} = \\frac{1}{2} + \\frac{1}{2} = 1\\).\n5. Same result from the shortcut: \\(\\frac{w}{2\\epsilon} = \\frac{1/5}{4/5} = \\frac{1}{4}\\) and \\(\\frac{w}{2(1-\\epsilon)} = \\frac{1/5}{6/5} = \\frac{1}{6}\\).\n\n**Answer:** wrong 0.25, right ≈ 0.1667."
+  },
+  {
+   "k": "m",
+   "q": "Under the new weights (1/6, 1/4, 1/4, 1/6, 1/6), what is the weighted error of the round 1 stump [cash, −1]?",
+   "o": [
+    "0",
+    "2/5",
+    "1/2",
+    "3/5"
+   ],
+   "a": 2,
+   "why": "1/4 + 1/4 = 1/2. That was the whole point of choosing c: the old stump is now useless, so round 2 must pick something that fixes its mistakes.",
+   "hints": [
+    "Weighted error = total weight of the messages the stump gets wrong. Start by recalling which messages [cash, −1] gets wrong.",
+    "[cash, −1] is wrong on messages 2 and 3. Add their new weights: \\(w(2) + w(3) = \\frac{1}{4} + \\frac{1}{4}\\).",
+    "\\(\\frac{1}{4} + \\frac{1}{4} = \\ ?\\). Only \"1/2\" and \"2/5\" are close; 2/5 was the old error under the old weights."
+   ],
+   "steps": "Add the new weights of the stump's wrong points.\n\n1. [cash, −1] is wrong on messages 2 and 3.\n2. Their new weights are 1/4 and 1/4.\n3. Error = \\(\\frac{1}{4} + \\frac{1}{4} = \\frac{1}{2}\\).\n\n**Answer:** 1/2.\n\nWhy the others are wrong:\n- 0: the stump still makes mistakes, so error cannot be 0.\n- 2/5: that was its error under the old weights 1/5.\n- 3/5: that is the error of [cash, +1] under the old weights."
+  },
+  {
+   "k": "insight",
+   "t": "**You found alpha and the weight update.**\n\nThe factor c is \\(e^{\\alpha}\\) with \\(\\alpha = \\frac{1}{2}\\ln\\frac{1-\\epsilon}{\\epsilon}\\). Here \\(\\epsilon_1 = \\frac{2}{5}\\), \\(\\alpha_1 = \\frac{1}{2}\\ln\\frac{3}{2} \\approx 0.2027\\).\n\nUpdate: wrong points × \\(e^{\\alpha}\\), right points × \\(e^{-\\alpha}\\), then divide by the sum Z.\n\nBoosting property: after normalizing, wrong points total ½ and right points total ½. Shortcut: new weight = \\(\\frac{w}{2\\epsilon}\\) if wrong, \\(\\frac{w}{2(1-\\epsilon)}\\) if right. The stump just chosen now has error exactly ½."
+  },
+  {
+   "k": "m",
+   "q": "Round 2 with weights (1/6, 1/4, 1/4, 1/6, 1/6). Recompute every stump's weighted error. Which stump wins (same tie rule)?",
+   "o": [
+    "[cash, −1]",
+    "[meeting, +1]",
+    "[meeting, −1]",
+    "[win, +1]",
+    "[win, −1]"
+   ],
+   "a": 2,
+   "why": "Errors: cash ±1 → 1/2, meeting +1 → 2/3, meeting −1 → 1/6 + 1/6 = 1/3, win +1 → 1/4 + 1/6 = 5/12, win −1 → 7/12. Unique best: [meeting, −1], \\(\\epsilon_2 = \\frac{1}{3}\\). Note it gets 2 and 3 right.",
+   "hints": [
+    "The wrong sets do not change between rounds; only the weights do. Start by listing each stump's wrong messages from round 1, then add the new weights.",
+    "Wrong sets: [cash, −1] → {2, 3}. [meeting, +1] → {1, 2, 3}. [meeting, −1] → {4, 5}. [win, +1] → {2, 4}. [win, −1] → {1, 3, 5}. Weights are 1/6, 1/4, 1/4, 1/6, 1/6.",
+    "[cash, −1] = 1/2 and [meeting, +1] = 2/3 are out. [win, −1] = 7/12 is out. Compare [meeting, −1] = \\(\\frac{1}{6} + \\frac{1}{6} = \\ ?\\) with [win, +1] = \\(\\frac{1}{4} + \\frac{1}{6} = \\ ?\\)"
+   ],
+   "steps": "Reuse each stump's wrong set and add the new weights.\n\n1. Weights: w(1) = 1/6, w(2) = 1/4, w(3) = 1/4, w(4) = 1/6, w(5) = 1/6.\n2. [cash, −1], wrong {2, 3}: \\(\\frac{1}{4} + \\frac{1}{4} = \\frac{1}{2}\\). [cash, +1] is also 1/2.\n3. [meeting, +1], wrong {1, 2, 3}: \\(\\frac{1}{6} + \\frac{1}{4} + \\frac{1}{4} = \\frac{2}{3}\\).\n4. [meeting, −1], wrong {4, 5}: \\(\\frac{1}{6} + \\frac{1}{6} = \\frac{1}{3}\\).\n5. [win, +1], wrong {2, 4}: \\(\\frac{1}{4} + \\frac{1}{6} = \\frac{5}{12}\\).\n6. [win, −1], wrong {1, 3, 5}: \\(\\frac{1}{6} + \\frac{1}{4} + \\frac{1}{6} = \\frac{7}{12}\\).\n7. Lowest is \\(\\frac{1}{3} \\approx 0.333\\), and no other stump ties it.\n\n**Answer:** [meeting, −1].\n\nWhy the others are wrong:\n- [cash, −1]: error 1/2, the round 1 stump is now a coin flip.\n- [meeting, +1]: error 2/3.\n- [win, +1]: error 5/12 ≈ 0.417, more than 1/3.\n- [win, −1]: error 7/12."
+  },
+  {
+   "k": "n",
+   "q": "Give \\(\\epsilon_2\\) and \\(\\alpha_2\\) for [meeting, −1].",
+   "f": [
+    {
+     "l": "epsilon_2",
+     "a": 0.3333333333333333
+    },
+    {
+     "l": "alpha_2",
+     "a": 0.34657359027997264
+    }
+   ],
+   "why": "\\(\\epsilon_2 = \\frac{1}{3}\\), \\(\\alpha_2 = \\frac{1}{2}\\ln\\frac{2/3}{1/3} = \\frac{1}{2}\\ln 2 \\approx 0.3466\\). Lower error → bigger alpha.",
+   "hints": [
+    "epsilon_2 is the weighted error you found for [meeting, −1]. Then use the alpha formula \\(\\alpha = \\frac{1}{2}\\ln\\frac{1-\\epsilon}{\\epsilon}\\).",
+    "\\(\\epsilon_2 = \\frac{1}{6} + \\frac{1}{6}\\). Then $$\\alpha_2 = \\frac{1}{2}\\ln\\frac{1 - 1/3}{1/3}$$",
+    "\\(\\epsilon_2 = \\frac{1}{3}\\). The odds are \\(\\frac{2/3}{1/3} = 2\\), so \\(\\alpha_2 = \\frac{1}{2}\\ln 2 = \\ ?\\)"
+   ],
+   "steps": "Use the weighted error, then the alpha formula.\n\n1. [meeting, −1] is wrong on messages 4 and 5.\n2. \\(\\epsilon_2 = \\frac{1}{6} + \\frac{1}{6} = \\frac{1}{3} \\approx 0.333\\).\n3. \\(1 - \\epsilon_2 = \\frac{2}{3}\\).\n4. Odds: \\(\\frac{2/3}{1/3} = 2\\).\n5. \\(\\ln 2 \\approx 0.6931\\).\n6. \\(\\alpha_2 = \\frac{1}{2} \\cdot 0.6931 \\approx 0.3466\\).\n\n**Answer:** epsilon_2 ≈ 0.333, alpha_2 ≈ 0.3466."
+  },
+  {
+   "k": "m",
+   "q": "Stop after 2 rounds. Each stump votes ±1, and its vote counts \\(\\alpha_m\\) times. A new message arrives: \"meeting today\" (\"today\" is not in the dictionary). Stump 1 is [cash, −1] (\\(\\alpha_1 \\approx 0.2027\\)), stump 2 is [meeting, −1] (\\(\\alpha_2 \\approx 0.3466\\)). What does the combined vote say?",
+   "o": [
+    "+1 (spam)",
+    "−1 (not spam)",
+    "0, a tie"
+   ],
+   "a": 1,
+   "why": "No cash → stump 1 says +1. Meeting present → stump 2 says −1. Sum = 0.2027 − 0.3466 = −0.1438 < 0, so sign = −1. The more accurate stump wins.",
+   "hints": [
+    "This is a weighted vote: each stump says +1 or −1, times its alpha. Start by finding stump 1's vote: is \"cash\" in \"meeting today\"?",
+    "Stump 1 [cash, −1]: no cash → +1. Stump 2 [meeting, −1]: meeting present → −1. Score = \\(0.2027 \\cdot (+1) + 0.3466 \\cdot (-1)\\). The answer is the sign of the score.",
+    "Score = \\(0.2027 - 0.3466 = -0.1438\\). The score is not 0, so \"tie\" is out. Is the sign + or −?"
+   ],
+   "steps": "Add alpha times each stump's vote and take the sign.\n\n1. Stump 1 [cash, −1]: \"cash\" is absent, so it votes +1.\n2. Stump 2 [meeting, −1]: \"meeting\" is present, so it votes −1.\n3. Score = \\(0.2027 \\cdot (+1) + 0.3466 \\cdot (-1)\\).\n4. Score = \\(0.2027 - 0.3466 = -0.1438\\).\n5. The score is negative, so the sign is −1.\n\n**Answer:** −1 (not spam).\n\nWhy the others are wrong:\n- +1 (spam): that is stump 1's vote, but stump 2 has the bigger alpha.\n- 0, a tie: the alphas differ, so the votes do not cancel."
+  },
+  {
+   "k": "insight",
+   "t": "**You found the final classifier.**\n\n$$h_M(x) = \\operatorname{sign}\\left(\\sum_m \\alpha_m \\cdot h(x; \\theta_m)\\right)$$\n\nEach stump votes ±1, weighted by its alpha. A stump with epsilon = ½ gets alpha = 0 (no say); lower epsilon means a louder vote."
+  },
+  {
+   "k": "n",
+   "q": "**New puzzle, regression.** House prices y = 4, 6, 10, 20. You must predict ONE number for every house, with squared error. Try 8 and 10: give the total squared error of each. Then give the residuals \\(r = y - \\hat{y}\\) for ŷ = 10.",
+   "f": [
+    {
+     "l": "SSE at 8",
+     "a": 168,
+     "tol": 0
+    },
+    {
+     "l": "SSE at 10",
+     "a": 152,
+     "tol": 0
+    },
+    {
+     "l": "r^(1)",
+     "a": -6
+    },
+    {
+     "l": "r^(2)",
+     "a": -4
+    },
+    {
+     "l": "r^(3)",
+     "a": 0
+    },
+    {
+     "l": "r^(4)",
+     "a": 10
+    }
+   ],
+   "why": "At 8: 16 + 4 + 4 + 144 = 168. At 10: 36 + 16 + 0 + 100 = 152, smaller; the mean minimizes squared error. Residuals at 10: −6, −4, 0, 10.",
+   "hints": [
+    "Squared error means: for each house, subtract the guess, square it, and add up. Start with the guess 8 and house 1: \\((4 - 8)^2\\).",
+    "$$\\text{SSE}(8) = (4-8)^2 + (6-8)^2 + (10-8)^2 + (20-8)^2$$ $$\\text{SSE}(10) = (4-10)^2 + (6-10)^2 + (10-10)^2 + (20-10)^2$$ Residuals at 10: \\(4 - 10,\\ 6 - 10,\\ 10 - 10,\\ 20 - 10\\).",
+    "SSE(8) = 16 + 4 + 4 + 144 = ?. SSE(10) = 36 + 16 + 0 + 100 = ?. Residuals: −6, −4, 0, ?."
+   ],
+   "steps": "Square each house's miss and add; a residual is y minus the guess.\n\n1. At 8, misses: \\(4-8 = -4\\), \\(6-8 = -2\\), \\(10-8 = 2\\), \\(20-8 = 12\\).\n2. Squares: 16, 4, 4, 144.\n3. SSE(8) = 16 + 4 + 4 + 144 = 168.\n4. At 10, misses: \\(4-10 = -6\\), \\(6-10 = -4\\), \\(10-10 = 0\\), \\(20-10 = 10\\).\n5. Squares: 36, 16, 0, 100.\n6. SSE(10) = 36 + 16 + 0 + 100 = 152. Smaller: 10 is the mean, and the mean minimizes squared error.\n7. Residuals at 10 are the misses from step 4: −6, −4, 0, 10.\n\n**Answer:** SSE at 8 = 168, SSE at 10 = 152, residuals −6, −4, 0, 10."
+  },
+  {
+   "k": "n",
+   "q": "A small tree splits houses {1, 2} from {3, 4} and is fit to the RESIDUALS (−6, −4, 0, 10): each leaf predicts the mean residual in it. Add it with step eta = 0.2: \\(\\hat{y} \\leftarrow 10 + 0.2 \\cdot \\text{leaf}\\). Give the two leaf values, the new prediction for houses 1-2 and 3-4, and house 4's new residual.",
+   "f": [
+    {
+     "l": "leaf {1,2}",
+     "a": -5
+    },
+    {
+     "l": "leaf {3,4}",
+     "a": 5
+    },
+    {
+     "l": "ŷ houses 1,2",
+     "a": 9
+    },
+    {
+     "l": "ŷ houses 3,4",
+     "a": 11
+    },
+    {
+     "l": "new r^(4)",
+     "a": 9
+    }
+   ],
+   "why": "Leaves −5 and 5. ŷ = 10 − 1 = 9 for houses 1, 2 and 10 + 1 = 11 for houses 3, 4. New residuals −5, −3, −1, 9: each moved toward 0. The next tree fits these.",
+   "hints": [
+    "Each leaf predicts the mean residual of its houses. Start with the leaf {1, 2}: average its two residuals.",
+    "Leaf {1, 2} = \\(\\frac{-6 + (-4)}{2}\\). Leaf {3, 4} = \\(\\frac{0 + 10}{2}\\). New predictions: \\(10 + 0.2 \\cdot \\text{leaf}\\). New residual of house 4: \\(20 - \\hat{y}_4\\).",
+    "Leaves −5 and 5. ŷ for houses 1, 2 = 10 − 1 = 9. ŷ for houses 3, 4 = 10 + 1 = 11. House 4's new residual = 20 − 11 = ?"
+   ],
+   "steps": "Fit the leaves to the residuals, then take a small step.\n\n1. Leaf {1, 2} = \\(\\frac{-6 + (-4)}{2} = \\frac{-10}{2} = -5\\).\n2. Leaf {3, 4} = \\(\\frac{0 + 10}{2} = 5\\).\n3. Houses 1, 2: \\(\\hat{y} = 10 + 0.2 \\cdot (-5) = 10 - 1 = 9\\).\n4. Houses 3, 4: \\(\\hat{y} = 10 + 0.2 \\cdot 5 = 10 + 1 = 11\\).\n5. House 4's new residual: \\(20 - 11 = 9\\).\n\n**Answer:** leaf {1,2} = −5, leaf {3,4} = 5, ŷ houses 1,2 = 9, ŷ houses 3,4 = 11, new r^(4) = 9."
+  },
+  {
+   "k": "insight",
+   "t": "**You found GBRT, and the whole recipe.**\n\nGBRT: \\(h^{(0)}\\) = mean of y; residual \\(r^{(i)} = y^{(i)} - \\hat{y}^{(i)}\\) (the negative gradient of \\(\\frac{1}{2}(y - \\hat{y})^2\\)); fit a shallow tree to r (leaf = mean residual); \\(\\hat{y} \\leftarrow \\hat{y} + \\eta \\cdot h^{(\\text{new})}\\); repeat. Trees are built one after another, never in parallel.\n\nAdaBoost recipe:\n1. Dictionary (alphabetical) → 2m stumps; \\(w_0 = \\frac{1}{n}\\).\n2. Each stump's error = weight of the points it gets wrong; [j, −1] has 1 − error of [j, +1]. Pick the lowest (ties: first in order, +1 first).\n3. \\(\\alpha = \\frac{1}{2}\\ln\\frac{1-\\epsilon}{\\epsilon}\\).\n4. New weights: \\(\\frac{w}{2\\epsilon}\\) if wrong, \\(\\frac{w}{2(1-\\epsilon)}\\) if right; the chosen stump now has error ½.\n5. Classify with \\(\\operatorname{sign}\\left(\\sum_m \\alpha_m h_m\\right)\\)."
+  }
+ ],
+ "items": [
+  {
+   "k": "n",
+   "q": "**Drill: alpha.** A stump has weighted error epsilon = 0.3. Compute \\(\\alpha = \\frac{1}{2}\\ln\\frac{1-\\epsilon}{\\epsilon}\\), and \\(e^{\\alpha}\\).",
+   "f": [
+    {
+     "l": "alpha",
+     "a": 0.42364893019360184
+    },
+    {
+     "l": "e^alpha",
+     "a": 1.5275252316519468
+    }
+   ],
+   "why": "\\(\\alpha = \\frac{1}{2}\\ln\\frac{0.7}{0.3} = \\frac{1}{2}\\ln\\frac{7}{3} \\approx 0.4236\\). \\(e^{\\alpha} = \\sqrt{7/3} \\approx 1.5275\\).",
+   "hints": [
+    "Plug epsilon into the alpha formula. Start with the odds \\(\\frac{1-\\epsilon}{\\epsilon}\\).",
+    "$$\\alpha = \\frac{1}{2}\\ln\\frac{0.7}{0.3}, \\qquad e^{\\alpha} = \\sqrt{\\frac{0.7}{0.3}}$$",
+    "Odds = 2.3333 and \\(\\ln 2.3333 = 0.8473\\). So \\(\\alpha = 0.8473 / 2 = \\ ?\\) and \\(e^{\\alpha} = \\sqrt{2.3333} = \\ ?\\)"
+   ],
+   "steps": "Use the alpha formula and the square-root shortcut.\n\n1. \\(1 - \\epsilon = 0.7\\).\n2. Odds: \\(\\frac{0.7}{0.3} = \\frac{7}{3} \\approx 2.3333\\).\n3. \\(\\ln 2.3333 \\approx 0.8473\\).\n4. \\(\\alpha = \\frac{1}{2} \\cdot 0.8473 \\approx 0.4236\\).\n5. \\(e^{\\alpha} = \\sqrt{\\frac{7}{3}} = \\sqrt{2.3333} \\approx 1.5275\\).\n\n**Answer:** alpha ≈ 0.4236, e^alpha ≈ 1.5275."
+  },
+  {
+   "k": "n",
+   "q": "**Drill: weight update.** Chosen stump has epsilon = 0.2. Point P had weight 0.1 and was misclassified; point Q had weight 0.1 and was classified correctly. Give their normalized new weights.",
+   "f": [
+    {
+     "l": "P (wrong)",
+     "a": 0.25
+    },
+    {
+     "l": "Q (right)",
+     "a": 0.0625
+    }
+   ],
+   "why": "Wrong: \\(\\frac{w}{2\\epsilon} = \\frac{0.1}{0.4} = 0.25\\). Right: \\(\\frac{w}{2(1-\\epsilon)} = \\frac{0.1}{1.6} = 0.0625\\).",
+   "hints": [
+    "Use the boosting shortcut: a wrong point's new weight is \\(\\frac{w}{2\\epsilon}\\), a right point's is \\(\\frac{w}{2(1-\\epsilon)}\\). Start with P.",
+    "$$P: \\frac{0.1}{2 \\cdot 0.2}, \\qquad Q: \\frac{0.1}{2 \\cdot 0.8}$$",
+    "P = \\(\\frac{0.1}{0.4} = 0.25\\). Q = \\(\\frac{0.1}{1.6} = \\ ?\\)"
+   ],
+   "steps": "After normalizing, wrong points total ½ and right points total ½, which gives the shortcut.\n\n1. P was wrong: new weight = \\(\\frac{w}{2\\epsilon}\\).\n2. \\(2\\epsilon = 2 \\cdot 0.2 = 0.4\\).\n3. P = \\(\\frac{0.1}{0.4} = 0.25\\).\n4. Q was right: new weight = \\(\\frac{w}{2(1-\\epsilon)}\\).\n5. \\(2(1 - \\epsilon) = 2 \\cdot 0.8 = 1.6\\).\n6. Q = \\(\\frac{0.1}{1.6} = 0.0625\\).\n\n**Answer:** P = 0.25, Q = 0.0625."
+  },
+  {
+   "k": "n",
+   "q": "**Drill: one GBRT step.** y = 2, 4, 9. A stump puts points 1, 2 in one leaf and point 3 alone in the other. eta = 0.1. Give \\(h^{(0)}\\), the residual of point 3, and point 3's new prediction.",
+   "f": [
+    {
+     "l": "h^(0)",
+     "a": 5.0
+    },
+    {
+     "l": "residual 3",
+     "a": 4.0
+    },
+    {
+     "l": "new ŷ_3",
+     "a": 5.4
+    }
+   ],
+   "why": "\\(h^{(0)} = \\frac{15}{3} = 5\\). Residuals −3, −1, 4. Point 3's leaf = 4. \\(\\hat{y}_3 = 5 + 0.1 \\cdot 4 = 5.4\\).",
+   "hints": [
+    "GBRT starts by predicting the mean of y for every point. Start by computing that mean.",
+    "\\(h^{(0)} = \\frac{2 + 4 + 9}{3}\\). Residual of point 3 = \\(9 - h^{(0)}\\). Point 3 is alone in its leaf, so the leaf value is its own residual. New \\(\\hat{y}_3 = h^{(0)} + 0.1 \\cdot \\text{leaf}\\).",
+    "\\(h^{(0)} = 5\\), residual 3 = 4, leaf = 4. New \\(\\hat{y}_3 = 5 + 0.4 = \\ ?\\)"
+   ],
+   "steps": "Mean first, then residuals, then a step of size eta.\n\n1. \\(h^{(0)} = \\frac{2 + 4 + 9}{3} = \\frac{15}{3} = 5\\).\n2. Residuals: \\(2 - 5 = -3\\), \\(4 - 5 = -1\\), \\(9 - 5 = 4\\).\n3. Point 3 is alone in its leaf, so that leaf = mean of {4} = 4.\n4. Step: \\(0.1 \\cdot 4 = 0.4\\).\n5. New \\(\\hat{y}_3 = 5 + 0.4 = 5.4\\).\n\n**Answer:** h^(0) = 5, residual 3 = 4, new ŷ_3 = 5.4."
+  },
+  {
+   "k": "h",
+   "t": "## Traps"
+  },
+  {
+   "k": "m",
+   "q": "Right after round m's update, the stump chosen in round m has weighted error exactly ½ under the new weights.",
+   "o": [
+    "True",
+    "False"
+   ],
+   "a": 0,
+   "why": "True. The update scales wrong points to total ½ and right points to total ½.",
+   "hints": [
+    "This is the boosting property of the weight update. Start by recalling what the wrong points total after normalizing.",
+    "Check: the round-m stump's error under the new weights is the total new weight of the points it got wrong. What is that total?",
+    "After the update, wrong points total ½. So the stump's new error is ½, and the statement is ?"
+   ],
+   "steps": "Use the boosting property.\n\n1. The update multiplies wrong points by \\(e^{\\alpha}\\) and right points by \\(e^{-\\alpha}\\).\n2. With \\(e^{\\alpha} = \\sqrt{\\frac{1-\\epsilon}{\\epsilon}}\\), wrong total becomes \\(\\epsilon \\sqrt{\\frac{1-\\epsilon}{\\epsilon}} = \\sqrt{\\epsilon(1-\\epsilon)}\\).\n3. Right total becomes \\((1-\\epsilon)\\sqrt{\\frac{\\epsilon}{1-\\epsilon}} = \\sqrt{\\epsilon(1-\\epsilon)}\\), the same.\n4. After normalizing, each total is ½.\n5. The stump's error under the new weights = its wrong total = ½.\n\n**Answer:** True.\n\nFalse is wrong because the update is built to make that error exactly ½."
+  },
+  {
+   "k": "m",
+   "q": "With word stumps h = y·X_j, the chosen stump can have weighted error above ½.",
+   "o": [
+    "True",
+    "False"
+   ],
+   "a": 1,
+   "why": "False. Flipping y gives error \\(1 - \\epsilon < \\frac{1}{2}\\), and that flipped stump is also in the set, so argmin never exceeds ½.",
+   "hints": [
+    "Think about flipping y. Start with a stump [j, +1] with error epsilon and ask what [j, −1] scores.",
+    "[j, −1] is wrong exactly where [j, +1] is right, so its error is \\(1 - \\epsilon\\). Both are in the set AdaBoost picks from.",
+    "If \\(\\epsilon > \\frac{1}{2}\\), then \\(1 - \\epsilon < \\frac{1}{2}\\) and the argmin takes the flipped one. So the chosen error can be above ½: ?"
+   ],
+   "steps": "Every stump comes with its flipped partner.\n\n1. [j, −1] disagrees with [j, +1] on every point.\n2. So [j, −1] is wrong exactly where [j, +1] is right.\n3. Its error is \\(1 - \\epsilon\\).\n4. If \\(\\epsilon > \\frac{1}{2}\\), the partner has \\(1 - \\epsilon < \\frac{1}{2}\\).\n5. AdaBoost picks the lowest error, so it never picks one above ½.\n\n**Answer:** False.\n\nTrue is wrong because the flipped stump is always available with a smaller error."
+  },
+  {
+   "k": "m",
+   "q": "If \\(\\epsilon_m = \\frac{1}{2}\\), then \\(\\alpha_m = 0\\) and that learner gets no vote.",
+   "o": [
+    "True",
+    "False"
+   ],
+   "a": 0,
+   "why": "True. \\(\\alpha = \\frac{1}{2}\\ln\\frac{1/2}{1/2} = \\frac{1}{2}\\ln 1 = 0\\).",
+   "hints": [
+    "Plug epsilon = ½ into the alpha formula. Start with the odds \\(\\frac{1-\\epsilon}{\\epsilon}\\).",
+    "$$\\alpha_m = \\frac{1}{2}\\ln\\frac{1 - 1/2}{1/2}$$",
+    "The odds are 1, and \\(\\ln 1 = 0\\), so \\(\\alpha_m = 0\\). A vote times 0 adds nothing. True or false: ?"
+   ],
+   "steps": "Use the alpha formula.\n\n1. \\(1 - \\epsilon = \\frac{1}{2}\\).\n2. Odds: \\(\\frac{1/2}{1/2} = 1\\).\n3. \\(\\ln 1 = 0\\).\n4. \\(\\alpha_m = \\frac{1}{2} \\cdot 0 = 0\\).\n5. Its vote is multiplied by 0, so it adds nothing to the sum.\n\n**Answer:** True.\n\nFalse is wrong because a coin-flip learner gets exactly zero weight."
+  },
+  {
+   "k": "m",
+   "q": "Before normalizing, every point the round-m learner got right is scaled by the same factor.",
+   "o": [
+    "True",
+    "False"
+   ],
+   "a": 0,
+   "why": "True. All right points get \\(e^{-\\alpha_m}\\); all wrong points get \\(e^{\\alpha_m}\\).",
+   "hints": [
+    "Recall the update rule before normalizing. Start with what a correct point is multiplied by.",
+    "Check: does the factor for a correct point depend on the point, or only on \\(\\alpha_m\\)?",
+    "Every correct point gets \\(e^{-\\alpha_m}\\), the same number for all of them. True or false: ?"
+   ],
+   "steps": "Read the update rule.\n\n1. Wrong points are multiplied by \\(e^{\\alpha_m}\\).\n2. Right points are multiplied by \\(e^{-\\alpha_m}\\).\n3. \\(\\alpha_m\\) is one number for the whole round.\n4. So every right point gets the same factor.\n\n**Answer:** True.\n\nFalse is wrong because the factor depends only on right/wrong, not on the point."
+  },
+  {
+   "k": "m",
+   "q": "GBRT trains its trees in parallel, like a random forest.",
+   "o": [
+    "True",
+    "False"
+   ],
+   "a": 1,
+   "why": "False. GBRT is sequential: each tree fits the residuals of the trees before it.",
+   "hints": [
+    "Recall what each new GBRT tree is trained on. Start by asking: can tree 2 be built before tree 1 is done?",
+    "Check: tree m fits the residuals \\(y - \\hat{y}\\), and \\(\\hat{y}\\) includes trees 1 to m−1.",
+    "Tree m needs the earlier trees' output first, so it cannot run at the same time. True or false: ?"
+   ],
+   "steps": "Look at what each tree fits.\n\n1. Tree m is fit to the residuals \\(r = y - \\hat{y}\\).\n2. \\(\\hat{y}\\) is the sum of all earlier trees.\n3. So tree m needs trees 1 to m−1 to be finished first.\n4. That is sequential, not parallel. Random forests are the parallel ones.\n\n**Answer:** False.\n\nTrue is wrong because GBRT trees depend on each other in order."
+  },
+  {
+   "k": "m",
+   "q": "In GBRT with squared loss \\(\\frac{1}{2}(y - \\hat{y})^2\\), the residual \\(y - \\hat{y}\\) is the negative gradient of the loss with respect to ŷ.",
+   "o": [
+    "True",
+    "False"
+   ],
+   "a": 0,
+   "why": "True. \\(\\frac{d}{d\\hat{y}} \\frac{1}{2}(y - \\hat{y})^2 = -(y - \\hat{y})\\), so the negative gradient is \\(y - \\hat{y}\\).",
+   "hints": [
+    "Take the derivative of the loss with respect to ŷ. Start with the chain rule on \\(\\frac{1}{2}(y - \\hat{y})^2\\).",
+    "$$\\frac{d}{d\\hat{y}} \\frac{1}{2}(y - \\hat{y})^2 = (y - \\hat{y}) \\cdot (-1)$$",
+    "The gradient is \\(-(y - \\hat{y})\\). Its negative is \\(y - \\hat{y}\\), the residual. True or false: ?"
+   ],
+   "steps": "Differentiate the loss.\n\n1. Loss: \\(\\frac{1}{2}(y - \\hat{y})^2\\).\n2. Chain rule: \\(\\frac{1}{2} \\cdot 2 (y - \\hat{y}) \\cdot \\frac{d(y - \\hat{y})}{d\\hat{y}}\\).\n3. \\(\\frac{d(y - \\hat{y})}{d\\hat{y}} = -1\\).\n4. Gradient = \\(-(y - \\hat{y})\\).\n5. Negative gradient = \\(y - \\hat{y}\\), the residual.\n\n**Answer:** True.\n\nFalse is wrong because the residual is exactly the negative gradient for this loss."
+  },
+  {
+   "k": "h",
+   "t": "## Your turn\n\nLabels: 1 \"buy cheap pills\" +1, 2 \"cheap flights\" −1, 3 \"buy now\" +1, 4 \"flights now\" +1.\nUse \\(h(X; [j, y]) = y \\cdot X_j\\), ties broken by dictionary order, y = +1 first.\n\n(a) Dictionary and number of weak learners.\n(b) \\(\\theta_1\\), \\(\\epsilon_1\\), \\(\\alpha_1\\).\n(c) Normalized weights after round 1. Which doc has the highest weight, and what is it?\n(d) \\(\\theta_2\\), \\(\\epsilon_2\\), \\(\\alpha_2\\), and the weights after round 2.\n(e) GBRT: y = 12, 16, 20, 32, with docs 1,2 in leaf A and 3,4 in leaf B, eta = 0.5. Give \\(h^{(0)}\\), the residuals, the leaf values, the new predictions and the new residuals."
+  },
+  {
+   "k": "t",
+   "q": "(a) Write the dictionary in order, comma-separated.",
+   "a": [
+    "buy,cheap,flights,now,pills",
+    "[buy,cheap,flights,now,pills]"
+   ],
+   "why": "[buy, cheap, flights, now, pills], j = 1..5.",
+   "hints": [
+    "The dictionary is every word in the four documents, each once, in alphabetical order. Start by listing the words of document 1.",
+    "Words: \"buy cheap pills\", \"cheap flights\", \"buy now\", \"flights now\". Remove repeats, then sort A to Z.",
+    "There are 5 distinct words. The first starts with b and the last starts with p."
+   ],
+   "steps": "Collect every word once and sort.\n\n1. Doc 1: buy, cheap, pills.\n2. Doc 2 adds flights (cheap is a repeat).\n3. Doc 3 adds now (buy is a repeat).\n4. Doc 4 adds nothing new (flights, now are repeats).\n5. Distinct words: buy, cheap, pills, flights, now.\n6. Sorted: buy, cheap, flights, now, pills. Number them j = 1..5.\n\n**Answer:** buy,cheap,flights,now,pills"
+  },
+  {
+   "k": "n",
+   "q": "(a) How many weak learners?",
+   "f": [
+    {
+     "l": "count",
+     "a": 10,
+     "tol": 0
+    }
+   ],
+   "why": "5 × 2 = 10.",
+   "hints": [
+    "Each word gives two stumps: [j, +1] and [j, −1]. Start by counting the words in the dictionary.",
+    "Count = (number of words) × (number of labels) = \\(5 \\times 2\\).",
+    "\\(5 \\times 2 = \\ ?\\)"
+   ],
+   "steps": "Two stumps per word.\n\n1. The dictionary has 5 words.\n2. Each word gives [j, +1] and [j, −1].\n3. Count = \\(5 \\times 2 = 10\\).\n\n**Answer:** 10."
+  },
+  {
+   "k": "n",
+   "q": "(b) Round 1, \\(w_0 = \\frac{1}{4}\\) each. Give \\(\\theta_1\\) = [j, y], \\(\\epsilon_1\\) and \\(\\alpha_1\\).",
+   "f": [
+    {
+     "l": "j",
+     "a": 1,
+     "tol": 0
+    },
+    {
+     "l": "y",
+     "a": 1,
+     "tol": 0
+    },
+    {
+     "l": "epsilon_1",
+     "a": 0.25
+    },
+    {
+     "l": "alpha_1",
+     "a": 0.5493061443340549
+    }
+   ],
+   "why": "Errors y=+1 / y=−1: buy 1/4 / 3/4, cheap 3/4 / 1/4, flights 3/4 / 1/4, now 1/4 / 3/4, pills 1/2 / 1/2. Four-way tie at 1/4; first is [1, +1] (buy), wrong only on doc 4. \\(\\epsilon_1 = \\frac{1}{4}\\), \\(\\alpha_1 = \\frac{1}{2}\\ln 3 \\approx 0.5493\\).",
+   "hints": [
+    "Find each stump's error with weights 1/4. Start with [buy, +1]: it guesses +1 on docs 1, 3 (they contain \"buy\") and −1 on docs 2, 4. Compare with labels +1, −1, +1, +1.",
+    "Error of [j, +1] = \\(\\frac{\\#\\text{wrong}}{4}\\); error of [j, −1] = 1 minus that. Then \\(\\alpha_1 = \\frac{1}{2}\\ln\\frac{1 - \\epsilon_1}{\\epsilon_1}\\). Do this for buy, cheap, flights, now, pills.",
+    "Lowest error is 1/4, tied by [1, +1], [2, −1], [3, −1], [4, +1]. First is [1, +1]. Then \\(\\alpha_1 = \\frac{1}{2}\\ln\\frac{3/4}{1/4} = \\frac{1}{2}\\ln 3 = \\ ?\\)"
+   ],
+   "steps": "Compute every stump's error, take the lowest with the tie rule, then alpha.\n\n1. Labels: doc 1 +1, doc 2 −1, doc 3 +1, doc 4 +1. Each weight 1/4.\n2. [buy, +1]: +1 on 1, 3; −1 on 2, 4. Wrong on 4. Error 1/4. [buy, −1]: 3/4.\n3. [cheap, +1]: +1 on 1, 2. Wrong on 2, 3, 4. Error 3/4. [cheap, −1]: 1/4.\n4. [flights, +1]: +1 on 2, 4. Wrong on 1, 2, 3. Error 3/4. [flights, −1]: 1/4.\n5. [now, +1]: +1 on 3, 4. Wrong on 1. Error 1/4. [now, −1]: 3/4.\n6. [pills, +1]: +1 on 1. Wrong on 3, 4. Error 1/2. [pills, −1]: 1/2.\n7. Lowest is 1/4, a four-way tie. First in order (y = +1 first) is [1, +1], buy.\n8. \\(\\epsilon_1 = \\frac{1}{4} = 0.25\\).\n9. Odds: \\(\\frac{3/4}{1/4} = 3\\). \\(\\ln 3 \\approx 1.0986\\).\n10. \\(\\alpha_1 = \\frac{1}{2} \\cdot 1.0986 \\approx 0.5493\\).\n\n**Answer:** j = 1, y = 1, epsilon_1 = 0.25, alpha_1 ≈ 0.5493."
+  },
+  {
+   "k": "n",
+   "q": "(c) Normalized weights after round 1 for docs 1-4.",
+   "f": [
+    {
+     "l": "w_1(1)",
+     "a": 0.16666666666666666
+    },
+    {
+     "l": "w_1(2)",
+     "a": 0.16666666666666666
+    },
+    {
+     "l": "w_1(3)",
+     "a": 0.16666666666666666
+    },
+    {
+     "l": "w_1(4)",
+     "a": 0.5
+    }
+   ],
+   "why": "Right docs 1, 2, 3: \\(\\frac{1/4}{2 \\cdot 3/4} = \\frac{1}{6}\\) each. Wrong doc 4: \\(\\frac{1/4}{2 \\cdot 1/4} = \\frac{1}{2}\\). (Equivalently \\(Z = \\frac{\\sqrt{3}}{2}\\).)",
+   "hints": [
+    "Use the boosting shortcut. Start by noting which doc \\(\\theta_1\\) = [buy, +1] got wrong: only doc 4.",
+    "Wrong doc: \\(\\frac{w}{2\\epsilon_1} = \\frac{1/4}{2 \\cdot 1/4}\\). Right docs: \\(\\frac{w}{2(1-\\epsilon_1)} = \\frac{1/4}{2 \\cdot 3/4}\\).",
+    "Right docs: \\(\\frac{1/4}{3/2} = \\frac{1}{6}\\) each. Doc 4: \\(\\frac{1/4}{1/2} = \\ ?\\)"
+   ],
+   "steps": "Wrong points total ½, right points total ½.\n\n1. [buy, +1] got only doc 4 wrong. Docs 1, 2, 3 were right.\n2. \\(\\epsilon_1 = \\frac{1}{4}\\), so \\(2\\epsilon_1 = \\frac{1}{2}\\) and \\(2(1 - \\epsilon_1) = \\frac{3}{2}\\).\n3. Docs 1, 2, 3: \\(\\frac{1/4}{3/2} = \\frac{1}{6} \\approx 0.1667\\) each.\n4. Doc 4: \\(\\frac{1/4}{1/2} = \\frac{1}{2} = 0.5\\).\n5. Check: \\(3 \\cdot \\frac{1}{6} + \\frac{1}{2} = 1\\).\n\n**Answer:** w_1(1) ≈ 0.1667, w_1(2) ≈ 0.1667, w_1(3) ≈ 0.1667, w_1(4) = 0.5."
+  },
+  {
+   "k": "t",
+   "q": "(c) Which doc has the highest weight after round 1? Give its number.",
+   "a": [
+    "4",
+    "doc4",
+    "document4"
+   ],
+   "why": "Doc 4 \"flights now\", weight 1/2. It was the only one \\(\\theta_1\\) got wrong.",
+   "hints": [
+    "The point the round 1 stump got wrong gets boosted. Start by recalling which doc [buy, +1] misclassified.",
+    "Compare the four weights from part (c): 1/6, 1/6, 1/6, 1/2.",
+    "The largest is 1/2. It is a single-digit doc number between 1 and 4, and it is the last doc."
+   ],
+   "steps": "The misclassified point gets the biggest weight.\n\n1. [buy, +1] got only doc 4 \"flights now\" wrong.\n2. Weights after round 1: 1/6, 1/6, 1/6, 1/2.\n3. The largest is 1/2, for doc 4.\n\n**Answer:** 4"
+  },
+  {
+   "k": "n",
+   "q": "(d) Round 2 with weights (1/6, 1/6, 1/6, 1/2). Give \\(\\theta_2\\) = [j, y], \\(\\epsilon_2\\) and \\(\\alpha_2\\).",
+   "f": [
+    {
+     "l": "j",
+     "a": 2,
+     "tol": 0
+    },
+    {
+     "l": "y",
+     "a": -1,
+     "tol": 0
+    },
+    {
+     "l": "epsilon_2",
+     "a": 0.16666666666666666
+    },
+    {
+     "l": "alpha_2",
+     "a": 0.8047189562170501
+    }
+   ],
+   "why": "Errors: buy ±1 → 1/2, cheap +1 → 5/6, cheap −1 → 1/6, flights ±1 → 1/2, now +1 → 1/6, now −1 → 5/6, pills +1 → 2/3, pills −1 → 1/3. Tie at 1/6 between [2, −1] and [4, +1]; first is [2, −1] (cheap), wrong only on doc 1. \\(\\epsilon_2 = \\frac{1}{6}\\), \\(\\alpha_2 = \\frac{1}{2}\\ln 5 \\approx 0.8047\\).",
+   "hints": [
+    "The wrong sets are the same as in round 1; only the weights change. Start by listing each stump's wrong docs from part (b), then add the new weights 1/6, 1/6, 1/6, 1/2.",
+    "Wrong sets: buy +1 {4}, cheap +1 {2,3,4}, cheap −1 {1}, flights +1 {1,2,3}, now +1 {1}, pills +1 {3,4}, pills −1 {1,2}. [j, −1] is wrong on the complement. Then \\(\\alpha_2 = \\frac{1}{2}\\ln\\frac{1-\\epsilon_2}{\\epsilon_2}\\).",
+    "Lowest is 1/6, tied by [2, −1] and [4, +1]. First is [2, −1]. Then \\(\\alpha_2 = \\frac{1}{2}\\ln\\frac{5/6}{1/6} = \\frac{1}{2}\\ln 5 = \\ ?\\)"
+   ],
+   "steps": "Reuse the wrong sets with the new weights, pick the lowest, then alpha.\n\n1. Weights: docs 1, 2, 3 → 1/6 each, doc 4 → 1/2.\n2. [buy, +1] wrong {4}: 1/2. [buy, −1] wrong {1, 2, 3}: 1/2.\n3. [cheap, +1] wrong {2, 3, 4}: \\(\\frac{1}{6} + \\frac{1}{6} + \\frac{1}{2} = \\frac{5}{6}\\). [cheap, −1] wrong {1}: 1/6.\n4. [flights, +1] wrong {1, 2, 3}: 1/2. [flights, −1] wrong {4}: 1/2.\n5. [now, +1] wrong {1}: 1/6. [now, −1] wrong {2, 3, 4}: 5/6.\n6. [pills, +1] wrong {3, 4}: \\(\\frac{1}{6} + \\frac{1}{2} = \\frac{2}{3}\\). [pills, −1] wrong {1, 2}: 1/3.\n7. Lowest is 1/6, tied by [2, −1] and [4, +1]. \"cheap\" (j = 2) comes first, so \\(\\theta_2\\) = [2, −1].\n8. \\(\\epsilon_2 = \\frac{1}{6} \\approx 0.1667\\).\n9. Odds: \\(\\frac{5/6}{1/6} = 5\\). \\(\\ln 5 \\approx 1.6094\\).\n10. \\(\\alpha_2 = \\frac{1}{2} \\cdot 1.6094 \\approx 0.8047\\).\n\n**Answer:** j = 2, y = −1, epsilon_2 ≈ 0.1667, alpha_2 ≈ 0.8047."
+  },
+  {
+   "k": "n",
+   "q": "(d) Normalized weights after round 2 for docs 1-4.",
+   "f": [
+    {
+     "l": "w_2(1)",
+     "a": 0.5
+    },
+    {
+     "l": "w_2(2)",
+     "a": 0.1
+    },
+    {
+     "l": "w_2(3)",
+     "a": 0.1
+    },
+    {
+     "l": "w_2(4)",
+     "a": 0.3
+    }
+   ],
+   "why": "Doc 1 (wrong): \\(\\frac{1/6}{1/3} = \\frac{1}{2}\\). Docs 2, 3: \\(\\frac{1/6}{5/3} = \\frac{1}{10}\\). Doc 4: \\(\\frac{1/2}{5/3} = \\frac{3}{10}\\). Sum = 1.",
+   "hints": [
+    "Use the shortcut again with \\(\\epsilon_2 = \\frac{1}{6}\\). Start by noting which doc [cheap, −1] got wrong: only doc 1.",
+    "Doc 1 (wrong): \\(\\frac{1/6}{2 \\cdot 1/6}\\). Docs 2, 3 (right): \\(\\frac{1/6}{2 \\cdot 5/6}\\). Doc 4 (right): \\(\\frac{1/2}{2 \\cdot 5/6}\\).",
+    "Doc 1 = 1/2, docs 2, 3 = \\(\\frac{1/6}{5/3} = \\frac{1}{10}\\). Doc 4 = \\(\\frac{1/2}{5/3} = \\ ?\\)"
+   ],
+   "steps": "Wrong: \\(\\frac{w}{2\\epsilon_2}\\). Right: \\(\\frac{w}{2(1-\\epsilon_2)}\\).\n\n1. [cheap, −1] got only doc 1 wrong.\n2. \\(2\\epsilon_2 = \\frac{1}{3}\\) and \\(2(1 - \\epsilon_2) = \\frac{5}{3}\\).\n3. Doc 1: \\(\\frac{1/6}{1/3} = \\frac{1}{2} = 0.5\\).\n4. Doc 2: \\(\\frac{1/6}{5/3} = \\frac{1}{10} = 0.1\\).\n5. Doc 3: same as doc 2, 0.1.\n6. Doc 4: \\(\\frac{1/2}{5/3} = \\frac{3}{10} = 0.3\\).\n7. Check: \\(0.5 + 0.1 + 0.1 + 0.3 = 1\\).\n\n**Answer:** w_2(1) = 0.5, w_2(2) = 0.1, w_2(3) = 0.1, w_2(4) = 0.3."
+  },
+  {
+   "k": "n",
+   "q": "(e) GBRT: give \\(h^{(0)}\\), the residuals \\(r^{(1..4)}\\), and the leaf values A and B.",
+   "f": [
+    {
+     "l": "h^(0)",
+     "a": 20.0
+    },
+    {
+     "l": "r^(1)",
+     "a": -8.0
+    },
+    {
+     "l": "r^(2)",
+     "a": -4.0
+    },
+    {
+     "l": "r^(3)",
+     "a": 0.0
+    },
+    {
+     "l": "r^(4)",
+     "a": 12.0
+    },
+    {
+     "l": "leaf A",
+     "a": -6.0
+    },
+    {
+     "l": "leaf B",
+     "a": 6.0
+    }
+   ],
+   "why": "\\(h^{(0)} = \\frac{80}{4} = 20\\). Residuals −8, −4, 0, 12. Leaf A = \\(\\frac{-8 - 4}{2} = -6\\), leaf B = \\(\\frac{0 + 12}{2} = 6\\).",
+   "hints": [
+    "GBRT starts with the mean of y. Start by adding up 12, 16, 20, 32.",
+    "\\(h^{(0)} = \\frac{12 + 16 + 20 + 32}{4}\\). Residuals \\(r = y - h^{(0)}\\). Leaf A = mean of \\(r^{(1)}, r^{(2)}\\); leaf B = mean of \\(r^{(3)}, r^{(4)}\\).",
+    "\\(h^{(0)} = 20\\). Residuals −8, −4, 0, 12. Leaf A = \\(\\frac{-12}{2} = -6\\). Leaf B = \\(\\frac{12}{2} = \\ ?\\)"
+   ],
+   "steps": "Mean, then residuals, then mean residual per leaf.\n\n1. Sum of y: 12 + 16 + 20 + 32 = 80.\n2. \\(h^{(0)} = \\frac{80}{4} = 20\\).\n3. \\(r^{(1)} = 12 - 20 = -8\\).\n4. \\(r^{(2)} = 16 - 20 = -4\\).\n5. \\(r^{(3)} = 20 - 20 = 0\\).\n6. \\(r^{(4)} = 32 - 20 = 12\\).\n7. Leaf A (docs 1, 2): \\(\\frac{-8 + (-4)}{2} = \\frac{-12}{2} = -6\\).\n8. Leaf B (docs 3, 4): \\(\\frac{0 + 12}{2} = 6\\).\n\n**Answer:** h^(0) = 20, residuals −8, −4, 0, 12, leaf A = −6, leaf B = 6."
+  },
+  {
+   "k": "n",
+   "q": "(e) Give the new predictions ŷ and the new residuals for docs 1-4.",
+   "f": [
+    {
+     "l": "ŷ(1)",
+     "a": 17.0
+    },
+    {
+     "l": "ŷ(2)",
+     "a": 17.0
+    },
+    {
+     "l": "ŷ(3)",
+     "a": 23.0
+    },
+    {
+     "l": "ŷ(4)",
+     "a": 23.0
+    },
+    {
+     "l": "new r^(1)",
+     "a": -5.0
+    },
+    {
+     "l": "new r^(2)",
+     "a": -1.0
+    },
+    {
+     "l": "new r^(3)",
+     "a": -3.0
+    },
+    {
+     "l": "new r^(4)",
+     "a": 9.0
+    }
+   ],
+   "why": "Docs 1, 2: \\(20 + 0.5 \\cdot (-6) = 17\\). Docs 3, 4: \\(20 + 0.5 \\cdot 6 = 23\\). New residuals: 12−17 = −5, 16−17 = −1, 20−23 = −3, 32−23 = 9.",
+   "hints": [
+    "Take one step: new prediction = old prediction + eta × leaf value. Start with docs 1, 2 in leaf A.",
+    "Docs 1, 2: \\(20 + 0.5 \\cdot (-6)\\). Docs 3, 4: \\(20 + 0.5 \\cdot 6\\). New residual = y − new ŷ for each doc.",
+    "ŷ = 17, 17, 23, 23. New residuals: 12 − 17 = −5, 16 − 17 = −1, 20 − 23 = −3, 32 − 23 = ?"
+   ],
+   "steps": "Step each leaf's prediction by eta times the leaf value, then recompute residuals.\n\n1. Docs 1, 2: \\(0.5 \\cdot (-6) = -3\\), so \\(\\hat{y} = 20 - 3 = 17\\).\n2. Docs 3, 4: \\(0.5 \\cdot 6 = 3\\), so \\(\\hat{y} = 20 + 3 = 23\\).\n3. New \\(r^{(1)} = 12 - 17 = -5\\).\n4. New \\(r^{(2)} = 16 - 17 = -1\\).\n5. New \\(r^{(3)} = 20 - 23 = -3\\).\n6. New \\(r^{(4)} = 32 - 23 = 9\\).\n\n**Answer:** ŷ = 17, 17, 23, 23; new residuals −5, −1, −3, 9."
+  }
+ ]
+}

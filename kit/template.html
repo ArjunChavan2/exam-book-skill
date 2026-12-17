@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>__TITLE__</title>
+<meta name="claude:search" content="__SEARCH__">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&family=Red+Hat+Display:wght@600;800&family=Red+Hat+Mono&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--desk:light-dark(#3a4150,#16191f);--paper:light-dark(#fdfdfa,#23262d);--ink:light-dark(#1b1e24,#e7e5de);--mute:light-dark(#5f6672,#a3a8b2);--line:light-dark(#dcdfe4,#3a3e47);--soft:light-dark(#f1f3f6,#2c3038);--cloth:#1f4e5f;--foil:#eef3f1;--acc:light-dark(#1f6f86,#7cc6d9)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--desk);color:var(--ink);font:16px/1.6 Literata,Georgia,serif;overflow-x:clip}
+.stage{min-height:100vh;display:grid;place-items:center;padding:28px 104px}
+.book{position:relative;width:min(1180px,100%);height:min(88vh,880px);display:grid;grid-template-columns:1fr 1fr;perspective:2600px;transition:transform .9s ease}
+.book:not(.open){transform:translateX(-25%)}
+.book::after{content:"";position:absolute;inset:6px -6px -8px -6px;border-radius:12px;background:light-dark(#e3e1da,#14161a);box-shadow:0 30px 60px rgba(0,0,0,.45);z-index:-1}
+.page{background:var(--paper);overflow-y:auto;padding:28px 40px 40px;position:relative;scrollbar-width:thin}
+.page.l{border-radius:10px 0 0 10px;box-shadow:inset -30px 0 30px -28px rgba(0,0,0,.35)}
+.page.r{border-radius:0 10px 10px 0;box-shadow:inset 30px 0 30px -28px rgba(0,0,0,.35)}
+.book:not(.open) .page.l,.book:not(.open) .tabs{visibility:hidden}
+.run{font:600 12.5px "Red Hat Display",sans-serif;color:var(--mute);display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:22px}
+.folio{text-align:center;font-size:13px;color:var(--mute);margin-top:36px}
+.turn{animation:turn .35s ease}
+@keyframes turn{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:none}}
+.l.turn{animation-name:turnl}@keyframes turnl{from{opacity:0;transform:translateX(-12px)}to{opacity:1;transform:none}}
+
+.cover{position:absolute;top:0;bottom:0;left:50%;width:50%;transform-origin:left center;transition:transform .9s ease;transform-style:preserve-3d;z-index:6;cursor:pointer;border:0;padding:0;background:none;font:inherit;color:inherit;text-align:center}
+.cover .face{position:absolute;inset:0;backface-visibility:hidden;border-radius:4px 12px 12px 4px;background:var(--cloth);background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.03) 0 2px,transparent 2px 5px);box-shadow:inset 14px 0 18px -10px rgba(0,0,0,.5);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px;padding:40px;color:var(--foil)}
+.face .rule{width:60%;border-top:1.5px solid var(--foil);opacity:.6}
+.face h1{font:800 clamp(34px,4.4vw,56px)/1.02 "Red Hat Display",sans-serif;margin:0}
+.face p{margin:0;font-size:17px;opacity:.9}
+.face .open-hint{margin-top:30px;font:600 15px "Red Hat Display",sans-serif;border:1.5px solid var(--foil);border-radius:99px;padding:10px 22px}
+.book.open .cover{transform:rotateY(-180deg);pointer-events:none}
+.cover:focus-visible .open-hint{outline:3px solid #fff;outline-offset:3px}
+
+.tabs{display:contents}
+.tab{position:absolute;width:98px;height:calc(9.2% - 6px);border:0;cursor:pointer;font:600 13.5px/1.15 "Red Hat Display",sans-serif;color:#13202a;padding:0 10px;display:flex;align-items:center;gap:6px;white-space:nowrap;transition:top .3s,left .3s,right .3s,filter .2s;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.tab.R{left:100%;border-radius:0 10px 10px 0}
+.tab.L{right:100%;border-radius:10px 0 0 10px;flex-direction:row-reverse}
+.tab:hover{filter:brightness(1.08)}
+.tab[aria-current=page]{outline:3px solid var(--paper);outline-offset:-3px}
+.tab b{font-weight:800}
+.tab:focus-visible{outline:3px solid #fff;outline-offset:2px}
+
+h1,h2,h3{font-family:"Red Hat Display",sans-serif;line-height:1.15}
+.page h1{font-size:clamp(26px,2.6vw,34px);font-weight:800;margin:0 0 16px}
+.page h2{font-size:20px;margin:28px 0 8px}
+.page h3{font-size:17px;margin:20px 0 6px}
+.page p,.page li{max-width:66ch}
+.kicker{font:600 14px "Red Hat Display",sans-serif;color:var(--acc);margin:0 0 4px}
+code{font:14.5px "Red Hat Mono",monospace;background:var(--soft);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+pre{background:var(--soft);padding:10px 12px;border-radius:6px;overflow-x:auto}pre code{padding:0;background:none}
+.scroll{overflow-x:auto;margin:10px 0}
+table{border-collapse:collapse;font-size:14.5px}th,td{border:1px solid var(--line);padding:5px 9px;text-align:start;vertical-align:top}th{background:var(--soft)}
+blockquote{margin:10px 0;padding:2px 14px;border-inline-start:3px solid var(--acc);background:var(--soft)}
+
+.toc{list-style:none;padding:0;margin:8px 0 0}
+.toc li{max-width:none}
+.toc a{display:flex;align-items:baseline;gap:10px;padding:9px 0;color:inherit;text-decoration:none;min-height:44px}
+.toc a:hover .t,.toc a:focus-visible .t{color:var(--acc);text-decoration:underline}
+.toc .n{font:800 15px "Red Hat Display",sans-serif;width:2.2em;flex:none;display:flex;align-items:center;gap:6px}
+.toc .n i{width:10px;height:10px;border-radius:2px;display:inline-block}
+.toc .dots{flex:1;border-bottom:1.5px dotted var(--mute);transform:translateY(-5px)}
+.toc .p{font-variant-numeric:tabular-nums;color:var(--mute)}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:8px 0 18px}
+.facts dt{font-weight:700}.facts dd{margin:0}
+
+.sol{margin-top:26px}
+.sol>button,.pager button{font:600 15px "Red Hat Display",sans-serif;min-height:44px;padding:9px 16px;border-radius:8px;cursor:pointer}
+.sol>button{border:2px solid var(--acc);background:transparent;color:var(--acc)}
+.sol>div{margin-top:12px;padding:2px 16px 10px;border:1.5px dashed var(--line);border-radius:10px}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:30px}
+.pager button{border:1px solid var(--line);background:var(--soft);color:var(--ink)}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+
+
+.ex{border:1.5px solid var(--line);border-radius:10px;padding:10px 14px 12px;margin:14px 0;position:relative}
+.ex.ok{border-color:#2f8a5b}.ex.bad{border-color:#c2412f}.ex.rev{border-color:#b08a1e}
+.ex .q>:first-child{margin-top:0}.ex .q>:last-child{margin-bottom:6px}
+.ex .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ex label{display:flex;align-items:center;gap:6px;font-size:15px}
+.ex .dp{font:12px "Red Hat Display",sans-serif;color:var(--mute);white-space:nowrap}
+.ex input{font:16px "Red Hat Mono",monospace;width:9.5em;min-height:44px;padding:6px 8px;border:1.5px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink)}
+.ex input:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
+.ex input.good{border-color:#2f8a5b}.ex input.wrong{border-color:#c2412f}
+.ex button{font:600 14.5px "Red Hat Display",sans-serif;min-height:44px;padding:8px 14px;border-radius:8px;cursor:pointer;border:1px solid var(--line);background:var(--soft);color:var(--ink)}
+.ex button.go{background:var(--acc);border-color:var(--acc);color:var(--paper)}
+.ex button.pick[aria-pressed=true]{outline:2.5px solid var(--acc)}
+.ex .fb{font-size:15px;margin-top:8px}.ex .fb:empty{display:none}
+.ex .fb b.y{color:#2f8a5b}.ex .fb b.n{color:#c2412f}
+.katex{font-size:1.05em}.katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.ex .val .katex{font-size:1.45em;color:var(--ink,#222)}
+.ex .val{font-size:13px;color:var(--mute);font-family:"Red Hat Mono",monospace}
+.ex .mark{position:absolute;top:8px;right:12px;font:800 18px "Red Hat Display",sans-serif}
+.score{display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:space-between;background:var(--soft);border-radius:10px;padding:10px 14px;margin:18px 0 4px;font:600 15px "Red Hat Display",sans-serif}
+.score .bar{flex:1 1 140px;height:8px;border-radius:9px;background:var(--line);overflow:hidden}.score .bar i{display:block;height:100%;background:#2f8a5b}
+.tab .done{font-weight:800;color:#145c38}
+.tab{font-size:13px}.tab.R{justify-content:flex-start}
+.page:focus{outline:none}
+.score button{font:600 14px "Red Hat Display",sans-serif;min-height:40px;padding:6px 12px;border-radius:8px;cursor:pointer;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
+.insight{margin:14px 0;padding:10px 16px;border-radius:10px;background:light-dark(#e6f3f6,#18313a);border-inline-start:4px solid var(--acc)}
+.insight>:first-child{margin-top:4px}.insight>:last-child{margin-bottom:4px}
+.locked{display:grid;place-items:center;text-align:center;gap:4px;min-height:60%;color:var(--mute);padding:40px 10px}.locked h2{color:var(--ink);margin:6px 0 0}
+.unlocked{font:600 15px "Red Hat Display",sans-serif;color:#145c38;background:light-dark(#e3f4ea,#16302a);border-radius:10px;padding:10px 14px;margin-bottom:10px}
+.unlocked.flash{animation:fl 1.2s ease}@keyframes fl{0%{box-shadow:0 0 0 0 rgba(47,138,91,.6)}100%{box-shadow:0 0 0 14px rgba(47,138,91,0)}}
+.dhead{display:flex;justify-content:space-between;align-items:center;gap:10px}.dhead h2{margin:18px 0 4px}
+.dhead button{font:600 14px "Red Hat Display",sans-serif;min-height:40px;padding:6px 12px;border-radius:8px;cursor:pointer;border:1px solid var(--line);background:var(--soft);color:var(--ink)}
+@media(max-width:860px){
+ .stage{padding:12px;place-items:start center}
+ .book{height:auto;grid-template-columns:1fr;perspective:none}
+ .book:not(.open){transform:none;min-height:80vh}
+ .cover{left:0;width:100%}
+ .book.open .cover{display:none}
+ .page.l,.page.r{border-radius:0;box-shadow:none;overflow:visible;padding:22px 20px 28px}
+ .page.l{border-radius:10px 10px 0 0}.page.r{border-radius:0 0 10px 10px;border-top:1px dashed var(--line)}
+ .tabs{display:flex;gap:4px;overflow-x:auto;position:sticky;top:0;z-index:4;padding:6px 0;background:var(--desk);order:-1}
+ .tab,.tab.L,.tab.R{position:static;flex-direction:row;width:auto;height:44px;flex:none;padding:0 12px;border-radius:8px 8px 0 0}
+}
+@media(prefers-reduced-motion:reduce){.book,.cover,.tab{transition:none}.turn,.l.turn,.unlocked.flash{animation:none}}
+.sheetbtn{position:fixed;right:18px;bottom:18px;z-index:50;font:600 14px "Red Hat Display",sans-serif;background:var(--cloth);color:var(--foil);border:0;border-radius:999px;padding:11px 18px;box-shadow:0 6px 18px #0005;cursor:pointer}
+.sheet{width:min(700px,94vw);max-height:88vh;padding:0;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink)}
+.sheet::backdrop{background:#0008}
+.sheethead{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;padding:12px 18px;background:var(--paper);border-bottom:1px solid var(--line);font-family:"Red Hat Display",sans-serif}
+.sheethead button{font:inherit;background:var(--soft);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:4px 12px;cursor:pointer}
+.sheetbody{padding:14px;display:grid;gap:14px;justify-items:center;background:var(--soft)}
+/* one 8.5x11 page: 34 x 44 quarter-inch squares, darker line every inch, 0.5in margins */
+.gp{position:relative;width:min(640px,86vw);aspect-ratio:8.5/11;background-color:#fcfdfd;color:#1b1e24;box-shadow:0 2px 10px #0003;
+  background-image:linear-gradient(#7fb3cf55 1px,transparent 1px),linear-gradient(90deg,#7fb3cf55 1px,transparent 1px),linear-gradient(#bcd9e866 1px,transparent 1px),linear-gradient(90deg,#bcd9e866 1px,transparent 1px);
+  background-size:calc(100%/8.5) calc(100%/11),calc(100%/8.5) calc(100%/11),calc(100%/34) calc(100%/44),calc(100%/34) calc(100%/44)}
+.gp .gpin{position:absolute;inset:4.55% 5.88%;overflow:hidden;font-size:12.5px;line-height:1.4}
+.gp .gpin>*{margin:0 0 6px}.gp h2,.gp h3{font:700 13.5px "Red Hat Display",sans-serif;margin:8px 0 3px;color:#1f4e5f;border-bottom:1px solid #1f4e5f55}
+.gp .katex-display{margin:4px 0}
+.gp .side{position:absolute;top:1%;right:2%;font:600 10.5px "Red Hat Display",sans-serif;color:#5f6672;letter-spacing:.06em;text-transform:uppercase}
+.gp.over .side{color:#b3261e}.gp.over{outline:2px solid #b3261e}
+.sheetbody .empty{color:#5f6672;font-style:italic}
+.hints{margin-top:10px;display:grid;gap:6px}.hint{background:var(--soft);border-left:3px solid var(--acc);border-radius:4px;padding:6px 10px;font-size:15px}.hint>p{display:inline}.hint b{font:600 12.5px "Red Hat Display",sans-serif;color:var(--acc);margin-right:4px}
+.steps{margin-top:8px}.steps summary{cursor:pointer;font:600 13.5px "Red Hat Display",sans-serif;color:var(--acc)}
+</style></head><body>
+<button class="sheetbtn" id="sheetbtn" hidden aria-haspopup="dialog">Cheat sheet</button>
+<dialog class="sheet" id="sheet" aria-label="Cheat sheet"><div class="sheethead"><b>Cheat sheet</b><button id="sheetx" aria-label="Close cheat sheet">Close</button></div><div class="sheetbody" id="sheetbody"></div></dialog>
+<div class="stage">
+<div class="book" id="book">
+ <button class="cover" id="cover" aria-label="Open the book">
+  <span class="face"><span class="rule"></span><h1 id="cvtitle"></h1><span class="rule"></span><p id="cvsub"></p><span class="open-hint">Open the book</span></span>
+ </button>
+ <div class="tabs" id="tabs"></div>
+ <section class="page l" id="pl" tabindex="-1"></section>
+ <section class="page r" id="pr" tabindex="-1"></section>
+</div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/15.0.7/marked.min.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js"></script>
+<script>
+{
+const L = __DATA__, B = __BOOK__;
+document.getElementById('cvtitle').innerHTML = B.cover_lines.map(x => x.replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'})[c])).join('<br>');
+document.getElementById('cvsub').textContent = B.subtitle;
+const SHORT = B.short;
+const COL = ["#f2c14e","#9fd8a6","#f59e8b","#8ec5f2","#c9b3f5","#f5a8cf","#a7e3df","#f7d59c","#b9cf7a"];
+const book = document.getElementById('book'), cover = document.getElementById('cover'), tabs = document.getElementById('tabs'),
+      pl = document.getElementById('pl'), pr = document.getElementById('pr');
+// math: $$...$$ display, \(...\) inline; pulled out before marked so _ and \ survive
+// plain-text subscripts outside math and code: γ_A, x_{t-1}, epsilon_1 → <sub>
+const SUB = /(`[^`]*`)|([A-Za-z\u00c0-\u024f\u0370-\u03ff][\u0300-\u036f]*[²³]?)_(\{[^}\s]+\}|[A-Za-z0-9]+)/g;
+const TEX = (t, d) => window.katex ? katex.renderToString(t, {displayMode: d, throwOnError: false}) : t;
+const math = (s, f) => { const m = []; s = s.replace(/\$\$([\s\S]+?)\$\$|\\\(([\s\S]+?)\\\)/g, (_, d, i) => (m.push(d !== undefined ? TEX(d, true) : TEX(i, false)), `${m.length - 1}`)); s = s.replace(SUB, (w, c, b, x) => c ? w : `${b}<sub>${x.replace(/^\{|\}$/g, '')}</sub>`); return f(s).replace(/(\d+)/g, (_, k) => m[k]); };
+const mdi = s => math(s, marked.parseInline);
+const md = s => math(s, marked.parse).replace(/<table>/g,'<div class="scroll"><table>').replace(/<\/table>/g,'</table></div>');
+const T = [{id:'contents', s:'Contents', c:'#e6e8eb'}, ...L.map((l,i) => ({id:l.id, s:SHORT[i], n:+l.n, c:COL[i % COL.length]}))];
+const page = i => 2*i + 1;  // lesson i starts on page 2i+1
+// every numeric answer: 2 decimals, or 3 sig figs when |a| < 0.1; f.dp overrides
+const dp = f => f.dp ?? (!f.a || Math.abs(f.a) >= 0.1 ? 2 : Math.min(6, 2 - Math.floor(Math.log10(Math.abs(f.a)))));
+const lab = l => +l.n ? `Lesson ${+l.n}` : SHORT[L.indexOf(l)];
+const step = Math.min(9.6, 96 / T.length);
+tabs.innerHTML = T.map((t,i) => `<button class="tab" data-id="${t.id}" style="background:${t.c};top:${2 + i*step}%;height:calc(${step - .4}% - 6px)" aria-label="${t.n ? 'Lesson ' + t.n + ': ' : ''}${t.s}">${t.n ? `<b>${t.n}</b>` : ''}${t.s}</button>`).join('');
+
+const run = (a,b) => `<div class="run"><span>${a}</span><span>${b}</span></div>`;
+function contents(){
+  pl.innerHTML = run(B.title,'') + `<h1>Contents</h1><ol class="toc">${L.map((l,i) =>
+    `<li><a href="#${l.id}"><span class="n"><i style="background:${T[i+1].c}"></i>${+l.n || ''}</span><span class="t">${l.t}</span><span class="dots"></span><span class="p">${page(+l.n)}</span></a></li>`).join('')}</ol><div class="folio">ii</div>`;
+  pr.innerHTML = run('','How to use this book') + md(B.intro_md) + `<div class="folio">iii</div>`;
+}
+const pager = i => `<div class="pager"><button data-go="${i ? L[i-1].id : 'contents'}">← ${i ? SHORT[i-1] : 'Contents'}</button>${i < L.length-1 ? `<button data-go="${L[i+1].id}">${SHORT[i+1]} →</button>` : ''}</div>`;
+function lesson(i){
+  const l = L[i], cut = l.md.search(/^## Worked example/m), a = cut < 0 ? l.md : l.md.slice(0,cut), b = cut < 0 ? '' : l.md.slice(cut);
+  const trap = b.search(/^## Traps/m), shown = l.ex && trap >= 0 ? b.slice(0, trap) : b;
+  const notes = a.replace(/^# Lesson \d+:.*$/m, '');
+  const kicker = `<p class="kicker">${lab(l)}</p><h1>${l.t}</h1>`;
+  const rest = md(shown) + (l.ex ? practice(l) : '') + `<div class="sol"><button aria-expanded="false" data-sol>Show full worked solution</button><div hidden>${md(l.key)}</div></div>`;
+  if (!l.dis) {
+    pl.innerHTML = run(B.title, '') + kicker + md(notes) + `<div class="folio">${page(+l.n)}</div>`;
+    pr.innerHTML = run('', +l.n ? `${lab(l)} · ${SHORT[i]}` : SHORT[i]) + rest + pager(i) + `<div class="folio">${page(+l.n)+1}</div>`;
+    return;
+  }
+  const done = discDone(l);
+  pl.innerHTML = run(B.title, '') + kicker + discovery(l) + `<div class="folio">${page(+l.n)}</div>`;
+  pr.innerHTML = run('', +l.n ? `${lab(l)} · ${SHORT[i]}` : SHORT[i]) + (done
+    ? `<div class="unlocked">You worked it out. Here are the notes, then exam-style practice.</div>` + md(notes) + rest
+    : `<div class="locked"><svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg><h2>Notes and practice are locked</h2><p>Work through the discovery on the left page. These notes unlock once you've found the ideas yourself.</p><p class="val">${discCount(l)}</p></div>`)
+    + pager(i) + `<div class="folio">${page(+l.n)+1}</div>`;
+}
+
+// ---- answer checking ----
+// Tiny expression parser: numbers, + - * / ^, parentheses, implicit multiplication, sqrt ln log log2 exp, e, pi.
+// parses an answer to {v: value, t: TeX}; NaN/'' when it does not parse
+function parseExpr(src){
+  const s = src.replace(/[−–]/g,'-').replace(/[×·]/g,'*').replace(/÷/g,'/').replace(/√/g,'sqrt').replace(/π/g,'pi').replace(/,/g,'').trim().toLowerCase();
+  if (!s) return {v: NaN, t: ''};
+  const tk = s.match(/\d*\.\d+(?:e[+-]?\d+)?|\d+(?:e[+-]?\d+)?|log10|log2|[a-z]+|[-+*/^()]|\S/g); let i = 0;
+  const F = {sqrt:Math.sqrt, ln:Math.log, log:Math.log, log2:Math.log2, log10:Math.log10, exp:Math.exp}, C = {e:Math.E, pi:Math.PI};
+  const FT = {ln:'\\ln', log:'\\log', log2:'\\log_2', log10:'\\log_{10}'}, CT = {e:'e', pi:'\\pi'};
+  const peek = () => tk[i], next = () => tk[i++];
+  const startsAtom = t => t !== undefined && (/^[\d.]/.test(t) || /^[a-z]/.test(t) || t === '(');
+  const br = x => x.p ?? x.t;   // contents without the outer parentheses
+  const N = (v, t, p) => ({v, t, p});
+  function expr(){ let a = term(); while (peek()==='+'||peek()==='-'){ const o = next(), b = term(); a = N(o==='+' ? a.v+b.v : a.v-b.v, `${a.t} ${o} ${b.t}`); } return a; }
+  function term(){ let a = unary(); for(;;){
+    if (peek()==='*'){ next(); const b = unary(); a = N(a.v*b.v, `${a.t} \\cdot ${b.t}`); }
+    else if (peek()==='/'){ next(); const b = unary(); a = N(a.v/b.v, `\\frac{${br(a)}}{${br(b)}}`); }
+    else if (startsAtom(peek())){ const b = pow(); a = N(a.v*b.v, /^\d/.test(b.t) ? `${a.t} \\cdot ${b.t}` : `${a.t}\\,${b.t}`); }
+    else return a; } }
+  function unary(){ if (peek()==='-'){ next(); const a = unary(); return N(-a.v, '-' + a.t); } if (peek()==='+'){ next(); return unary(); } return pow(); }
+  function pow(){ const b = atom(); if (peek()==='^'){ next(); const e = unary(); return N(b.v ** e.v, `{${b.t}}^{${br(e)}}`); } return b; }
+  function atom(){
+    const t = next(); if (t === undefined) throw 0;
+    if (t === '('){ const a = expr(); if (next() !== ')') throw 0; return N(a.v, `\\left(${a.t}\\right)`, a.t); }
+    if (/^[\d.]/.test(t)) return N(parseFloat(t), t.replace(/e([+-]?\d+)$/, '\\times 10^{$1}'));
+    if (t in C) return N(C[t], CT[t]);
+    if (t in F){ const a = peek()==='(' ? atom() : unary(), v = F[t](a.v);
+      return N(v, t==='sqrt' ? `\\sqrt{${br(a)}}` : t==='exp' ? `e^{${br(a)}}` : `${FT[t]} ${a.t}`); }
+    throw 0;
+  }
+  try { const a = expr(); return i === tk.length ? a : {v: NaN, t: ''}; } catch { return {v: NaN, t: ''}; }
+}
+const evalExpr = src => parseExpr(src).v;
+const norm = s => s.toLowerCase().replace(/\s+/g,'').replace(/[−–]/g,'-');
+const KEY = B.storage_key + ':';
+const load = (k) => { try { return JSON.parse(localStorage.getItem(KEY+k)) || {}; } catch { return {}; } };
+const save = (k, st) => { try { localStorage.setItem(KEY+k, JSON.stringify(st)); } catch {} };
+const scored = it => it.k !== 'h' && it.k !== 'insight';
+const sk = (l, set) => set === 'd' ? l.id + ':d' : l.id;   // storage key per set
+const list = (l, set) => set === 'd' ? l.dis : l.ex;
+const fin = r => r === 'ok' || r === 'rev';
+function discDone(l){ const st = load(sk(l,'d')); return !l.dis || l.dis.every((it,j) => !scored(it) || fin(st[j]?.r)); }
+function discCount(l){ const st = load(sk(l,'d')), its = l.dis.map((it,j)=>[it,j]).filter(([it])=>scored(it)); return `${its.filter(([,j]) => fin(st[j]?.r)).length} of ${its.length} discovery steps done`; }
+function tally(l){ const st = load(sk(l,'p')), its = (l.ex||[]).map((it,j)=>[it,j]).filter(([it])=>scored(it)); return {n: its.length, ok: its.filter(([,j]) => st[j]?.r === 'ok').length}; }
+
+function renderItem(it, j, st, set){
+  if (it.k === 'h') return md(it.t);
+  if (it.k === 'insight') return `<div class="insight">${md(it.t)}</div>`;
+  const s = st[j] || {}, cls = s.r === 'ok' ? 'ok' : s.r === 'bad' ? 'bad' : s.r === 'rev' ? 'rev' : '';
+  const mark = s.r === 'ok' ? '✓' : s.r === 'rev' ? '◐' : s.r === 'bad' ? '✗' : '';
+  const q = v => (v||'').replace(/"/g,'&quot;');
+  let body = '';
+  if (it.k === 'n') body = `<div class="row">${it.f.map((f,m) => `<label>${f.l ? mdi(f.l) + ' =' : ''}<input inputmode="text" autocomplete="off" spellcheck="false" data-f="${m}" value="${q(s.v?.[m])}" aria-label="${q(f.l||'answer')}, round to ${dp(f)} decimals"><small class="dp">${dp(f)} dp</small></label>`).join('')}<button class="go" data-act="check">Check</button></div><div class="val" data-val></div>`;
+  if (it.k === 't') body = `<div class="row"><input autocomplete="off" spellcheck="false" data-f="0" value="${q(s.v?.[0])}" aria-label="answer"><button class="go" data-act="check">Check</button></div>`;
+  if (it.k === 'm') body = `<div class="row">${it.o.map((o,m) => `<button class="pick" data-act="pick" data-o="${m}" aria-pressed="${s.v?.[0]===m}">${mdi(o)}</button>`).join('')}</div>`;
+  if (it.k === 's') body = `<div class="row"><button data-act="model">${s.open ? 'Hide' : 'Show'} model answer</button>${s.open ? `<button data-act="self" data-ok="1">I got it</button><button data-act="self" data-ok="0">I missed it</button>` : ''}</div>${s.open ? `<div class="fb">${md(it.model)}</div>` : ''}`;
+  // hint ladder: hints[] shown one level at a time (old single "hint" still works); reveal shows steps (full solution)
+  const hs = it.hints || (it.hint ? [it.hint] : []), shown = Math.min(+s.hint || 0, hs.length), more = shown < hs.length;
+  const ladder = shown ? `<div class="hints">${hs.slice(0, shown).map((h, m) => `<div class="hint"><b>Hint ${m + 1}${hs.length > 1 ? ' of ' + hs.length : ''}</b> ${md(h)}</div>`).join('')}</div>` : '';
+  const full = it.steps ? `<details class="steps"><summary>See the full step-by-step solution</summary>${md(it.steps)}</details>` : '';
+  const extra = it.k === 's' ? '' : `${s.r === 'ok' || s.r === 'rev' ? '' : ladder}<div class="row" style="margin-top:6px">${more && !fin(s.r) ? `<button data-act="hint">${shown ? `Next hint (${shown + 1} of ${hs.length})` : hs.length > 1 ? `Hint 1 of ${hs.length}` : 'Hint'}</button>` : ''}${!fin(s.r) ? `<button data-act="reveal">${it.steps ? 'Show full solution' : 'Reveal answer'}</button>` : ''}</div>`;
+  const fb = s.r === 'ok' ? `<b class="y">Correct.</b> ${md(it.why)}${full}` : s.r === 'rev' ? (it.steps ? `<b>Full solution</b>${md(it.steps)}` : `<b>Answer:</b> ${md(it.why)}`) : s.r === 'bad' ? `<b class="n">Not yet.</b> ${more ? 'Try the ' + (shown ? 'next ' : '') + 'hint.' : it.steps ? 'Recheck your arithmetic against the last hint, or open the full solution.' : 'Check your arithmetic.'}` : '';
+  return `<div class="ex ${cls}" data-j="${j}" data-set="${set}"><span class="mark" aria-hidden="true">${mark}</span><div class="q">${md(it.q)}</div>${body}${extra}<div class="fb" aria-live="polite">${it.k==='s' ? '' : fb}</div></div>`;
+}
+function discovery(l){
+  const st = load(sk(l,'d')), out = [];
+  for (let j = 0; j < l.dis.length; j++) { const it = l.dis[j]; out.push(renderItem(it, j, st, 'd')); if (scored(it) && !fin(st[j]?.r)) break; }
+  return `<div class="dhead"><h2>Discover it yourself</h2><button data-act="dreset">Start over</button></div><p class="val">One step at a time. The next step appears when you get this one.</p>` + out.join('');
+}
+function practice(l){
+  const st = load(sk(l,'p')), t = tally(l);
+  return `<div class="score" id="score"><span>Practice: ${t.ok} / ${t.n} correct</span><span class="bar"><i style="width:${t.n ? 100*t.ok/t.n : 0}%"></i></span><button data-act="missed">Copy what I missed</button><button data-act="reset">Reset</button></div><div id="missed-msg" class="val" aria-live="polite"></div>` + l.ex.map((it,j) => renderItem(it,j,st,'p')).join('');
+}
+function act(b){
+  const i = T.findIndex(t => t.id === location.hash.slice(1)) - 1, l = L[i]; if (!l) return;
+  const a = b.dataset.act, box = b.closest('.ex'), set = box ? box.dataset.set : 'p';
+  if (a === 'reset') { save(sk(l,'p'), {}); return rerender(); }
+  if (a === 'dreset') { save(sk(l,'d'), {}); lesson(i); marks(); pl.scrollTop = 0; return; }
+  if (a === 'missed') {
+    const st = load(sk(l,'p')), miss = l.ex.map((x,k)=>[x,k]).filter(([x,k]) => scored(x) && st[k]?.r !== 'ok').map(([x]) => '- ' + (x.q||'').split('\n')[0].slice(0,160));
+    const text = `${B.course} ${lab(l)} (${SHORT[i]}): ${miss.length} not yet correct\n` + miss.join('\n');
+    const msg = document.getElementById('missed-msg');
+    navigator.clipboard.writeText(text).then(() => msg.textContent = 'Copied. Paste it to Claude to go over them.', () => msg.textContent = text);
+    return;
+  }
+  const st = load(sk(l,set)), j = +box.dataset.j, it = list(l,set)[j], s = st[j] || (st[j] = {}), wasDone = discDone(l);
+  if (a === 'check') {
+    s.v = [...box.querySelectorAll('input')].map(x => x.value);
+    if (it.k === 'n') { const ok = it.f.map((f,m) => { const v = evalExpr(s.v[m]); return Number.isFinite(v) && Math.abs(v - f.a) <= Math.max(0.5 * 10 ** -dp(f), f.tol ?? 0) + 1e-9; }); s.r = ok.every(Boolean) ? 'ok' : 'bad'; s.each = ok; }
+    else s.r = it.a.some(x => norm(x) === norm(s.v[0])) ? 'ok' : 'bad';
+  }
+  if (a === 'pick') { s.v = [+b.dataset.o]; s.r = +b.dataset.o === it.a ? 'ok' : 'bad'; }
+  if (a === 'hint') s.hint = (+s.hint || 0) + 1;
+  if (a === 'reveal') s.r = 'rev';
+  if (a === 'model') s.open = !s.open;
+  if (a === 'self') s.r = b.dataset.ok === '1' ? 'ok' : 'rev';
+  save(sk(l,set), st); rerender(j, set, !wasDone && discDone(l));
+}
+function rerender(j, set, unlocked){
+  const yl = pl.scrollTop, yr = pr.scrollTop, i = T.findIndex(t => t.id === location.hash.slice(1)) - 1;
+  lesson(i); marks(); pl.scrollTop = yl; pr.scrollTop = unlocked ? 0 : yr;
+  const host = set === 'd' ? pl : pr, box = j >= 0 && host.querySelector(`.ex[data-j="${j}"][data-set="${set}"]`);
+  if (!box) return;
+  const s = load(sk(L[i], set))[j];
+  box.querySelectorAll('input').forEach((x,m) => { x.classList.toggle('good', !!s?.each?.[m]); x.classList.toggle('wrong', !!s?.each && !s.each[m]); });
+  if (set === 'd' && fin(s?.r)) {  // bring the newly revealed step into view
+    const nxt = [...pl.querySelectorAll('.ex[data-set="d"], .insight')].pop();
+    nxt?.scrollIntoView({block:'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+    (nxt?.querySelector?.('input') || nxt?.querySelector?.('button'))?.focus({preventScroll:true});
+    if (unlocked) pr.querySelector('.unlocked')?.classList.add('flash');
+    return;
+  }
+  (box.querySelector('input.wrong') || box.querySelector('[data-act]'))?.focus({preventScroll:true});
+}
+function marks(){ L.forEach((l,i) => { if (!l.ex && !l.dis) return; const t = tally(l), b = tabs.children[i+1]; const done = discDone(l) && t.ok === t.n; b.querySelector('.done')?.remove(); if (done) b.insertAdjacentHTML('beforeend','<span class="done" aria-label="all correct">✓</span>'); }); }
+book.addEventListener('input', e => { const inp = e.target.closest('.ex input'); if (!inp) return; const r = parseExpr(inp.value), v = r.v, out = inp.closest('.ex').querySelector('[data-val]'); if (out) out.innerHTML = inp.value && Number.isFinite(v) ? TEX(`${r.t} = ${+v.toPrecision(6)}`, false) : (inp.value ? 'not a number yet' : ''); });
+book.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.closest('.ex input')) { e.preventDefault(); e.target.closest('.ex').querySelector('[data-act=check]')?.click(); } });
+function openBook(){ book.classList.add('open'); cover.tabIndex = -1; cover.setAttribute('aria-hidden','true'); }
+function show(id, turn){
+  if (!id) { book.classList.remove('open'); cover.tabIndex = 0; cover.removeAttribute('aria-hidden'); }
+  else openBook();
+  const k = Math.max(0, T.findIndex(t => t.id === id));
+  k ? lesson(k-1) : contents();
+  T.forEach((t,i) => { const b = tabs.children[i]; b.classList.toggle('L', i <= k); b.classList.toggle('R', i > k); b.toggleAttribute('aria-current', i === k); if (i === k) b.setAttribute('aria-current','page'); });
+  pl.scrollTop = pr.scrollTop = 0;
+  if (turn) { for (const p of [pl,pr]) { p.classList.remove('turn'); void p.offsetWidth; p.classList.add('turn'); } pl.focus({preventScroll:true}); }
+}
+const go = id => { if (location.hash.slice(1) === id) show(id, true); else location.hash = id; };
+cover.addEventListener('click', () => go('contents'));
+tabs.addEventListener('click', e => { const b = e.target.closest('.tab'); if (b) go(b.dataset.id); });
+book.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b || b === cover) return;
+  if (b.hasAttribute('data-sol')) { const d = b.nextElementSibling, open = d.hidden; d.hidden = !open; b.setAttribute('aria-expanded', open); b.textContent = open ? 'Hide solution' : 'Show solution'; }
+  else if (b.dataset.go) go(b.dataset.go);
+  else if (b.dataset.act) act(b);
+});
+addEventListener('keydown', e => {
+  if (e.target.closest('input,textarea') || !book.classList.contains('open')) return;
+  const k = Math.max(0, T.findIndex(t => t.id === location.hash.slice(1))), d = {ArrowRight:1, ArrowLeft:-1}[e.key];
+  if (d && T[k+d]) go(T[k+d].id);
+});
+addEventListener('hashchange', () => show(location.hash.slice(1), true));
+show(location.hash.slice(1)); marks();
+if (B.sheet !== null && B.sheet !== undefined) {
+  const btn = document.getElementById('sheetbtn'), dlg = document.getElementById('sheet');
+  btn.hidden = false;
+  const SIDES = ['Front', 'Back'];
+  const newPage = (body, i) => { const p = document.createElement('div'); p.className = 'gp' + (i >= SIDES.length ? ' over' : '');
+    p.innerHTML = `<span class="side">${SIDES[i] || "Won't fit on the sheet"}</span><div class="gpin"></div>`; body.append(p); return p.querySelector('.gpin'); };
+  const paginate = () => { const body = document.getElementById('sheetbody'); body.innerHTML = '';
+    const src = document.createElement('div'); src.innerHTML = B.sheet.trim() ? md(B.sheet) : '<p class="empty">Empty for now. Ask Claude to add formulas as you learn them.</p>';
+    let i = 0, cur = newPage(body, i);
+    // move blocks one by one; start a new page when the current one overflows (a block taller than a page stays put)
+    for (const el of [...src.children]) { cur.append(el); if (cur.scrollHeight > cur.clientHeight + 1 && cur.children.length > 1) { cur = newPage(body, ++i); cur.append(el); } }
+    if (i === 0) newPage(body, 1);   // always show the back side
+  };
+  // measure again once web and KaTeX fonts have loaded, since they change line heights
+  btn.onclick = () => { dlg.showModal(); paginate(); document.fonts.ready.then(paginate); };
+  document.getElementById('sheetx').onclick = () => dlg.close();
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+}
+}
+</script>
+</body></html>

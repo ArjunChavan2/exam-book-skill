@@ -1,0 +1,604 @@
+{
+ "items": [
+  {
+   "k": "n",
+   "q": "**Drill: Poisson.** Data {2, 0, 3, 1, 4} from Poisson(λ). Compute λ_MLE.",
+   "f": [
+    {
+     "l": "λ",
+     "a": 2.0
+    }
+   ],
+   "why": "\\(\\lambda = \\frac{\\sum_{i=1}^{n} x^{(i)}}{n} = \\frac{10}{5}\\) = 2.0.",
+   "hints": [
+    "Poisson MLE is the sample average. Start by adding up the data.",
+    "\\(\\lambda = \\frac{\\sum_{i=1}^{n} x^{(i)}}{n} = \\frac{2+0+3+1+4}{5}\\). Here \\(i\\) runs over the n data points.",
+    "\\(\\frac{10}{5} = \\ ?\\)"
+   ],
+   "steps": "Use the Poisson MLE \\(\\lambda = \\frac{\\sum_{i=1}^{n} x^{(i)}}{n}\\), which comes from setting \\(\\frac{\\sum_{i=1}^{n} x^{(i)}}{\\lambda} - n = 0\\).\n1. \\(\\sum_{i=1}^{n} x^{(i)}\\) = 2 + 0 + 3 + 1 + 4 = 10.\n2. n = 5.\n3. \\(\\lambda = \\frac{10}{5} = 2\\).\n\n**Answer:** 2.00"
+  },
+  {
+   "k": "n",
+   "q": "**Drill: Geometric (x ≥ 1).** Data {1, 3, 2, 4}, pmf \\((1-\\theta)^{x-1} \\theta\\). Compute θ_MLE.",
+   "f": [
+    {
+     "l": "θ",
+     "a": 0.4
+    }
+   ],
+   "why": "\\(\\theta = \\frac{n}{\\sum_{i=1}^{n} x^{(i)}} = \\frac{4}{10}\\) = 0.4. One over the mean, not the mean.",
+   "hints": [
+    "Geometric MLE is one over the mean. Start from \\(\\frac{dl}{d\\theta} = \\frac{n}{\\theta} - \\frac{\\sum_{i=1}^{n} x^{(i)} - n}{1-\\theta}\\) and find n and \\(\\sum_{i=1}^{n} x^{(i)}\\). Here \\(i\\) runs over the n data points.",
+    "n = 4, \\(\\sum_{i=1}^{n} x^{(i)}\\) = 1 + 3 + 2 + 4. Setting the derivative to 0 gives \\(\\theta = \\frac{n}{\\sum_{i=1}^{n} x^{(i)}} = \\frac{4}{1+3+2+4}\\).",
+    "\\(\\frac{4}{10} = \\ ?\\)"
+   ],
+   "steps": "Write the log-likelihood, set its derivative to 0, solve for θ.\n1. \\(l(\\theta) = \\sum_i [(x^{(i)}-1)\\ln(1-\\theta) + \\ln \\theta] = (\\sum_{i=1}^{n} x^{(i)} - n)\\ln(1-\\theta) + n \\ln \\theta\\).\n2. \\(\\frac{dl}{d\\theta} = \\frac{n}{\\theta} - \\frac{\\sum_{i=1}^{n} x^{(i)} - n}{1-\\theta}\\).\n3. Set to 0 and multiply by θ(1 − θ): \\(n(1-\\theta) = (\\sum_{i=1}^{n} x^{(i)} - n)\\theta\\).\n4. Expand: \\(n - n\\theta = \\theta \\sum_{i=1}^{n} x^{(i)} - n\\theta\\).\n5. Cancel −nθ: \\(n = \\theta \\sum_{i=1}^{n} x^{(i)}\\), so \\(\\theta = \\frac{n}{\\sum_{i=1}^{n} x^{(i)}}\\).\n6. Here n = 4 and \\(\\sum_{i=1}^{n} x^{(i)}\\) = 1 + 3 + 2 + 4 = 10.\n7. \\(\\theta = \\frac{4}{10} = 0.4\\).\n\n**Answer:** 0.40"
+  },
+  {
+   "k": "n",
+   "q": "**Drill: derivative.** \\(l(\\theta) = 7 \\ln \\theta + 3 \\ln(1-\\theta)\\). Evaluate \\(\\frac{dl}{d\\theta}\\) at θ = 1/2, then give the maximizer θ̂.",
+   "f": [
+    {
+     "l": "\\(\\frac{dl}{d\\theta}\\) at 1/2",
+     "a": 8.0
+    },
+    {
+     "l": "θ̂",
+     "a": 0.7
+    }
+   ],
+   "why": "At 1/2: \\(\\frac{7}{0.5} - \\frac{3}{0.5}\\) = 8.0. Positive, so l is still rising there. Setting to 0: \\(\\hat{\\theta} = \\frac{a}{a+b} = \\frac{7}{10}\\) = 0.7.",
+   "hints": [
+    "Differentiate each log term, then plug in. Use \\(\\frac{d}{d\\theta}[a \\ln \\theta + b \\ln(1-\\theta)] = \\frac{a}{\\theta} - \\frac{b}{1-\\theta}\\) with a = 7, b = 3.",
+    "\\(\\frac{dl}{d\\theta} = \\frac{7}{\\theta} - \\frac{3}{1-\\theta}\\). At 1/2: \\(\\frac{7}{0.5} - \\frac{3}{0.5}\\). For the maximizer: \\(\\hat{\\theta} = \\frac{a}{a+b} = \\frac{7}{7+3}\\).",
+    "\\(14 - 6 = \\ ?\\). \\(\\hat{\\theta} = \\frac{7}{10} = \\ ?\\)"
+   ],
+   "steps": "Differentiate, evaluate at 1/2, then set the derivative to 0.\n1. \\(\\frac{dl}{d\\theta} = \\frac{7}{\\theta} - \\frac{3}{1-\\theta}\\).\n2. At θ = 1/2: \\(\\frac{7}{0.5} = 14\\).\n3. \\(1 - 0.5 = 0.5\\), and \\(\\frac{3}{0.5} = 6\\).\n4. \\(14 - 6 = 8\\). Positive, so l is still rising at 1/2.\n5. Set \\(\\frac{7}{\\theta} - \\frac{3}{1-\\theta} = 0\\). Multiply by θ(1 − θ): \\(7(1-\\theta) = 3\\theta\\).\n6. Expand: \\(7 - 7\\theta = 3\\theta\\).\n7. Combine: \\(7 = 10\\theta\\).\n8. \\(\\hat{\\theta} = \\frac{7}{10} = 0.7\\).\n\n**Answer:** \\(\\frac{dl}{d\\theta}\\) at 1/2 = 8.00. θ̂ = 0.70."
+  },
+  {
+   "k": "n",
+   "q": "**Drill: Binomial.** Each x(i) ~ Binomial(N = 10, p). Data {3, 5, 4}. Compute p_MLE.",
+   "f": [
+    {
+     "l": "p",
+     "a": 0.4
+    }
+   ],
+   "why": "\\(p = \\frac{\\sum_{i=1}^{n} x^{(i)}}{N n} = \\frac{12}{10 \\cdot 3} = \\frac{12}{30}\\) = 0.4.",
+   "hints": [
+    "Binomial MLE is total successes over total trials. Start by adding the data.",
+    "\\(p = \\frac{\\sum_{i=1}^{n} x^{(i)}}{N n} = \\frac{3+5+4}{10 \\cdot 3}\\). Here \\(i\\) runs over the n data points.",
+    "\\(\\frac{12}{30} = \\ ?\\)"
+   ],
+   "steps": "Use the Binomial MLE \\(p = \\frac{\\sum_{i=1}^{n} x^{(i)}}{N n}\\): successes over trials.\n1. \\(\\sum_{i=1}^{n} x^{(i)}\\) = 3 + 5 + 4 = 12 successes.\n2. Trials: N · n = 10 · 3 = 30.\n3. \\(p = \\frac{12}{30} = 0.4\\).\n\n**Answer:** 0.40"
+  },
+  {
+   "k": "n",
+   "q": "**Drill: spherical Gaussian in R².** Points (0,0), (2,0), (1,3). Give μ_MLE and σ²_MLE.",
+   "f": [
+    {
+     "l": "μ₁",
+     "a": 1.0
+    },
+    {
+     "l": "μ₂",
+     "a": 1.0
+    },
+    {
+     "l": "σ²",
+     "a": 1.3333333333333333
+    }
+   ],
+   "why": "μ = (1, 1). Squared distances: 2, 2, 4, total 8. \\(\\sigma^2 = \\frac{8}{3 \\cdot 2} = \\frac{4}{3}\\) ≈ 1.3333.",
+   "hints": [
+    "Do μ first: it is the average point, one coordinate at a time. Then σ² uses squared distances from μ, shared over both coordinates.",
+    "\\(\\mu = \\left(\\frac{0+2+1}{3}, \\frac{0+0+3}{3}\\right)\\). Then \\(\\sigma^2 = \\frac{\\sum_{i=1}^{n} \\lVert x^{(i)} - \\mu \\rVert^2}{n d}\\) with n = 3, d = 2. Here \\(i\\) runs over the n data points.",
+    "μ = (1, 1). Squared distances: 2, 2, 4, total 8. \\(\\sigma^2 = \\frac{8}{6} = \\ ?\\)"
+   ],
+   "steps": "Use the spherical Gaussian MLEs: μ is the mean point, and \\(\\sigma^2 = \\frac{\\sum_{i=1}^{n} \\lVert x^{(i)} - \\mu \\rVert^2}{n d}\\) because one σ² is shared by all d coordinates.\n1. μ₁ = (0 + 2 + 1)/3 = 3/3 = 1.\n2. μ₂ = (0 + 0 + 3)/3 = 3/3 = 1.\n3. (0,0) − (1,1) = (−1, −1). Squared distance 1 + 1 = 2.\n4. (2,0) − (1,1) = (1, −1). Squared distance 1 + 1 = 2.\n5. (1,3) − (1,1) = (0, 2). Squared distance 0 + 4 = 4.\n6. Total: 2 + 2 + 4 = 8.\n7. n · d = 3 · 2 = 6.\n8. \\(\\sigma^2 = \\frac{8}{6} = \\frac{4}{3} = 1.3333\\).\n\n**Answer:** μ₁ = 1.00. μ₂ = 1.00. σ² = 1.33 (4/3)."
+  },
+  {
+   "k": "n",
+   "q": "**Drill: complete-data mixture.** Labeled Poisson data: x = 1(A), 4(B), 2(A), 6(B), 3(A). Give π_A, λ_A, λ_B.",
+   "f": [
+    {
+     "l": "π_A",
+     "a": 0.6
+    },
+    {
+     "l": "λ_A",
+     "a": 2.0
+    },
+    {
+     "l": "λ_B",
+     "a": 5.0
+    }
+   ],
+   "why": "A = {1,2,3}, B = {4,6}. π_A = 3/5 = 0.6. λ_A = 6/3 = 2. λ_B = 10/2 = 5.",
+   "hints": [
+    "Labeled data: split the points by label first. Then each parameter is a count or an average on its own group.",
+    "A = {1, 2, 3}, B = {4, 6}. \\(\\pi_A = \\frac{n_A}{n}\\), \\(\\lambda_A = \\frac{\\sum_A x}{n_A}\\), \\(\\lambda_B = \\frac{\\sum_B x}{n_B}\\).",
+    "\\(\\pi_A = \\frac{3}{5} = \\ ?\\), \\(\\lambda_A = \\frac{6}{3} = \\ ?\\), \\(\\lambda_B = \\frac{10}{2} = \\ ?\\)"
+   ],
+   "steps": "Split by label. π_A is the fraction of points labeled A; each λ is the Poisson MLE (the mean) on its own group.\n1. Group A: {1, 2, 3}, n_A = 3. Group B: {4, 6}, n_B = 2. n = 5.\n2. \\(\\pi_A = \\frac{3}{5} = 0.6\\).\n3. \\(\\sum_{i \\in A} x^{(i)}\\) = 1 + 2 + 3 = 6.\n4. \\(\\lambda_A = \\frac{6}{3} = 2\\).\n5. \\(\\sum_{i \\in B} x^{(i)}\\) = 4 + 6 = 10.\n6. \\(\\lambda_B = \\frac{10}{2} = 5\\).\n\n**Answer:** π_A = 0.60. λ_A = 2.00. λ_B = 5.00."
+  },
+  {
+   "k": "h",
+   "t": "## Traps"
+  },
+  {
+   "k": "m",
+   "q": "The MLE for a Gaussian variance divides by n − 1.",
+   "o": [
+    "True",
+    "False"
+   ],
+   "a": 1,
+   "why": "False. MLE divides by n. n − 1 is the unbiased estimator, not the MLE.",
+   "hints": [
+    "Recall the two variance estimators: one divides by n, one by n − 1. Start by asking which one maximizes the likelihood.",
+    "Set \\(\\frac{\\partial l}{\\partial \\sigma^2} = -\\frac{n}{2\\sigma^2} + \\frac{\\sum_{i=1}^{n} (x^{(i)}-\\mu)^2}{2\\sigma^4} = 0\\) and see what you divide by. Here \\(i\\) runs over the n data points.",
+    "Solving gives \\(\\sigma^2 = \\frac{\\sum_{i=1}^{n} (x^{(i)}-\\mu)^2}{n}\\). The n − 1 version is the unbiased one. So is the claim true or false?"
+   ],
+   "steps": "Derive the MLE for σ² and compare.\n1. \\(l = -\\frac{n}{2}\\ln(2\\pi\\sigma^2) - \\frac{\\sum_{i=1}^{n} (x^{(i)}-\\mu)^2}{2\\sigma^2}\\).\n2. \\(\\frac{\\partial l}{\\partial \\sigma^2} = -\\frac{n}{2\\sigma^2} + \\frac{\\sum_{i=1}^{n} (x^{(i)}-\\mu)^2}{2\\sigma^4}\\).\n3. Set to 0 and multiply by \\(2\\sigma^4\\): \\(-n\\sigma^2 + \\sum_{i=1}^{n} (x^{(i)}-\\mu)^2 = 0\\).\n4. \\(\\sigma^2 = \\frac{\\sum_{i=1}^{n} (x^{(i)}-\\mu)^2}{n}\\). It divides by n.\n5. Dividing by n − 1 gives the unbiased estimator, a different thing.\n\n**Answer:** False.\n\nWhy True is wrong: n − 1 belongs to the unbiased estimator, not the MLE."
+  },
+  {
+   "k": "m",
+   "q": "For a spherical Gaussian in R^d, \\(\\sigma^2_{\\text{MLE}} = \\frac{\\sum_{i=1}^{n} \\lVert x^{(i)} - \\mu \\rVert^2}{n}\\). Here \\(i\\) runs over the n data points.",
+   "o": [
+    "True",
+    "False"
+   ],
+   "a": 1,
+   "why": "False. Divide by n·d: one σ² is shared by all d coordinates.",
+   "hints": [
+    "Count how many numbers share the one σ². Start by noting each point has d coordinates, and all of them use the same σ².",
+    "The log-likelihood has n·d squared-coordinate terms: \\(l = -\\frac{nd}{2}\\ln(2\\pi\\sigma^2) - \\frac{\\sum_{i=1}^{n} \\lVert x^{(i)} - \\mu \\rVert^2}{2\\sigma^2}\\). Solve for σ².",
+    "Solving gives \\(\\sigma^2 = \\frac{\\sum_{i=1}^{n} \\lVert x^{(i)} - \\mu \\rVert^2}{n d}\\). The claim divides by n only. True or false?"
+   ],
+   "steps": "Derive the MLE for the shared σ².\n1. The spherical pdf in R^d is a product of d one-dimensional Gaussians with the same σ².\n2. So \\(l = -\\frac{nd}{2}\\ln(2\\pi\\sigma^2) - \\frac{\\sum_i \\lVert x^{(i)}-\\mu \\rVert^2}{2\\sigma^2}\\).\n3. \\(\\frac{\\partial l}{\\partial \\sigma^2} = -\\frac{nd}{2\\sigma^2} + \\frac{\\sum_{i=1}^{n} \\lVert x^{(i)} - \\mu \\rVert^2}{2\\sigma^4}\\).\n4. Set to 0 and multiply by \\(2\\sigma^4\\): \\(-nd\\,\\sigma^2 + \\sum_{i=1}^{n} \\lVert x^{(i)} - \\mu \\rVert^2 = 0\\).\n5. \\(\\sigma^2 = \\frac{\\sum_{i=1}^{n} \\lVert x^{(i)} - \\mu \\rVert^2}{n d}\\).\n6. The claim is missing the factor d.\n\n**Answer:** False.\n\nWhy True is wrong: dividing by n alone gives d times too large a variance."
+  },
+  {
+   "k": "m",
+   "q": "Maximizing \\(\\ln p(S_n; \\theta)\\) gives the same θ as maximizing \\(p(S_n; \\theta)\\).",
+   "o": [
+    "True",
+    "False"
+   ],
+   "a": 0,
+   "why": "True. ln is strictly increasing, so the argmax is unchanged.",
+   "hints": [
+    "Ask whether ln is monotone. Start with: if a > b > 0, is ln a > ln b?",
+    "Check: for any two θ values, does taking ln ever change which likelihood is bigger?",
+    "ln is strictly increasing, so it never changes the order. Does the argmax move? True or false?"
+   ],
+   "steps": "Use the fact that ln is strictly increasing.\n1. Strictly increasing: a > b > 0 implies ln a > ln b.\n2. So if θ* gives the largest \\(p(S_n; \\theta)\\), it also gives the largest \\(\\ln p(S_n; \\theta)\\).\n3. The argmax is the same. Only the height of the peak changes.\n\n**Answer:** True.\n\nWhy False is wrong: the log changes the values, not their order, so the maximizer does not move."
+  },
+  {
+   "k": "m",
+   "q": "With fully labeled mixture data, the MLE of each component can be found using only that component's points.",
+   "o": [
+    "True",
+    "False"
+   ],
+   "a": 0,
+   "why": "True. The log-likelihood splits into separate sums per label.",
+   "hints": [
+    "Write the complete-data log-likelihood and group the terms by label. Start by listing the terms that contain θ_A.",
+    "\\(l = \\sum_i \\ln \\pi_{z^{(i)}} + \\sum_{i: z=A} \\ln p(x^{(i)}; \\theta_A) + \\sum_{i: z=B} \\ln p(x^{(i)}; \\theta_B)\\). Which sum has θ_A?",
+    "Only the A-sum has θ_A, and it uses only A's points. True or false?"
+   ],
+   "steps": "Split the log-likelihood by label.\n1. With labels known, each point contributes \\(\\ln \\pi_{z^{(i)}} + \\ln p(x^{(i)}; \\theta_{z^{(i)}})\\).\n2. Group by label: one sum over A's points with θ_A, one over B's points with θ_B, plus the π terms.\n3. \\(\\frac{\\partial l}{\\partial \\theta_A}\\) only sees the A-sum.\n4. So θ_A is fit on A's points alone. Same for every component.\n\n**Answer:** True.\n\nWhy False is wrong: the other components' points sit in sums with no θ_A, so they drop out of its derivative."
+  },
+  {
+   "k": "m",
+   "q": "The MLE of the geometric parameter θ (x ≥ 1) is the sample mean.",
+   "o": [
+    "True",
+    "False"
+   ],
+   "a": 1,
+   "why": "False. It is \\(\\frac{n}{\\sum_{i=1}^{n} x^{(i)}}\\), one over the mean.",
+   "hints": [
+    "Solve for the geometric MLE and compare with the mean. Start by multiplying \\(\\frac{n}{\\theta} - \\frac{\\sum_{i=1}^{n} x^{(i)} - n}{1-\\theta} = 0\\) by θ(1 − θ). Here \\(i\\) runs over the n data points.",
+    "\\(n(1-\\theta) = (\\sum_{i=1}^{n} x^{(i)} - n)\\theta\\). Expand and cancel the −nθ on both sides.",
+    "You get \\(\\theta = \\frac{n}{\\sum_{i=1}^{n} x^{(i)}}\\), which is 1 / mean. The claim says the mean. True or false?"
+   ],
+   "steps": "Solve the zero-derivative equation.\n1. \\(\\frac{n}{\\theta} - \\frac{\\sum_{i=1}^{n} x^{(i)} - n}{1-\\theta} = 0\\).\n2. Multiply by θ(1 − θ): \\(n(1-\\theta) = (\\sum_{i=1}^{n} x^{(i)} - n)\\theta\\).\n3. Expand: \\(n - n\\theta = \\theta\\sum_{i=1}^{n} x^{(i)} - n\\theta\\).\n4. Cancel −nθ: \\(n = \\theta \\sum_{i=1}^{n} x^{(i)}\\).\n5. \\(\\theta = \\frac{n}{\\sum_{i=1}^{n} x^{(i)}}\\), which is one over the sample mean.\n6. Sanity check: θ is a probability, but the mean of x ≥ 1 data is at least 1.\n\n**Answer:** False.\n\nWhy True is wrong: the MLE is \\(\\frac{n}{\\sum_{i=1}^{n} x^{(i)}}\\), the reciprocal of the mean."
+  },
+  {
+   "k": "m",
+   "q": "The i.i.d. assumption is what lets us write the likelihood as a product of per-point terms.",
+   "o": [
+    "True",
+    "False"
+   ],
+   "a": 0,
+   "why": "True. Independence gives the product; identical distribution gives the same θ in each term.",
+   "hints": [
+    "Think about which probability rule turns a joint probability into a product. Start with: what does independence say about \\(p(a, b)\\)?",
+    "Independence: \\(p(x^{(1)}, \\ldots, x^{(n)}; \\theta) = \\prod_i p_i(x^{(i)}; \\theta)\\). Identical distribution makes every \\(p_i\\) the same p.",
+    "The product comes from the \"independent\" part of i.i.d. So does i.i.d. give the product? True or false?"
+   ],
+   "steps": "Use the definition of i.i.d.\n1. Independent: the joint probability of all points is the product of their individual probabilities.\n2. Identically distributed: every point uses the same pdf with the same θ.\n3. Together: \\(p(S_n; \\theta) = \\prod_i p(x^{(i)}; \\theta)\\).\n\n**Answer:** True.\n\nWhy False is wrong: without independence the joint would not factor into per-point terms."
+  },
+  {
+   "k": "h",
+   "t": "## Your turn\n\nData x(i) > 0 are i.i.d. with pdf \\(p(x; \\theta) = \\frac{x}{\\theta} \\exp\\left(-\\frac{x^2}{2\\theta}\\right)\\), θ > 0.\n\n(a) Write the log-likelihood l(Sn; θ). Simplify.\n(b) Find θ_MLE in terms of n and the data.\n(c) Show it is a max.\n(d) Compute θ_MLE for Sn = {1, 2, 3}.\n(e) Separate question: data {1, 2, 3, 6} from N(μ, σ²). Give μ_MLE and σ²_MLE.\n(f) A coin gives 12 heads in 40 flips. Prior belief β = 1/2, weight α = 1/3. How many heads must an augmented set of size N = 600 have so its MLE equals \\(\\alpha\\beta + (1-\\alpha)\\,\\theta_{\\text{MLE}}\\)?"
+  },
+  {
+   "k": "n",
+   "q": "**(a)** Write l(Sn; θ) on paper and simplify. To check it, evaluate your l at θ = 2 for Sn = {1, 2, 3}.",
+   "f": [
+    {
+     "l": "l(2)",
+     "a": -3.787682072451781
+    }
+   ],
+   "why": "$$l(S_n; \\theta) = \\sum_i \\ln x^{(i)} - n \\ln \\theta - \\frac{\\sum_i (x^{(i)})^2}{2\\theta}$$\nAt θ = 2: \\(\\ln 6 - 3 \\ln 2 - \\frac{14}{4}\\) = -3.7877.",
+   "hints": [
+    "Take the log of the pdf for one point and split it into pieces. Start with \\(\\ln \\frac{x}{\\theta} e^{-x^2/(2\\theta)}\\).",
+    "\\(\\ln p = \\ln x - \\ln \\theta - \\frac{x^2}{2\\theta}\\). Summing: \\(l(\\theta) = \\sum_{i=1}^{n} \\ln x^{(i)} - n \\ln \\theta - \\frac{\\sum_{i=1}^{n} (x^{(i)})^2}{2\\theta}\\). For {1,2,3} at θ = 2: \\(\\ln 6 - 3 \\ln 2 - \\frac{14}{4}\\). Here \\(i\\) runs over the n data points.",
+    "\\(1.7918 - 2.0794 - 3.5 = \\ ?\\)"
+   ],
+   "steps": "Take ln of each point's pdf, split the log, then sum over the points.\n1. \\(\\ln p(x; \\theta) = \\ln x + \\ln \\frac{1}{\\theta} + \\ln e^{-x^2/(2\\theta)}\\).\n2. \\(= \\ln x - \\ln \\theta - \\frac{x^2}{2\\theta}\\).\n3. Sum over i:\n$$l(S_n; \\theta) = \\sum_i \\ln x^{(i)} - n \\ln \\theta - \\frac{\\sum_i (x^{(i)})^2}{2\\theta}$$\n4. For {1, 2, 3}: \\(\\sum_{i=1}^{n} \\ln x^{(i)} = \\ln 1 + \\ln 2 + \\ln 3 = \\ln 6 = 1.7918\\).\n5. n = 3, so \\(n \\ln 2 = 3 \\cdot 0.6931 = 2.0794\\).\n6. \\(\\sum_{i=1}^{n} (x^{(i)})^2 = 1 + 4 + 9 = 14\\), and \\(\\frac{14}{2 \\cdot 2} = 3.5\\).\n7. \\(l(2) = 1.7918 - 2.0794 - 3.5 = -3.7877\\).\n\n**Answer:** −3.79 (−3.7877)."
+  },
+  {
+   "k": "n",
+   "q": "**(b)** Derive θ_MLE in terms of n and the data. To check your formula, evaluate it for the data {2, 4}.",
+   "f": [
+    {
+     "l": "θ_MLE",
+     "a": 5.0
+    }
+   ],
+   "why": "\\(\\theta_{\\text{MLE}} = \\frac{\\sum_i (x^{(i)})^2}{2n}\\). For {2,4}: \\(\\frac{4+16}{4}\\) = 5.0.",
+   "hints": [
+    "Differentiate your l from (a) and set it to zero. Start with: the \\(\\sum_{i=1}^{n} \\ln x^{(i)}\\) term has no θ, so it drops out. Here \\(i\\) runs over the n data points.",
+    "\\(\\frac{dl}{d\\theta} = -\\frac{n}{\\theta} + \\frac{\\sum_{i=1}^{n} (x^{(i)})^2}{2\\theta^2} = 0\\). Multiply by θ². For {2, 4}: n = 2, \\(\\sum_{i=1}^{n} (x^{(i)})^2 = 4 + 16\\).",
+    "\\(\\theta = \\frac{\\sum_{i=1}^{n} (x^{(i)})^2}{2n} = \\frac{20}{4} = \\ ?\\)"
+   ],
+   "steps": "Set the derivative of the log-likelihood to 0 and solve.\n1. \\(\\frac{d}{d\\theta} \\sum_{i=1}^{n} \\ln x^{(i)} = 0\\).\n2. \\(\\frac{d}{d\\theta} (-n \\ln \\theta) = -\\frac{n}{\\theta}\\).\n3. \\(\\frac{d}{d\\theta} \\left(-\\frac{\\sum_{i=1}^{n} (x^{(i)})^2}{2\\theta}\\right) = +\\frac{\\sum_{i=1}^{n} (x^{(i)})^2}{2\\theta^2}\\).\n4. Set \\(-\\frac{n}{\\theta} + \\frac{\\sum_{i=1}^{n} (x^{(i)})^2}{2\\theta^2} = 0\\).\n5. Multiply by θ²: \\(-n\\theta + \\frac{\\sum_{i=1}^{n} (x^{(i)})^2}{2} = 0\\).\n6. Solve: \\(\\theta_{\\text{MLE}} = \\frac{\\sum_i (x^{(i)})^2}{2n}\\).\n7. For {2, 4}: \\(\\sum_{i=1}^{n} (x^{(i)})^2 = 4 + 16 = 20\\), n = 2.\n8. \\(\\theta = \\frac{20}{2 \\cdot 2} = \\frac{20}{4} = 5\\).\n\n**Answer:** 5.00"
+  },
+  {
+   "k": "n",
+   "q": "**(c)** Write \\(\\frac{d^2 l}{d\\theta^2}\\) and evaluate it at θ̂ for Sn = {1, 2, 3} (θ̂ = 7/3). Is it a max?",
+   "f": [
+    {
+     "l": "\\(\\frac{d^2 l}{d\\theta^2}\\) at θ̂",
+     "a": -0.5510204081632653
+    }
+   ],
+   "why": "At θ̂ it simplifies to \\(-\\frac{n}{\\hat{\\theta}^2} = -\\frac{3}{(7/3)^2} = -\\frac{27}{49}\\) ≈ -0.5510 < 0, so it is a max. (Also l → −∞ as θ → 0⁺ and θ → ∞.)",
+   "hints": [
+    "Differentiate \\(\\frac{dl}{d\\theta} = -\\frac{n}{\\theta} + \\frac{\\sum_{i=1}^{n} (x^{(i)})^2}{2\\theta^2}\\) once more. Start with each term separately. Here \\(i\\) runs over the n data points.",
+    "\\(\\frac{d^2 l}{d\\theta^2} = \\frac{n}{\\theta^2} - \\frac{\\sum_{i=1}^{n} (x^{(i)})^2}{\\theta^3}\\). With n = 3, \\(\\sum_{i=1}^{n} (x^{(i)})^2\\) = 14, θ̂ = 7/3: \\(\\frac{3}{(7/3)^2} - \\frac{14}{(7/3)^3}\\).",
+    "\\(\\frac{27}{49} - \\frac{54}{49} = \\ ?\\)"
+   ],
+   "steps": "Take the second derivative, plug in θ̂, check the sign.\n1. \\(\\frac{d}{d\\theta}\\left(-\\frac{n}{\\theta}\\right) = \\frac{n}{\\theta^2}\\).\n2. \\(\\frac{d}{d\\theta}\\left(\\frac{\\sum_{i=1}^{n} (x^{(i)})^2}{2\\theta^2}\\right) = -\\frac{\\sum_{i=1}^{n} (x^{(i)})^2}{\\theta^3}\\).\n3. So \\(\\frac{d^2 l}{d\\theta^2} = \\frac{n}{\\theta^2} - \\frac{\\sum_{i=1}^{n} (x^{(i)})^2}{\\theta^3}\\).\n4. Data {1, 2, 3}: n = 3, \\(\\sum_{i=1}^{n} (x^{(i)})^2\\) = 14, θ̂ = 7/3.\n5. \\((7/3)^2 = 49/9\\), so \\(\\frac{3}{49/9} = \\frac{27}{49}\\).\n6. \\((7/3)^3 = 343/27\\), so \\(\\frac{14}{343/27} = \\frac{378}{343} = \\frac{54}{49}\\).\n7. \\(\\frac{27}{49} - \\frac{54}{49} = -\\frac{27}{49} = -0.5510\\).\n8. Shortcut: at θ̂, \\(\\sum_{i=1}^{n} (x^{(i)})^2 = 2n\\hat{\\theta}\\), so the value is \\(\\frac{n}{\\hat{\\theta}^2} - \\frac{2n}{\\hat{\\theta}^2} = -\\frac{n}{\\hat{\\theta}^2}\\).\n9. It is negative, so θ̂ is a max.\n\n**Answer:** −0.55 (−27/49). Yes, a max."
+  },
+  {
+   "k": "n",
+   "q": "**(d)** Compute \\(\\sum_{i=1}^{n} (x^{(i)})^2\\) and θ_MLE for Sn = {1, 2, 3}. Here \\(i\\) runs over the n data points.",
+   "f": [
+    {
+     "l": "\\(\\sum_{i=1}^{n} (x^{(i)})^2\\)",
+     "a": 14
+    },
+    {
+     "l": "θ_MLE",
+     "a": 2.3333333333333335
+    }
+   ],
+   "why": "\\(\\sum_{i=1}^{n} (x^{(i)})^2\\) = 1+4+9 = 14, n = 3. \\(\\theta_{\\text{MLE}} = \\frac{14}{6} = \\frac{7}{3}\\) ≈ 2.3333.",
+   "hints": [
+    "Use your formula from (b), \\(\\theta_{\\text{MLE}} = \\frac{\\sum_{i=1}^{n} (x^{(i)})^2}{2n}\\). Start by squaring each data point.",
+    "\\(\\sum_{i=1}^{n} (x^{(i)})^2 = 1^2 + 2^2 + 3^2\\), n = 3, \\(\\theta = \\frac{\\sum_{i=1}^{n} (x^{(i)})^2}{2 \\cdot 3}\\).",
+    "\\(\\sum_{i=1}^{n} (x^{(i)})^2\\) = 14. \\(\\theta = \\frac{14}{6} = \\ ?\\)"
+   ],
+   "steps": "Plug the data into the formula from (b).\n1. \\(1^2 = 1\\), \\(2^2 = 4\\), \\(3^2 = 9\\).\n2. \\(\\sum_{i=1}^{n} (x^{(i)})^2\\) = 1 + 4 + 9 = 14.\n3. n = 3, so 2n = 6.\n4. \\(\\theta_{\\text{MLE}} = \\frac{14}{6} = \\frac{7}{3} = 2.3333\\).\n\n**Answer:** \\(\\sum_{i=1}^{n} (x^{(i)})^2\\) = 14. θ_MLE = 2.33 (7/3)."
+  },
+  {
+   "k": "n",
+   "q": "**(e)** Data {1, 2, 3, 6} from N(μ, σ²). Give μ_MLE and σ²_MLE.",
+   "f": [
+    {
+     "l": "μ",
+     "a": 3.0
+    },
+    {
+     "l": "σ²",
+     "a": 3.5
+    }
+   ],
+   "why": "μ = 12/4 = 3. \\(\\sigma^2 = \\frac{4+1+0+9}{4} = \\frac{14}{4}\\) = 3.5.",
+   "hints": [
+    "Gaussian MLE: μ is the mean, σ² is the average squared distance from μ. Start with μ.",
+    "\\(\\mu = \\frac{1+2+3+6}{4}\\). Then \\(\\sigma^2 = \\frac{(1-\\mu)^2 + (2-\\mu)^2 + (3-\\mu)^2 + (6-\\mu)^2}{4}\\). Divide by n, not n − 1.",
+    "μ = 3. \\(\\sigma^2 = \\frac{4+1+0+9}{4} = \\frac{14}{4} = \\ ?\\)"
+   ],
+   "steps": "Use the Gaussian MLEs: \\(\\mu = \\frac{\\sum_{i=1}^{n} x^{(i)}}{n}\\), \\(\\sigma^2 = \\frac{\\sum_{i=1}^{n} (x^{(i)}-\\mu)^2}{n}\\).\n1. \\(\\sum_{i=1}^{n} x^{(i)}\\) = 1 + 2 + 3 + 6 = 12. n = 4.\n2. \\(\\mu = \\frac{12}{4} = 3\\).\n3. Deviations: 1 − 3 = −2, 2 − 3 = −1, 3 − 3 = 0, 6 − 3 = 3.\n4. Squared: 4, 1, 0, 9.\n5. Sum: 4 + 1 + 0 + 9 = 14.\n6. \\(\\sigma^2 = \\frac{14}{4} = 3.5\\).\n\n**Answer:** μ = 3.00. σ² = 3.50."
+  },
+  {
+   "k": "n",
+   "q": "**(f)** Give θ_MLE of the coin, the target θ', and the number of heads in the augmented set.",
+   "f": [
+    {
+     "l": "θ_MLE",
+     "a": 0.3
+    },
+    {
+     "l": "θ'",
+     "a": 0.36666666666666664
+    },
+    {
+     "l": "heads",
+     "a": 220
+    }
+   ],
+   "why": "θ_MLE = 12/40 = 3/10. \\(\\theta' = \\frac{1}{3}\\cdot\\frac{1}{2} + \\frac{2}{3}\\cdot\\frac{3}{10} = \\frac{1}{6} + \\frac{1}{5} = \\frac{11}{30}\\). Heads = 600 · 11/30 = 220.",
+   "hints": [
+    "Three steps in order. Start with the plain coin MLE: heads over flips.",
+    "θ_MLE = 12/40. \\(\\theta' = \\frac{1}{3}\\cdot\\frac{1}{2} + \\frac{2}{3}\\cdot\\theta_{\\text{MLE}}\\). Heads = 600 · θ'.",
+    "θ_MLE = 3/10. \\(\\theta' = \\frac{1}{6} + \\frac{1}{5} = \\frac{11}{30}\\). Heads = \\(600 \\cdot \\frac{11}{30} = \\ ?\\)"
+   ],
+   "steps": "Compute the plain MLE, mix it with the belief, then pick heads so heads/N equals the target.\n1. θ_MLE = 12/40 = 3/10 = 0.3.\n2. \\(\\alpha\\beta = \\frac{1}{3}\\cdot\\frac{1}{2} = \\frac{1}{6}\\).\n3. \\((1-\\alpha)\\,\\theta_{\\text{MLE}} = \\frac{2}{3}\\cdot\\frac{3}{10} = \\frac{6}{30} = \\frac{1}{5}\\).\n4. \\(\\theta' = \\frac{1}{6} + \\frac{1}{5} = \\frac{5}{30} + \\frac{6}{30} = \\frac{11}{30} = 0.3667\\).\n5. Augmented MLE is heads/600. Set heads/600 = 11/30.\n6. Heads = \\(600 \\cdot \\frac{11}{30} = 20 \\cdot 11 = 220\\).\n\n**Answer:** θ_MLE = 0.30. θ' = 0.37 (11/30). Heads = 220."
+  }
+ ],
+ "discover": [
+  {
+   "k": "n",
+   "q": "**A bet.** You toss a thumbtack 5 times and see: Up, Up, Down, Up, Down. Ana says P(Up) = 0.5. Ben says P(Up) = 0.8. Tosses are independent. How probable is this exact sequence under each friend's claim?",
+   "f": [
+    {
+     "l": "under p = 0.5",
+     "a": 0.03125,
+     "tol": 0.0001
+    },
+    {
+     "l": "under p = 0.8",
+     "a": 0.02048,
+     "tol": 0.0001
+    }
+   ],
+   "why": "Ana: 0.5⁵ = 0.03125. Ben: \\(0.8^3 \\cdot 0.2^2\\) = 0.512 · 0.04 = 0.02048. Ana's claim makes what you saw more probable.",
+   "hints": [
+    "Independent tosses mean you multiply one factor per toss. Start by writing the factor for each toss: an Up gives p, a Down gives (1 − p).",
+    "The sequence has 3 Ups and 2 Downs. Ana: \\(0.5^3 \\cdot 0.5^2\\). Ben: \\(0.8^3 \\cdot 0.2^2\\).",
+    "Ana: \\(0.125 \\cdot 0.25 = \\ ?\\). Ben: \\(0.512 \\cdot 0.04 = \\ ?\\)"
+   ],
+   "steps": "Use the product rule: the tosses are independent, so the chance of the whole sequence is the product of the per-toss chances.\n1. Count: Up, Up, Down, Up, Down has 3 Ups and 2 Downs.\n2. The probability is \\(p^3 (1-p)^2\\).\n3. Ana, p = 0.5: \\(0.5^3 = 0.125\\).\n4. \\(0.5^2 = 0.25\\).\n5. \\(0.125 \\cdot 0.25 = 0.03125\\).\n6. Ben, p = 0.8: \\(0.8^3 = 0.512\\).\n7. \\(1 - 0.8 = 0.2\\), and \\(0.2^2 = 0.04\\).\n8. \\(0.512 \\cdot 0.04 = 0.02048\\).\n9. Ana's claim makes the data more probable.\n\n**Answer:** under p = 0.5: 0.03125 (≈ 0.0313). Under p = 0.8: 0.02048 (≈ 0.0205)."
+  },
+  {
+   "k": "n",
+   "q": "Carla says P(Up) = 0.6. How probable is the same sequence (3 Ups, 2 Downs) under her claim?",
+   "f": [
+    {
+     "l": "under p = 0.6",
+     "a": 0.03456,
+     "tol": 0.0001
+    }
+   ],
+   "why": "\\(0.6^3 \\cdot 0.4^2\\) = 0.216 · 0.16 = 0.03456. Higher than both Ana (0.03125) and Ben (0.02048).",
+   "hints": [
+    "Same idea as the last step: one factor per toss, multiplied. Use Carla's p = 0.6.",
+    "\\(0.6^3 \\cdot 0.4^2\\).",
+    "\\(0.216 \\cdot 0.16 = \\ ?\\)"
+   ],
+   "steps": "Multiply the per-toss chances, as before.\n1. The sequence has 3 Ups and 2 Downs, so the probability is \\(p^3 (1-p)^2\\).\n2. \\(0.6^3 = 0.216\\).\n3. \\(1 - 0.6 = 0.4\\), and \\(0.4^2 = 0.16\\).\n4. \\(0.216 \\cdot 0.16 = 0.03456\\).\n5. Compare: 0.03456 beats Ana's 0.03125 and Ben's 0.02048.\n\n**Answer:** 0.03456 (≈ 0.0346)."
+  },
+  {
+   "k": "m",
+   "q": "Of 0.5, 0.6, 0.8, the value 0.6 made the data most probable (a fine grid search agrees: 0.6 is the best of all p). What do you notice about 0.6?",
+   "o": [
+    "It is the fraction of tosses that came up Up (3/5)",
+    "It is always the best guess for any thumbtack",
+    "It is halfway between 0.5 and 0.8 by chance",
+    "It is the largest p that is still below 0.8"
+   ],
+   "a": 0,
+   "why": "3 Ups out of 5 tosses = 0.6. The value that makes the data most probable is the observed fraction.",
+   "hints": [
+    "Look at the data, not the guesses. Start by counting how many of the 5 tosses came up Up.",
+    "Compute (number of Ups) / (number of tosses) and compare it with 0.6. Then check each option against that.",
+    "3/5 = 0.6. That leaves two candidates: \"the fraction of Ups\" and \"halfway between 0.5 and 0.8\". Is 0.6 halfway between 0.5 and 0.8?"
+   ],
+   "steps": "Compare 0.6 with a simple summary of the data.\n1. The tosses are Up, Up, Down, Up, Down.\n2. There are 3 Ups out of 5 tosses.\n3. 3/5 = 0.6. That is exactly the winning value.\n\n**Answer:** It is the fraction of tosses that came up Up (3/5).\n\nWhy the others are wrong:\n- \"Always the best guess\": a different set of tosses gives a different best p.\n- \"Halfway between 0.5 and 0.8\": halfway is 0.65, not 0.6.\n- \"Largest p below 0.8\": many p values sit between 0.6 and 0.8, such as 0.7."
+  },
+  {
+   "k": "insight",
+   "t": "**Likelihood and the MLE.** You scored each guess θ by how probable it makes the data. That score is the **likelihood**. Because the points are i.i.d., it is a product:\n\n$$p(S_n; \\theta) = \\prod_i p(x^{(i)}; \\theta)$$\n\nFor a Bernoulli point, \\(p(x; \\theta) = \\theta^x (1-\\theta)^{1-x}\\). The **maximum likelihood estimate** θ_MLE is the θ that makes this product as large as possible."
+  },
+  {
+   "k": "n",
+   "q": "With 1000 tosses the product would be around \\(10^{-300}\\), too small to work with. Take the natural log instead. Compute ln of Carla's likelihood, \\(\\ln(0.6^3 \\cdot 0.4^2)\\), by writing it as a sum.",
+   "f": [
+    {
+     "l": "ln L(0.6)",
+     "a": -3.365058335046282,
+     "tol": 0.001
+    }
+   ],
+   "why": "\\(3 \\ln 0.6 + 2 \\ln 0.4 = 3(-0.5108) + 2(-0.9163)\\) = −3.3651. The product became a sum.",
+   "hints": [
+    "The log of a product is a sum of logs. Start by rewriting \\(\\ln(0.6^3 \\cdot 0.4^2)\\) as two terms.",
+    "\\(\\ln(0.6^3 \\cdot 0.4^2) = 3 \\ln 0.6 + 2 \\ln 0.4\\).",
+    "\\(3(-0.5108) + 2(-0.9163) = -1.5325 + (-1.8326) = \\ ?\\)"
+   ],
+   "steps": "Use the log rules \\(\\ln(ab) = \\ln a + \\ln b\\) and \\(\\ln(a^k) = k \\ln a\\).\n1. \\(\\ln(0.6^3 \\cdot 0.4^2) = \\ln(0.6^3) + \\ln(0.4^2)\\).\n2. \\(= 3 \\ln 0.6 + 2 \\ln 0.4\\).\n3. \\(\\ln 0.6 = -0.5108\\).\n4. \\(3 \\cdot (-0.5108) = -1.5325\\).\n5. \\(\\ln 0.4 = -0.9163\\).\n6. \\(2 \\cdot (-0.9163) = -1.8326\\).\n7. \\(-1.5325 + (-1.8326) = -3.3651\\).\n8. Check: \\(\\ln 0.03456 = -3.3651\\). Same value.\n\n**Answer:** −3.37 (−3.3651)."
+  },
+  {
+   "k": "m",
+   "q": "Does the p that maximizes ln L(p) equal the p that maximizes L(p)?",
+   "o": [
+    "Yes, always: ln is strictly increasing, so it keeps the order of the values",
+    "No, the log moves the maximum",
+    "Only when the data has more Ups than Downs"
+   ],
+   "a": 0,
+   "why": "Yes. ln is strictly increasing, so whichever p has the bigger L also has the bigger ln L. The argmax is unchanged.",
+   "hints": [
+    "This is about whether a function keeps the order of numbers. Start by asking: if L(a) > L(b), is ln L(a) > ln L(b)?",
+    "For each option, check: does ln ever flip or move which value is larger? Try two numbers, like 0.03456 and 0.03125.",
+    "ln is strictly increasing, so it never flips an order. That rules out \"the log moves the maximum\" and \"only with more Ups\". Which option is left?"
+   ],
+   "steps": "Use the fact that ln is strictly increasing.\n1. Strictly increasing means: if a > b > 0, then ln a > ln b.\n2. Example: 0.03456 > 0.03125, and ln 0.03456 = −3.365 > ln 0.03125 = −3.466.\n3. So the p with the largest L also has the largest ln L.\n4. The argmax does not change.\n\n**Answer:** Yes, always: ln is strictly increasing, so it keeps the order of the values.\n\nWhy the others are wrong:\n- \"The log moves the maximum\": it changes the height of the peak, not where it is.\n- \"Only when more Ups than Downs\": the order argument does not depend on the data at all."
+  },
+  {
+   "k": "insight",
+   "t": "**Log-likelihood.** Maximize \\(l(\\theta) = \\sum_i \\ln p(x^{(i)}; \\theta)\\) instead of the product. Same argmax, and each log splits into pieces: \\(\\ln(a^b c) = b \\ln a + \\ln c\\). For the thumbtack:\n\n$$l(p) = (\\#\\text{Ups}) \\ln p + (\\#\\text{Downs}) \\ln(1-p) = 3 \\ln p + 2 \\ln(1-p)$$"
+  },
+  {
+   "k": "n",
+   "q": "Now find the peak with calculus instead of guessing. For \\(l(p) = 3 \\ln p + 2 \\ln(1-p)\\), evaluate \\(\\frac{dl}{dp}\\) at p = 0.5.",
+   "f": [
+    {
+     "l": "\\(\\frac{dl}{dp}\\) at 0.5",
+     "a": 2.0
+    }
+   ],
+   "why": "\\(\\frac{dl}{dp} = \\frac{3}{p} - \\frac{2}{1-p}\\). At 0.5: 6 − 4 = 2. Positive, so l is still climbing at 0.5: the peak is to the right.",
+   "hints": [
+    "Differentiate each log term separately. Start with the rule \\(\\frac{d}{dp} \\ln p = \\frac{1}{p}\\).",
+    "\\(\\frac{dl}{dp} = \\frac{3}{p} - \\frac{2}{1-p}\\). At p = 0.5: \\(\\frac{3}{0.5} - \\frac{2}{0.5}\\).",
+    "\\(6 - 4 = \\ ?\\)"
+   ],
+   "steps": "Differentiate term by term, then plug in p = 0.5.\n1. \\(\\frac{d}{dp}\\, 3 \\ln p = \\frac{3}{p}\\).\n2. \\(\\frac{d}{dp}\\, 2 \\ln(1-p) = 2 \\cdot \\frac{1}{1-p} \\cdot (-1) = -\\frac{2}{1-p}\\).\n3. So \\(\\frac{dl}{dp} = \\frac{3}{p} - \\frac{2}{1-p}\\).\n4. At p = 0.5: \\(\\frac{3}{0.5} = 6\\).\n5. \\(1 - 0.5 = 0.5\\), and \\(\\frac{2}{0.5} = 4\\).\n6. \\(6 - 4 = 2\\).\n7. The slope is positive, so l is still rising at 0.5. The peak is to the right.\n\n**Answer:** 2.00"
+  },
+  {
+   "k": "n",
+   "q": "Set \\(\\frac{dl}{dp} = \\frac{3}{p} - \\frac{2}{1-p} = 0\\) and solve for p. Then use the same idea for a different tack that gave 45 Ups and 15 Downs.",
+   "f": [
+    {
+     "l": "p̂ (3 Up, 2 Down)",
+     "a": 0.6
+    },
+    {
+     "l": "p̂ (45 Up, 15 Down)",
+     "a": 0.75
+    }
+   ],
+   "why": "3(1−p) = 2p gives p = 3/5 = 0.6, the same as your grid search. In general \\(\\frac{a}{p} - \\frac{b}{1-p} = 0\\) gives \\(p = \\frac{a}{a+b}\\), so 45/60 = 0.75.",
+   "hints": [
+    "Clear the fractions. Start by multiplying both sides of \\(\\frac{3}{p} - \\frac{2}{1-p} = 0\\) by p(1 − p).",
+    "\\(3(1-p) = 2p\\). For the second tack: \\(\\frac{45}{p} - \\frac{15}{1-p} = 0\\) gives \\(45(1-p) = 15p\\).",
+    "First: \\(3 = 5p\\), so \\(p = \\ ?\\). Second: \\(45 = 60p\\), so \\(p = \\ ?\\)"
+   ],
+   "steps": "Set the derivative to zero and solve for p.\n1. Start from \\(\\frac{3}{p} - \\frac{2}{1-p} = 0\\).\n2. Multiply by p(1 − p): \\(3(1-p) - 2p = 0\\).\n3. Expand: \\(3 - 3p - 2p = 0\\).\n4. Combine: \\(3 - 5p = 0\\).\n5. Solve: \\(p = \\frac{3}{5} = 0.6\\). This matches the grid search.\n6. Second tack: \\(l(p) = 45 \\ln p + 15 \\ln(1-p)\\), so \\(\\frac{dl}{dp} = \\frac{45}{p} - \\frac{15}{1-p}\\).\n7. Set to 0 and multiply by p(1 − p): \\(45(1-p) = 15p\\).\n8. Expand: \\(45 - 45p = 15p\\).\n9. Combine: \\(45 = 60p\\).\n10. Solve: \\(p = \\frac{45}{60} = 0.75\\).\n11. In general \\(\\frac{a}{p} - \\frac{b}{1-p} = 0\\) gives \\(p = \\frac{a}{a+b}\\).\n\n**Answer:** p̂ (3 Up, 2 Down) = 0.60. p̂ (45 Up, 15 Down) = 0.75."
+  },
+  {
+   "k": "insight",
+   "t": "**Set the derivative to zero.** $$\\frac{d}{d\\theta}\\left[a \\ln \\theta + b \\ln(1-\\theta)\\right] = \\frac{a}{\\theta} - \\frac{b}{1-\\theta} = 0 \\;\\Rightarrow\\; \\theta = \\frac{a}{a+b}$$\nFor Bernoulli data that is \\(\\theta_{\\text{MLE}} = \\frac{\\#1\\text{s}}{n}\\): the MLE is a count divided by a total."
+  },
+  {
+   "k": "n",
+   "q": "**New model.** Calls per hour at a help desk: {5, 2, 6, 3}, modeled as Poisson with pmf \\(\\frac{\\lambda^x e^{-\\lambda}}{x!}\\). The log-likelihood is \\(l(\\lambda) = (\\sum_{i=1}^{n} x^{(i)}) \\ln \\lambda - n\\lambda - \\sum_i \\ln x^{(i)}!\\). Evaluate \\(\\frac{dl}{d\\lambda}\\) at λ = 2, then solve \\(\\frac{dl}{d\\lambda} = 0\\). Here \\(i\\) runs over the n data points.",
+   "f": [
+    {
+     "l": "\\(\\frac{dl}{d\\lambda}\\) at λ = 2",
+     "a": 4.0
+    },
+    {
+     "l": "λ_MLE",
+     "a": 4.0
+    }
+   ],
+   "why": "\\(\\sum_{i=1}^{n} x^{(i)}\\) = 16, n = 4. At λ = 2: 16/2 − 4 = 4 (still rising). Setting \\(\\frac{16}{\\lambda} - 4 = 0\\) gives λ = 4.",
+   "hints": [
+    "Differentiate the log-likelihood in λ. Start by finding \\(\\sum_{i=1}^{n} x^{(i)}\\) and n for {5, 2, 6, 3}. The \\(\\sum_{i=1}^{n} \\ln x^{(i)}!\\) term has no λ, so its derivative is 0.",
+    "\\(\\frac{dl}{d\\lambda} = \\frac{\\sum_{i=1}^{n} x^{(i)}}{\\lambda} - n = \\frac{16}{\\lambda} - 4\\). Plug in λ = 2, then solve \\(\\frac{16}{\\lambda} - 4 = 0\\).",
+    "At λ = 2: \\(8 - 4 = \\ ?\\). Setting to zero: \\(16 = 4\\lambda\\), so \\(\\lambda = \\ ?\\)"
+   ],
+   "steps": "Differentiate term by term, evaluate at λ = 2, then set the derivative to 0.\n1. \\(\\sum_{i=1}^{n} x^{(i)}\\) = 5 + 2 + 6 + 3 = 16. n = 4.\n2. \\(\\frac{d}{d\\lambda} (\\sum_{i=1}^{n} x^{(i)}) \\ln \\lambda = \\frac{\\sum_{i=1}^{n} x^{(i)}}{\\lambda}\\).\n3. \\(\\frac{d}{d\\lambda} (-n\\lambda) = -n\\).\n4. \\(\\frac{d}{d\\lambda} (-\\sum_{i=1}^{n} \\ln x^{(i)}!) = 0\\), since it has no λ.\n5. So \\(\\frac{dl}{d\\lambda} = \\frac{16}{\\lambda} - 4\\).\n6. At λ = 2: \\(\\frac{16}{2} = 8\\), and \\(8 - 4 = 4\\). Positive, so l is still rising.\n7. Set \\(\\frac{16}{\\lambda} - 4 = 0\\).\n8. Multiply by λ: \\(16 - 4\\lambda = 0\\).\n9. Solve: \\(\\lambda = \\frac{16}{4} = 4\\).\n\n**Answer:** \\(\\frac{dl}{d\\lambda}\\) at λ = 2 is 4.00. λ_MLE = 4.00."
+  },
+  {
+   "k": "m",
+   "q": "What is λ_MLE = 4 for the data {5, 2, 6, 3}?",
+   "o": [
+    "The sample mean \\(\\sum_{i=1}^{n} x^{(i)} / n\\)",
+    "The largest value",
+    "Half of \\(\\sum_{i=1}^{n} x^{(i)}\\)",
+    "The sample variance"
+   ],
+   "a": 0,
+   "why": "16/4 = 4 is the average. Solving \\(\\frac{\\sum_{i=1}^{n} x^{(i)}}{\\lambda} - n = 0\\) always gives \\(\\lambda = \\frac{\\sum_{i=1}^{n} x^{(i)}}{n}\\): once again, a count over a total.",
+   "hints": [
+    "Compare 4 with simple summaries of the data. Start by computing \\(\\sum_{i=1}^{n} x^{(i)}\\) / n for {5, 2, 6, 3}. Here \\(i\\) runs over the n data points.",
+    "For each option compute the value: mean = 16/4, largest = 6, half of \\(\\sum_{i=1}^{n} x^{(i)}\\) = 16/2, variance = average squared distance from the mean.",
+    "Mean = 4, largest = 6, half of \\(\\sum_{i=1}^{n} x^{(i)}\\) = 8, variance = (1 + 4 + 4 + 1)/4 = ?. Only one option equals 4, and it is the one \\(\\frac{\\sum_{i=1}^{n} x^{(i)}}{\\lambda} - n = 0\\) gives for any data."
+   ],
+   "steps": "Solve the zero-derivative equation in general and compare.\n1. \\(\\frac{\\sum_{i=1}^{n} x^{(i)}}{\\lambda} - n = 0\\) gives \\(\\lambda = \\frac{\\sum_{i=1}^{n} x^{(i)}}{n}\\) for any data.\n2. That is the sample mean. Here 16/4 = 4.\n\n**Answer:** The sample mean \\(\\sum_{i=1}^{n} x^{(i)} / n\\).\n\nWhy the others are wrong:\n- Largest value: 6, not 4.\n- Half of \\(\\sum_{i=1}^{n} x^{(i)}\\): 16/2 = 8, not 4; the formula divides by n = 4, not by 2.\n- Sample variance: \\(\\frac{1+4+4+1}{4} = 2.5\\), not 4."
+  },
+  {
+   "k": "m",
+   "q": "**Labeled data from two tacks.** Each toss is labeled with the tack used. Tack A: Up, Down, Up, Up. Tack B: Down, Down, Up. You fit P(Up) for each tack plus π_A = P(tack A is used). To fit p_A, which tosses matter?",
+   "o": [
+    "Only tack A's tosses",
+    "All 7 tosses",
+    "Only tack B's tosses, since they contrast with A"
+   ],
+   "a": 0,
+   "why": "Only A's. The log-likelihood is a sum of A-terms (with p_A) and B-terms (with p_B), so each piece is maximized on its own points.",
+   "hints": [
+    "Write the log-likelihood and sort the terms by label. Start by listing which terms contain p_A.",
+    "\\(l = \\ln \\pi_A^{4} \\pi_B^{3} + [3 \\ln p_A + 1 \\ln(1-p_A)] + [1 \\ln p_B + 2 \\ln(1-p_B)]\\). Check each option: which tosses feed the p_A bracket?",
+    "The p_A bracket only has tack A's counts (3 Up, 1 Down). That rules out \"only B's tosses\". Is it \"only A's\" or \"all 7\"?"
+   ],
+   "steps": "Write the complete-data log-likelihood and group it by label.\n1. Each toss contributes \\(\\ln \\pi_{z} + \\ln p_{z}(\\text{outcome})\\), where z is its tack.\n2. Group: \\(l = [4 \\ln \\pi_A + 3 \\ln \\pi_B] + [3 \\ln p_A + \\ln(1-p_A)] + [\\ln p_B + 2 \\ln(1-p_B)]\\).\n3. Only the middle bracket contains p_A.\n4. That bracket uses only tack A's tosses.\n5. So maximizing over p_A needs only A's points.\n\n**Answer:** Only tack A's tosses.\n\nWhy the others are wrong:\n- \"All 7 tosses\": B's tosses sit in a bracket with no p_A, so their derivative in p_A is 0.\n- \"Only tack B's tosses\": B's tosses say nothing about p_A."
+  },
+  {
+   "k": "n",
+   "q": "Give π_A, p_A and p_B for the labeled tacks above (A: U, D, U, U; B: D, D, U).",
+   "f": [
+    {
+     "l": "π_A",
+     "a": 0.5714285714285714
+    },
+    {
+     "l": "p_A",
+     "a": 0.75
+    },
+    {
+     "l": "p_B",
+     "a": 0.3333333333333333
+    }
+   ],
+   "why": "π_A = 4/7 ≈ 0.5714. p_A = 3/4 = 0.75. p_B = 1/3 ≈ 0.3333. Every answer is a count over a total.",
+   "hints": [
+    "Every parameter here is a count over a total. Start with π_A: how many of the 7 tosses used tack A?",
+    "\\(\\pi_A = \\frac{n_A}{n}\\), \\(p_A = \\frac{\\#\\text{Up in A}}{n_A}\\), \\(p_B = \\frac{\\#\\text{Up in B}}{n_B}\\). A: U, D, U, U. B: D, D, U.",
+    "\\(\\pi_A = \\frac{4}{7} = \\ ?\\), \\(p_A = \\frac{3}{4} = \\ ?\\), \\(p_B = \\frac{1}{3} = \\ ?\\)"
+   ],
+   "steps": "Split by label. π_A is the fraction of tosses from A; each p is the Up fraction within its own tack.\n1. Tack A has 4 tosses. Tack B has 3. Total n = 7.\n2. \\(\\pi_A = \\frac{4}{7} = 0.5714\\).\n3. Tack A: U, D, U, U has 3 Ups out of 4.\n4. \\(p_A = \\frac{3}{4} = 0.75\\).\n5. Tack B: D, D, U has 1 Up out of 3.\n6. \\(p_B = \\frac{1}{3} = 0.3333\\).\n\n**Answer:** π_A = 0.57 (4/7). p_A = 0.75. p_B = 0.33 (1/3)."
+  },
+  {
+   "k": "n",
+   "q": "**Adding a belief.** A coin gave 6 heads in 10 flips. You believe coins land heads with prob β = 0.5 and want that belief to have weight α = 0.2, so your target is \\(\\theta' = \\alpha\\beta + (1-\\alpha)\\,\\theta_{\\text{MLE}}\\). You do it by building an augmented set of N = 50 flips whose plain MLE is θ'. Give θ_MLE, θ' and the number of heads in the augmented set.",
+   "f": [
+    {
+     "l": "θ_MLE",
+     "a": 0.6
+    },
+    {
+     "l": "θ'",
+     "a": 0.58
+    },
+    {
+     "l": "heads",
+     "a": 29
+    }
+   ],
+   "why": "θ_MLE = 6/10 = 0.6. \\(\\theta' = 0.2 \\cdot 0.5 + 0.8 \\cdot 0.6\\) = 0.1 + 0.48 = 0.58. Heads/50 = 0.58 gives 29 heads. Still plain MLE, just on more data.",
+   "hints": [
+    "Three small steps in order. Start with the plain MLE of the coin: heads divided by flips.",
+    "θ_MLE = 6/10. Then \\(\\theta' = 0.2 \\cdot 0.5 + 0.8 \\cdot \\theta_{\\text{MLE}}\\). Then heads = N · θ' with N = 50.",
+    "θ_MLE = 0.6. \\(\\theta' = 0.1 + 0.48 = \\ ?\\). Heads = 50 · θ' = ?"
+   ],
+   "steps": "Compute the plain MLE, mix it with the belief, then find heads so the augmented MLE (heads/N) hits the target.\n1. θ_MLE = 6/10 = 0.6.\n2. \\(\\alpha\\beta = 0.2 \\cdot 0.5 = 0.1\\).\n3. \\(1 - \\alpha = 0.8\\), and \\(0.8 \\cdot 0.6 = 0.48\\).\n4. \\(\\theta' = 0.1 + 0.48 = 0.58\\).\n5. The augmented set's MLE is heads/50. Set heads/50 = 0.58.\n6. Heads = 50 · 0.58 = 29.\n\n**Answer:** θ_MLE = 0.60. θ' = 0.58. Heads = 29."
+  },
+  {
+   "k": "insight",
+   "t": "**The MLE recipe you just built.**\n1. Likelihood: \\(\\prod_i p(x^{(i)}; \\theta)\\) (i.i.d. gives the product).\n2. Log-likelihood: \\(l(\\theta) = \\sum_i \\ln p(x^{(i)}; \\theta)\\), split the logs, pull out n, \\(\\sum_{i=1}^{n} x^{(i)}\\), \\(\\sum_{i=1}^{n} (x^{(i)})^2\\).\n3. Set \\(\\frac{dl}{d\\theta} = 0\\) and solve. Check \\(\\frac{d^2 l}{d\\theta^2} < 0\\) if asked (Poisson: \\(-\\frac{\\sum_{i=1}^{n} x^{(i)}}{\\lambda^2} < 0\\)).\n4. Labeled mixture: split by label, \\(\\pi_k = \\frac{n_k}{n}\\), fit each θ_k on its own points.\n5. Prior coin: target \\(\\theta' = \\alpha\\beta + (1-\\alpha)\\,\\theta_{\\text{MLE}}\\), heads = N·θ'. Here \\(i\\) runs over the n data points."
+  }
+ ]
+}

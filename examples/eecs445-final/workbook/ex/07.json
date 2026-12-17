@@ -1,0 +1,592 @@
+{
+ "discover": [
+  {
+   "k": "m",
+   "q": "A puzzle. You train a network that squeezes each image x into a single number z and then rebuilds x from z. After training, your three training images got the codes z = 7, z = 12 and z = 31. Now you want a brand-new image, so you draw z = 0.3 at random from \\(\\mathcal{N}(0, 1)\\) and feed it to the rebuilding half. What do you expect to get?",
+   "o": [
+    "A realistic new image, because the rebuilding half is good",
+    "Junk, most likely: the rebuilding half never saw a code anywhere near 0.3",
+    "Exactly the image whose code was 7, since 0.3 is closest to 7"
+   ],
+   "a": 1,
+   "why": "**Junk.** Training only ever showed the rebuilding half codes near 7, 12 and 31. Nothing made the region around 0 mean anything, so random draws from \\(\\mathcal{N}(0, 1)\\) land where it has never learned anything. To be able to sample, we need the codes to *live where \\(\\mathcal{N}(0, 1)\\) lives*.",
+   "hints": [
+    "Think about where training put the codes. Write down the three codes the decoder has seen, then ask where \\(\\mathcal{N}(0, 1)\\) draws its numbers.",
+    "Training codes: 7, 12, 31. A draw from \\(\\mathcal{N}(0, 1)\\) is almost always between −3 and 3. For each option, check: did the decoder ever learn what a code near 0.3 means?",
+    "The third option is out: the decoder does not snap to the nearest code, and 0.3 is far from 7 anyway. That leaves the first two. Was the decoder ever trained on any code near 0.3?"
+   ],
+   "steps": "Ask what the decoder learned, and where we are now asking it to work.\n\n1. The decoder only ever saw codes z = 7, z = 12 and z = 31.\n2. A draw from \\(\\mathcal{N}(0, 1)\\) lands in about [−3, 3]; here z = 0.3.\n3. The nearest training code, 7, is 6.7 away. Nothing in training told the decoder what codes near 0.3 should mean.\n4. So its output at 0.3 is whatever the untrained region gives: most likely junk.\n\n**Answer:** Junk, most likely: the rebuilding half never saw a code anywhere near 0.3.\n\nWhy the others are wrong:\n- \"A realistic new image\": a good decoder is good only on codes it was trained on.\n- \"Exactly the image whose code was 7\": a decoder is a smooth function, not a nearest-code lookup."
+  },
+  {
+   "k": "n",
+   "q": "So we want the encoder's distribution over codes, q(z), to stay close to a fixed prior p(z). Try a score for \"how far is q from p\": \\(D(q, p) = \\sum_z q(z) \\ln\\frac{q(z)}{p(z)}\\).\n\nTake z ∈ {1, 2} and p(z) = (0.5, 0.5). Compute D for three encoders.",
+   "f": [
+    {
+     "l": "q = (0.9, 0.1)",
+     "a": 0.3681
+    },
+    {
+     "l": "q = (0.7, 0.3)",
+     "a": 0.0823
+    },
+    {
+     "l": "q = (0.5, 0.5)",
+     "a": 0.0
+    }
+   ],
+   "why": "0.9 ln 1.8 + 0.1 ln 0.2 = 0.5290 − 0.1609 = **0.3681**. 0.7 ln 1.4 + 0.3 ln 0.6 = 0.2355 − 0.1532 = **0.0823**. q = p gives ln 1 = 0 in every term: **0**.",
+   "hints": [
+    "This is a sum over the two outcomes z = 1 and z = 2. For each encoder, start with the term for z = 1: \\(q(1) \\ln\\frac{q(1)}{p(1)}\\).",
+    "$$D_1 = 0.9 \\ln\\frac{0.9}{0.5} + 0.1 \\ln\\frac{0.1}{0.5}, \\quad D_2 = 0.7 \\ln\\frac{0.7}{0.5} + 0.3 \\ln\\frac{0.3}{0.5}, \\quad D_3 = 0.5 \\ln\\frac{0.5}{0.5} + 0.5 \\ln\\frac{0.5}{0.5}$$",
+    "\\(D_1 = 0.9 \\ln 1.8 + 0.1 \\ln 0.2 = 0.5290 + (-0.1609) = \\ ?\\). \\(D_2 = 0.2355 + (-0.1532) = \\ ?\\). For \\(D_3\\): what is ln 1?"
+   ],
+   "steps": "Plug each q into the sum; it has one term per outcome.\n\n**q = (0.9, 0.1)**\n1. Ratios: 0.9/0.5 = 1.8 and 0.1/0.5 = 0.2.\n2. Logs: ln 1.8 = 0.5878, ln 0.2 = -1.6094.\n3. Weighted: 0.9 · 0.5878 = 0.5290; 0.1 · (-1.6094) = -0.1609.\n4. Sum: 0.5290 − 0.1609 = 0.3681.\n\n**q = (0.7, 0.3)**\n5. Ratios: 0.7/0.5 = 1.4 and 0.3/0.5 = 0.6.\n6. Logs: ln 1.4 = 0.3365, ln 0.6 = -0.5108.\n7. Weighted: 0.7 · 0.3365 = 0.2355; 0.3 · (-0.5108) = -0.1532.\n8. Sum: 0.2355 − 0.1532 = 0.0823.\n\n**q = (0.5, 0.5)**\n9. Both ratios are 1, and ln 1 = 0, so every term is 0. D = 0.\n\n**Answer:** 0.37, 0.0823, 0."
+  },
+  {
+   "k": "m",
+   "q": "What do you notice about D(q, p)?",
+   "o": [
+    "It can be negative when q puts little mass where p does",
+    "It is 0 when q = p and grows as q moves away from p; it was never negative",
+    "It is the same for every q, since both have two outcomes"
+   ],
+   "a": 1,
+   "why": "0.3681 > 0.0823 > 0: it shrinks as q approaches p and hits **0 exactly at q = p**. Single terms can be negative, but the sum never is.",
+   "hints": [
+    "Line up your three values in the order far from p, nearer, equal to p. Watch how D changes.",
+    "Your values: 0.3681 for (0.9, 0.1), 0.0823 for (0.7, 0.3), 0 for (0.5, 0.5). For each option, check whether it matches this pattern.",
+    "The third option is out: the three values differ. The first is out too: none of your sums were negative (only one term inside a sum was). Which option is left?"
+   ],
+   "steps": "Read the pattern off the three numbers.\n\n1. Far from p: D = 0.3681.\n2. Nearer to p: D = 0.0823.\n3. Equal to p: D = 0.\n4. D shrinks as q approaches p and is exactly 0 at q = p. No total was negative.\n\n**Answer:** It is 0 when q = p and grows as q moves away from p; it was never negative.\n\nWhy the others are wrong:\n- \"It can be negative\": a single term can be negative (0.1 ln 0.2), but the sum never is.\n- \"The same for every q\": we got three different values."
+  },
+  {
+   "k": "insight",
+   "t": "**You found the KL divergence and the reason for a VAE.**\n\n\\(\\mathrm{KL}(q \\parallel p) = \\sum_z q(z) \\ln\\frac{q(z)}{p(z)} \\ge 0\\), and it is 0 only when q = p. It is *not* symmetric: \\(\\mathrm{KL}(q \\parallel p) \\neq \\mathrm{KL}(p \\parallel q)\\) in general.\n\nA plain autoencoder puts codes anywhere, so you cannot sample from it. A **VAE** makes the encoder \\(f(x; \\theta)\\) output a distribution \\(q(z \\mid x, \\theta)\\) (a mean μ and a spread σ), uses a decoder \\(g(z, \\phi)\\) that gives \\(p(x \\mid z, \\phi)\\), and pushes q toward the prior **\\(p(z) = \\mathcal{N}(0, I)\\)** with a KL penalty. To generate: draw \\(z \\sim \\mathcal{N}(0, I)\\) and run the **decoder only**."
+  },
+  {
+   "k": "n",
+   "q": "The penalty alone is not enough: the code must still let us rebuild x. One image x, z ∈ {1, 2}, prior p(z) = (0.5, 0.5). The decoder says how well each code explains x: \\(p(x \\mid z)\\) = (0.3, 0.9).\n\nEncoder A says q(z) = (0.2, 0.8). Score how well it rebuilds x by the average log-likelihood \\(\\sum_z q(z) \\ln p(x \\mid z)\\).",
+   "f": [
+    {
+     "l": "reconstruction of A",
+     "a": -0.3251
+    }
+   ],
+   "why": "0.2 ln 0.3 + 0.8 ln 0.9 = −0.2408 − 0.0843 = **−0.3251**. Closer to 0 means better rebuilding.",
+   "hints": [
+    "This is an average of log-likelihoods, weighted by q. Start with the z = 1 term: \\(q(1) \\ln p(x \\mid z = 1)\\).",
+    "$$0.2 \\ln 0.3 + 0.8 \\ln 0.9$$",
+    "\\(= 0.2 \\cdot (-1.2040) + 0.8 \\cdot (-0.1054) = -0.2408 + (-0.0843) = \\ ?\\)"
+   ],
+   "steps": "Average \\(\\ln p(x \\mid z)\\) over the encoder's q.\n\n1. Logs: ln 0.3 = -1.2040, ln 0.9 = -0.1054.\n2. z = 1 term: 0.2 · (-1.2040) = -0.2408.\n3. z = 2 term: 0.8 · (-0.1054) = -0.0843.\n4. Sum: -0.2408 + (-0.0843) = -0.3251.\n\n**Answer:** −0.33"
+  },
+  {
+   "k": "n",
+   "q": "Combine both wishes into one score to **maximize**: score = reconstruction − \\(\\mathrm{KL}(q \\parallel p)\\).\n\nEncoder B just copies the prior: q(z) = (0.5, 0.5). Compute A's KL, then the score of A and of B.",
+   "f": [
+    {
+     "l": "KL of A",
+     "a": 0.1927
+    },
+    {
+     "l": "score of A",
+     "a": -0.5178
+    },
+    {
+     "l": "score of B",
+     "a": -0.6547
+    }
+   ],
+   "why": "KL(A) = 0.2 ln 0.4 + 0.8 ln 1.6 = −0.1833 + 0.3760 = **0.1927**. Score A = −0.3251 − 0.1927 = **−0.5178**. B: reconstruction = −0.6020 − 0.0527 = −0.6547, KL = 0, score = **−0.6547**.",
+   "hints": [
+    "Three parts. First get A's KL with the same D formula as before (q = A, p = (0.5, 0.5)). Then score = reconstruction − KL. For B you already know its KL from an earlier step.",
+    "$$\\mathrm{KL}_A = 0.2 \\ln\\frac{0.2}{0.5} + 0.8 \\ln\\frac{0.8}{0.5}, \\quad \\text{score}_A = -0.3251 - \\mathrm{KL}_A, \\quad \\text{score}_B = (0.5 \\ln 0.3 + 0.5 \\ln 0.9) - 0$$",
+    "\\(\\mathrm{KL}_A = -0.1833 + 0.3760 = \\ ?\\). Then \\(\\text{score}_A = -0.3251 - \\mathrm{KL}_A\\). \\(\\text{score}_B = -0.6020 + (-0.0527) = \\ ?\\)"
+   ],
+   "steps": "Score = reconstruction − KL. Compute each piece.\n\n**KL of A**, q = (0.2, 0.8)\n1. Ratios: 0.2/0.5 = 0.4, 0.8/0.5 = 1.6.\n2. Logs: ln 0.4 = -0.9163, ln 1.6 = 0.4700.\n3. Terms: 0.2 · (-0.9163) = -0.1833; 0.8 · 0.4700 = 0.3760.\n4. KL = -0.1833 + 0.3760 = 0.1927.\n\n**Score of A**\n5. Reconstruction of A (previous step) = -0.3251.\n6. Score = -0.3251 − 0.1927 = -0.5178.\n\n**Score of B**, q = (0.5, 0.5)\n7. KL of B = 0, because q = p.\n8. Reconstruction: 0.5 · (-1.2040) + 0.5 · (-0.1054) = -0.6020 + (-0.0527) = -0.6547.\n9. Score = -0.6547 − 0 = -0.6547.\n\n**Answer:** KL of A = 0.19, score of A = −0.52, score of B = −0.65."
+  },
+  {
+   "k": "m",
+   "q": "Which encoder wins, and what does that show?",
+   "o": [
+    "B wins: zero KL always beats everything",
+    "A wins: it pays a little KL but rebuilds x much better, so the score balances the two wishes",
+    "They tie, because both are valid distributions"
+   ],
+   "a": 1,
+   "why": "−0.5178 > −0.6547, so **A wins**. B has the smallest KL but rebuilds worse. Lower KL vs better reconstruction is the trade-off the score settles.",
+   "hints": [
+    "We maximize the score, so the winner has the larger score. With negative numbers, larger means closer to 0.",
+    "Compare score A = −0.5178 with score B = −0.6547. Then check each option against that comparison.",
+    "The third option is out: the scores differ. Between the first two: is −0.5178 bigger or smaller than −0.6547?"
+   ],
+   "steps": "Pick the larger score, since we maximize.\n\n1. Score A = −0.5178, score B = −0.6547.\n2. −0.5178 is closer to 0, so −0.5178 > −0.6547. A wins.\n3. A pays KL 0.1927 but gains on reconstruction: −0.3251 vs −0.6547, a gain of 0.3296.\n4. The gain is bigger than the cost, so the score prefers A.\n\n**Answer:** A wins: it pays a little KL but rebuilds x much better, so the score balances the two wishes.\n\nWhy the others are wrong:\n- \"B wins: zero KL always beats everything\": B's worse reconstruction costs more than A's KL.\n- \"They tie\": the scores are different numbers."
+  },
+  {
+   "k": "m",
+   "q": "Now put a weight β on the KL: score = reconstruction − β·KL. With **β = 50**, which encoder wins? And with **β = 0**?",
+   "o": [
+    "β = 50: A wins; β = 0: B wins",
+    "β = 50: B wins (q copies the prior, z tells nothing about x, reconstructions go blurry); β = 0: the best q puts all mass on z = 2 and codes can go anywhere, like a plain autoencoder",
+    "Both β give the same winner"
+   ],
+   "a": 1,
+   "why": "β = 50: A = −0.3251 − 9.637 = −9.9623 < B = −0.6547, so **B wins**: q ≈ prior for every x, the code carries no information, reconstructions blur toward an average. β = 0: no pull to the prior; q = (0, 1) gives ln 0.9 = −0.1054, the best possible. That is a plain autoencoder, and sampling breaks.",
+   "hints": [
+    "Recompute each score with the new weight. Start with β = 50 for A: reconstruction minus 50 times A's KL.",
+    "β = 50: \\(\\text{score}_A = -0.3251 - 50 \\cdot 0.1927\\), \\(\\text{score}_B = -0.6547 - 50 \\cdot 0\\). β = 0: score = reconstruction only, so ask which q gives the largest \\(\\sum_z q(z) \\ln p(x \\mid z)\\) with \\(p(x \\mid z) = (0.3, 0.9)\\).",
+    "β = 50: \\(\\text{score}_A = -0.3251 - 9.6372 = \\ ?\\), versus −0.6547 for B. β = 0: putting all mass on z = 2 gives ln 0.9 = -0.1054. The third option is out; is it the first or the second?"
+   ],
+   "steps": "Redo the score with each β and compare.\n\n**β = 50**\n1. A's penalty: 50 · 0.1927 = 9.6372.\n2. Score A = -0.3251 − 9.6372 = -9.9623.\n3. Score B = -0.6547 − 50 · 0 = -0.6547.\n4. −0.6547 > −9.9623, so B wins. q copies the prior for every x, z says nothing about x, and reconstructions blur.\n\n**β = 0**\n5. Only reconstruction counts: \\(\\sum_z q(z) \\ln p(x \\mid z)\\).\n6. This is an average of ln 0.3 = -1.2040 and ln 0.9 = -0.1054, so it is largest with all weight on the bigger one.\n7. Best q = (0, 1), score = ln 0.9 = -0.1054.\n8. Nothing pulls codes toward the prior, so this is a plain autoencoder and sampling breaks.\n\n**Answer:** β = 50: B wins (blurry, z carries nothing); β = 0: all mass on z = 2, codes go anywhere.\n\nWhy the others are wrong:\n- \"β = 50: A wins; β = 0: B wins\": both halves are reversed.\n- \"Both β give the same winner\": the winners differ (B, then a point-mass q)."
+  },
+  {
+   "k": "insight",
+   "t": "**You built the ELBO.**\n\n\\(\\mathrm{ELBO}(\\phi, \\theta) = \\sum_z q(z \\mid x, \\theta) \\ln p(x \\mid z, \\phi) - \\beta \\cdot \\mathrm{KL}(q(z \\mid x, \\theta) \\parallel p(z))\\) (an integral \\(\\int \\dots \\, dz\\) for continuous z). We **maximize** it; β = 1 is the plain VAE.\n\nTerm 1 = **reconstruction**: trains decoder (φ) and encoder (θ). Term 2 = **regularizer** toward the prior: trains only the encoder (θ).\n\nβ = 0 → plain autoencoder, cannot generate. Huge β → \\(q \\approx p(z)\\) for every x, z carries nothing, blurry reconstructions."
+  },
+  {
+   "k": "n",
+   "q": "Why the name \"lower bound\"? Same setup: p(z) = (0.5, 0.5), \\(p(x \\mid z)\\) = (0.3, 0.9). Compute the true log-probability of x, \\(\\ln p(x) = \\ln \\sum_z p(z)\\, p(x \\mid z)\\).",
+   "f": [
+    {
+     "l": "ln p(x)",
+     "a": -0.5108
+    }
+   ],
+   "why": "p(x) = 0.15 + 0.45 = 0.6, ln 0.6 = **−0.5108**.",
+   "hints": [
+    "Sum over z to get p(x), then take the log. Start with the z = 1 term: \\(p(z = 1)\\, p(x \\mid z = 1)\\).",
+    "$$\\ln p(x) = \\ln\\left(0.5 \\cdot 0.3 + 0.5 \\cdot 0.9\\right)$$",
+    "\\(= \\ln(0.15 + 0.45) = \\ln 0.6 = \\ ?\\)"
+   ],
+   "steps": "Add up \\(p(z)\\, p(x \\mid z)\\) over z, then take the log.\n\n1. z = 1 term: 0.5 · 0.3 = 0.15.\n2. z = 2 term: 0.5 · 0.9 = 0.45.\n3. p(x) = 0.15 + 0.45 = 0.6.\n4. ln 0.6 = -0.5108.\n\n**Answer:** −0.51"
+  },
+  {
+   "k": "m",
+   "q": "Compare ln p(x) = −0.5108 with the β = 1 scores of A (−0.5178) and B (−0.6547). What do you notice?",
+   "o": [
+    "Both scores are below ln p(x); A, the better encoder, is closer",
+    "A is above ln p(x), B is below",
+    "Both scores are above ln p(x)"
+   ],
+   "a": 0,
+   "why": "−0.6547 < −0.5178 < −0.5108. Both sit **below** ln p(x), and the better encoder gets closer. Gaps: 0.1439 for B, 0.0070 for A.",
+   "hints": [
+    "Put the three numbers on a number line. Remember that with negatives, more negative means smaller.",
+    "Order −0.5108, −0.5178, −0.6547. For each option, check whether each score is above or below −0.5108.",
+    "Is −0.5178 above or below −0.5108? It is more negative, so it is below. That rules out the second and third options."
+   ],
+   "steps": "Order the numbers and compare each score with ln p(x).\n\n1. Ordered: −0.6547 < −0.5178 < −0.5108.\n2. B's score −0.6547 is below ln p(x). Gap: −0.5108 − (−0.6547) = 0.1438.\n3. A's score −0.5178 is below ln p(x). Gap: −0.5108 − (−0.5178) = 0.0070.\n4. A, the better encoder, has the much smaller gap.\n\n**Answer:** Both scores are below ln p(x); A, the better encoder, is closer.\n\nWhy the others are wrong:\n- \"A is above ln p(x)\": −0.5178 < −0.5108, so A is below.\n- \"Both scores are above\": both are below."
+  },
+  {
+   "k": "n",
+   "q": "Can we close the gap? Try q equal to the true posterior \\(p(z \\mid x) = \\frac{p(z)\\, p(x \\mid z)}{p(x)}\\). Compute it, then its ELBO (β = 1).",
+   "f": [
+    {
+     "l": "\\(q(z=1) = p(z=1 \\mid x)\\)",
+     "a": 0.25
+    },
+    {
+     "l": "\\(q(z=2) = p(z=2 \\mid x)\\)",
+     "a": 0.75
+    },
+    {
+     "l": "ELBO",
+     "a": -0.5108
+    }
+   ],
+   "why": "Posterior = **(0.25, 0.75)**. Reconstruction = 0.25 ln 0.3 + 0.75 ln 0.9 = −0.3800. KL = 0.25 ln 0.5 + 0.75 ln 1.5 = 0.1308. ELBO = **−0.5108 = ln p(x)**. The gap is exactly 0.",
+   "hints": [
+    "This is Bayes' rule. Start with the numerators \\(p(z)\\, p(x \\mid z)\\) for z = 1 and z = 2; you found them while computing p(x).",
+    "$$q = \\left(\\frac{0.15}{0.6}, \\frac{0.45}{0.6}\\right), \\quad \\mathrm{ELBO} = \\underbrace{q_1 \\ln 0.3 + q_2 \\ln 0.9}_{\\text{reconstruction}} - \\underbrace{\\left(q_1 \\ln\\frac{q_1}{0.5} + q_2 \\ln\\frac{q_2}{0.5}\\right)}_{\\text{KL}}$$",
+    "q = (0.25, 0.75). Reconstruction = \\(-0.3010 + (-0.0790) = -0.3800\\). KL = \\(-0.1733 + 0.3041 = 0.1308\\). ELBO = \\(-0.3800 - 0.1308 = \\ ?\\)"
+   ],
+   "steps": "Get the posterior with Bayes' rule, then plug it into the ELBO.\n\n**Posterior**\n1. Numerators: 0.5 · 0.3 = 0.15 and 0.5 · 0.9 = 0.45.\n2. Denominator p(x) = 0.6.\n3. q(z=1) = 0.15/0.6 = 0.25; q(z=2) = 0.45/0.6 = 0.75.\n\n**Reconstruction**\n4. 0.25 · ln 0.3 = 0.25 · (-1.2040) = -0.3010.\n5. 0.75 · ln 0.9 = 0.75 · (-0.1054) = -0.0790.\n6. Sum = -0.3800.\n\n**KL to the prior**\n7. Ratios: 0.25/0.5 = 0.5, 0.75/0.5 = 1.5.\n8. 0.25 · ln 0.5 = -0.1733; 0.75 · ln 1.5 = 0.3041.\n9. KL = 0.1308.\n\n**ELBO**\n10. -0.3800 − 0.1308 = -0.5108 = ln 0.6. The gap is 0.\n\n**Answer:** q(z=1) = 0.25, q(z=2) = 0.75, ELBO = −0.51."
+  },
+  {
+   "k": "insight",
+   "t": "**You found the bound.**\n\n\\(\\mathrm{ELBO} \\le \\log p(x)\\) for every q, and\n\n$$\\log p(x) - \\mathrm{ELBO} = \\mathrm{KL}(q(z) \\parallel p(z \\mid x)) \\ge 0,$$\n\nso the gap is 0 only when q is the true posterior. (Proof sketch: write \\(\\log p(x) = \\log \\sum_{z} q(z) \\cdot \\frac{p(x, z)}{q(z)}\\), where \\(z\\) runs over the latent values, apply Jensen: log of an average ≥ average of logs. For KL ≥ 0: flip the ratio, Jensen, and \\(\\sum_{z} q(z) = 1\\) gives log 1 = 0.)"
+  },
+  {
+   "k": "n",
+   "q": "Training needs gradients of the ELBO with respect to the encoder's μ and σ, but \"draw \\(z \\sim \\mathcal{N}(\\mu, \\sigma^2)\\)\" is a random step you cannot differentiate. Rewrite it: draw \\(\\varepsilon \\sim \\mathcal{N}(0, 1)\\) first, then set \\(z = \\mu + \\sigma \\cdot \\varepsilon\\).\n\nThe encoder outputs μ = 0.4, σ = 2 and you draw ε = 1.5. Compute z*, and the derivatives \\(\\partial z / \\partial \\mu\\) and \\(\\partial z / \\partial \\sigma\\).",
+   "f": [
+    {
+     "l": "z*",
+     "a": 3.4
+    },
+    {
+     "l": "\\(\\partial z / \\partial \\mu\\)",
+     "a": 1
+    },
+    {
+     "l": "\\(\\partial z / \\partial \\sigma\\)",
+     "a": 1.5
+    }
+   ],
+   "why": "z* = 0.4 + 2·1.5 = **3.4**. \\(\\partial z / \\partial \\mu\\) = **1**, \\(\\partial z / \\partial \\sigma\\) = ε = **1.5**. All randomness sits in ε, so gradients flow to μ and σ. This is the **reparameterization trick**. The one-sample ELBO estimate is then \\(\\ln p(x \\mid z^*, \\phi) - \\beta \\cdot \\mathrm{KL}\\).",
+   "hints": [
+    "Treat ε as a fixed number. First plug μ, σ and ε into \\(z = \\mu + \\sigma \\cdot \\varepsilon\\). Then differentiate that line like any ordinary formula.",
+    "\\(z^* = 0.4 + 2 \\cdot 1.5\\). For the derivatives of \\(z = \\mu + \\sigma \\varepsilon\\): \\(\\partial z / \\partial \\mu\\) is the coefficient of μ, and \\(\\partial z / \\partial \\sigma\\) is the coefficient of σ.",
+    "\\(z^* = 0.4 + 3 = \\ ?\\). The coefficient of μ is 1. The coefficient of σ is ε, and ε = ?"
+   ],
+   "steps": "Write z as an ordinary function of μ and σ, with ε held fixed.\n\n1. z = μ + σ · ε.\n2. Plug in: z* = 0.4 + 2 · 1.5.\n3. 2 · 1.5 = 3, so z* = 0.4 + 3 = 3.4.\n4. \\(\\partial z / \\partial \\mu\\): μ appears with coefficient 1, so it is 1.\n5. \\(\\partial z / \\partial \\sigma\\): σ appears multiplied by ε, so it is ε = 1.5.\n\n**Answer:** z* = 3.40, \\(\\partial z / \\partial \\mu\\) = 1.00, \\(\\partial z / \\partial \\sigma\\) = 1.50."
+  },
+  {
+   "k": "n",
+   "q": "A different generator: start from data and add a little noise many times. One step is \\(x_t = \\sqrt{1 - \\beta_t} \\cdot x_{t-1} + \\sqrt{\\beta_t} \\cdot \\varepsilon\\) with \\(\\varepsilon \\sim \\mathcal{N}(0, 1)\\) and a fixed \\(\\beta_t\\).\n\nUse \\(\\beta_t\\) = 0.19 and \\(x_0\\) = 5. (1) One step with ε = −1: what is \\(x_1\\)? (2) If every ε were 0, what is x after 10 steps? (3) If \\(x_{t-1}\\) has variance 1, what is the variance of \\(x_t\\)?",
+   "f": [
+    {
+     "l": "x_1",
+     "a": 4.0641
+    },
+    {
+     "l": "x_10 with ε = 0",
+     "a": 1.7434,
+     "tol": 0.002
+    },
+    {
+     "l": "Var(x_t)",
+     "a": 1
+    }
+   ],
+   "why": "\\(x_1\\) = 0.9·5 + √0.19·(−1) = 4.5 − 0.4359 = **4.0641**. Noiseless: 5·0.9¹⁰ = **1.7434**, so the signal decays to 0. Variance: 0.81·1 + 0.19 = **1**. So after many steps \\(x_T\\) is just \\(\\mathcal{N}(0, 1)\\) noise, whatever \\(x_0\\) was.",
+   "hints": [
+    "One forward step shrinks the old value by \\(\\sqrt{1 - \\beta_t}\\) and adds noise scaled by \\(\\sqrt{\\beta_t}\\). Start by computing \\(\\sqrt{1 - 0.19}\\).",
+    "(1) \\(x_1 = \\sqrt{0.81} \\cdot 5 + \\sqrt{0.19} \\cdot (-1)\\). (2) With ε = 0 each step only multiplies by \\(\\sqrt{0.81}\\): \\(x_{10} = 5 \\cdot (\\sqrt{0.81})^{10}\\). (3) \\(\\mathrm{Var}(x_t) = (\\sqrt{0.81})^2 \\cdot 1 + (\\sqrt{0.19})^2 \\cdot 1\\).",
+    "(1) \\(x_1 = 4.5 - 0.4359 = \\ ?\\). (2) \\(0.9^{10} = 0.3487\\), so \\(x_{10} = 5 \\cdot 0.3487 = \\ ?\\). (3) \\(\\mathrm{Var} = 0.81 + 0.19 = \\ ?\\)"
+   ],
+   "steps": "Apply the step formula with \\(\\beta_t\\) = 0.19.\n\n**(1) One step, ε = −1**\n1. \\(\\sqrt{1 - 0.19} = \\sqrt{0.81} = 0.9\\).\n2. \\(\\sqrt{0.19}\\) = 0.4359.\n3. Signal: 0.9 · 5 = 4.5.\n4. Noise: 0.4359 · (−1) = -0.4359.\n5. \\(x_1\\) = 4.5 − 0.4359 = 4.0641.\n\n**(2) Ten noiseless steps**\n6. Each step multiplies by 0.9, so \\(x_{10} = 5 \\cdot 0.9^{10}\\).\n7. \\(0.9^{10}\\) = 0.3487.\n8. \\(x_{10}\\) = 5 · 0.3487 = 1.7434.\n\n**(3) Variance**\n9. \\(\\mathrm{Var}(aX + b\\varepsilon) = a^2 \\mathrm{Var}(X) + b^2 \\mathrm{Var}(\\varepsilon)\\) for independent ε.\n10. a² = 0.81, Var(X) = 1, b² = 0.19, Var(ε) = 1.\n11. Var = 0.81 · 1 + 0.19 · 1 = 1.\n\n**Answer:** \\(x_1\\) = 4.06, \\(x_{10}\\) = 1.74, Var = 1.00."
+  },
+  {
+   "k": "insight",
+   "t": "**Recipe you derived.**\n\n1. \\(\\mathrm{ELBO} = \\sum_z q(z) \\ln p(x \\mid z) - \\beta \\cdot \\mathrm{KL}(q \\parallel p(z))\\); maximize. Reconstruction trains φ and θ; KL trains only θ.\n2. Extremes: β = 0 → plain autoencoder, no sampling; huge β → q ≈ prior, blurry outputs.\n3. Bound: \\(\\mathrm{ELBO} \\le \\log p(x) = \\log \\sum_z p(z)\\, p(x \\mid z)\\); gap = \\(\\mathrm{KL}(q \\parallel p(z \\mid x))\\), 0 iff q is the posterior.\n4. Reparameterize \\(z = \\mu + \\sigma \\odot \\varepsilon\\); generate with \\(z \\sim \\mathcal{N}(0, I)\\) and the decoder only.\n5. **Diffusion**: forward \\(x_t = \\sqrt{1 - \\beta_t}\\, x_{t-1} + \\sqrt{\\beta_t}\\, \\varepsilon\\) (fixed schedule, not learned) until \\(x_T \\sim \\mathcal{N}(0, I)\\); the model learns the reverse step \\(p(x_{t-1} \\mid x_t) = \\mathcal{N}(\\mu_\\theta(x_t, t), \\sigma_t^2 I)\\), trained by MSE, starting from \\(x_T \\sim \\mathcal{N}(0, I)\\)."
+  }
+ ],
+ "items": [
+  {
+   "k": "n",
+   "q": "Drill: q(z) = (0.6, 0.4), prior p(z) = (0.5, 0.5). Compute \\(\\mathrm{KL}(q \\parallel p)\\) (natural log).",
+   "f": [
+    {
+     "l": "KL",
+     "a": 0.0201
+    }
+   ],
+   "why": "0.6 ln(1.2) + 0.4 ln(0.8) = 0.1094 − 0.0893 = **0.0201**.",
+   "hints": [
+    "This is the KL divergence \\(\\sum_z q(z) \\ln\\frac{q(z)}{p(z)}\\). Start with the ratio q/p for each outcome.",
+    "$$\\mathrm{KL} = 0.6 \\ln\\frac{0.6}{0.5} + 0.4 \\ln\\frac{0.4}{0.5}$$",
+    "\\(= 0.6 \\ln 1.2 + 0.4 \\ln 0.8 = 0.1094 + (-0.0893) = \\ ?\\)"
+   ],
+   "steps": "Use the KL formula, one term per outcome.\n\n1. Ratios: 0.6/0.5 = 1.2, 0.4/0.5 = 0.8.\n2. Logs: ln 1.2 = 0.1823, ln 0.8 = -0.2231.\n3. Terms: 0.6 · 0.1823 = 0.1094; 0.4 · (-0.2231) = -0.0893.\n4. Sum: 0.1094 − 0.0893 = 0.02014.\n\n**Answer:** 0.0201"
+  },
+  {
+   "k": "n",
+   "q": "Drill: one forward diffusion step with \\(x_{t-1}\\) = −1.0, \\(\\beta_t\\) = 0.36, ε = 2.0. What is \\(x_t\\)?",
+   "f": [
+    {
+     "l": "x_t",
+     "a": 0.4
+    }
+   ],
+   "why": "√0.64·(−1) + √0.36·2 = −0.8 + 1.2 = **0.4**.",
+   "hints": [
+    "Use the forward step \\(x_t = \\sqrt{1 - \\beta_t}\\, x_{t-1} + \\sqrt{\\beta_t}\\, \\varepsilon\\). Start by computing the two square roots.",
+    "$$x_t = \\sqrt{0.64} \\cdot (-1.0) + \\sqrt{0.36} \\cdot 2.0$$",
+    "\\(= 0.8 \\cdot (-1.0) + 0.6 \\cdot 2.0 = -0.8 + 1.2 = \\ ?\\)"
+   ],
+   "steps": "Plug into the forward diffusion step.\n\n1. \\(\\sqrt{1 - 0.36} = \\sqrt{0.64} = 0.8\\).\n2. \\(\\sqrt{0.36} = 0.6\\).\n3. Signal: 0.8 · (−1.0) = −0.8.\n4. Noise: 0.6 · 2.0 = 1.2.\n5. \\(x_t\\) = −0.8 + 1.2 = 0.4.\n\n**Answer:** 0.40"
+  },
+  {
+   "k": "n",
+   "q": "Drill: prior p(z) = (0.4, 0.6), decoder \\(p(x \\mid z)\\) = (0.5, 0.25). Compute p(x) and the true posterior \\(p(z \\mid x)\\).",
+   "f": [
+    {
+     "l": "p(x)",
+     "a": 0.35
+    },
+    {
+     "l": "\\(p(z=1 \\mid x)\\)",
+     "a": 0.5714
+    },
+    {
+     "l": "\\(p(z=2 \\mid x)\\)",
+     "a": 0.4286
+    }
+   ],
+   "why": "p(x) = 0.2 + 0.15 = **0.35**. Posterior = (0.2, 0.15)/0.35 = **(0.5714, 0.4286)**.",
+   "hints": [
+    "This is Bayes' rule. Start with the numerators \\(p(z)\\, p(x \\mid z)\\) for each z; their sum is p(x).",
+    "$$p(x) = 0.4 \\cdot 0.5 + 0.6 \\cdot 0.25, \\quad p(z{=}1 \\mid x) = \\frac{0.4 \\cdot 0.5}{p(x)}, \\quad p(z{=}2 \\mid x) = \\frac{0.6 \\cdot 0.25}{p(x)}$$",
+    "p(x) = 0.2 + 0.15 = 0.35. Then \\(p(z{=}1 \\mid x) = 0.2/0.35 = \\ ?\\) and \\(p(z{=}2 \\mid x) = 0.15/0.35 = \\ ?\\)"
+   ],
+   "steps": "Bayes' rule: posterior = prior × likelihood / evidence.\n\n1. z = 1 numerator: 0.4 · 0.5 = 0.2.\n2. z = 2 numerator: 0.6 · 0.25 = 0.15.\n3. p(x) = 0.2 + 0.15 = 0.35.\n4. \\(p(z{=}1 \\mid x)\\) = 0.2/0.35 = 0.5714.\n5. \\(p(z{=}2 \\mid x)\\) = 0.15/0.35 = 0.4286.\n6. Check: 0.5714 + 0.4286 = 1.\n\n**Answer:** p(x) = 0.35, \\(p(z{=}1 \\mid x)\\) = 0.57, \\(p(z{=}2 \\mid x)\\) = 0.43."
+  },
+  {
+   "k": "h",
+   "t": "## Traps"
+  },
+  {
+   "k": "m",
+   "q": "True or false: for a bad enough encoder, the ELBO can exceed log p(x).",
+   "o": [
+    "True",
+    "False"
+   ],
+   "a": 1,
+   "why": "**False.** \\(\\mathrm{ELBO} \\le \\log p(x)\\) for every q; the gap is \\(\\mathrm{KL}(q(z) \\parallel p(z \\mid x)) \\ge 0\\).",
+   "hints": [
+    "Recall the bound between the ELBO and log p(x). Start by writing the gap log p(x) − ELBO as a KL divergence.",
+    "\\(\\log p(x) - \\mathrm{ELBO} = \\mathrm{KL}(q(z) \\parallel p(z \\mid x))\\). Check: can a KL divergence ever be negative?",
+    "KL ≥ 0 always, so the gap is ≥ 0 for every q, however bad. Is “can exceed” then true or false?"
+   ],
+   "steps": "Use the identity for the gap.\n\n1. \\(\\log p(x) - \\mathrm{ELBO} = \\mathrm{KL}(q(z) \\parallel p(z \\mid x))\\).\n2. Any KL divergence is ≥ 0.\n3. So \\(\\mathrm{ELBO} \\le \\log p(x)\\) for every q.\n4. A bad encoder makes the gap larger, never negative.\n\n**Answer:** False.\n\nWhy \"True\" is wrong: exceeding log p(x) would need a negative KL, which is impossible."
+  },
+  {
+   "k": "m",
+   "q": "True or false: generating a new sample from a trained VAE requires the encoder.",
+   "o": [
+    "True",
+    "False"
+   ],
+   "a": 1,
+   "why": "**False.** Sample \\(z \\sim \\mathcal{N}(0, I)\\) and run only the decoder.",
+   "hints": [
+    "Think about what you feed the decoder when making a new sample. Where does z come from at generation time?",
+    "Generation: draw \\(z \\sim \\mathcal{N}(0, I)\\), then compute the decoder \\(g(z, \\phi)\\). Check: is there an x to give the encoder at that point?",
+    "There is no input image when generating, so the encoder has nothing to encode. True or false?"
+   ],
+   "steps": "Follow the generation recipe.\n\n1. The KL term trained the codes to look like the prior \\(\\mathcal{N}(0, I)\\).\n2. To generate, draw \\(z \\sim \\mathcal{N}(0, I)\\) directly.\n3. Run the decoder on z to get a new x.\n4. The encoder needs an input x, and there is none. It is used only in training.\n\n**Answer:** False.\n\nWhy \"True\" is wrong: the encoder maps an existing x to a code; generation starts from the prior instead."
+  },
+  {
+   "k": "m",
+   "q": "True or false: removing the KL term makes the VAE behave like a plain autoencoder and breaks sampling.",
+   "o": [
+    "True",
+    "False"
+   ],
+   "a": 0,
+   "why": "**True.** Without KL nothing forces codes toward \\(\\mathcal{N}(0, I)\\), so \\(z \\sim \\mathcal{N}(0, I)\\) decodes to junk.",
+   "hints": [
+    "Ask which term of the ELBO pulls the codes toward the prior. Start by naming the two terms.",
+    "ELBO = reconstruction − β · KL. Set the KL term to 0 (β = 0). Check: what still pushes q(z | x) toward \\(\\mathcal{N}(0, I)\\)?",
+    "Nothing does, so codes can sit anywhere, as in the first puzzle (codes 7, 12, 31). Then \\(z \\sim \\mathcal{N}(0, I)\\) decodes to junk. True or false?"
+   ],
+   "steps": "Look at what each ELBO term does.\n\n1. ELBO = reconstruction − β · KL.\n2. Reconstruction rewards codes that rebuild x well; it does not care where they sit.\n3. KL is the only term pulling q(z | x) toward \\(\\mathcal{N}(0, I)\\).\n4. Without it, the model is a plain autoencoder and codes go anywhere.\n5. Then draws from \\(\\mathcal{N}(0, I)\\) hit regions the decoder never learned, so sampling breaks.\n\n**Answer:** True.\n\nWhy \"False\" is wrong: nothing else keeps the codes where \\(\\mathcal{N}(0, I)\\) puts its samples."
+  },
+  {
+   "k": "m",
+   "q": "True or false: \\(\\mathrm{KL}(q \\parallel p) = \\mathrm{KL}(p \\parallel q)\\) for all q, p.",
+   "o": [
+    "True",
+    "False"
+   ],
+   "a": 1,
+   "why": "**False.** KL is not symmetric, so it is not a true distance.",
+   "hints": [
+    "Ask whether KL is a true distance (a metric). One quick way: try a small example both ways.",
+    "Take q = (0.9, 0.1), p = (0.5, 0.5). Compare \\(\\mathrm{KL}(q \\parallel p) = 0.9 \\ln\\frac{0.9}{0.5} + 0.1 \\ln\\frac{0.1}{0.5}\\) with \\(\\mathrm{KL}(p \\parallel q) = 0.5 \\ln\\frac{0.5}{0.9} + 0.5 \\ln\\frac{0.5}{0.1}\\).",
+    "\\(\\mathrm{KL}(q \\parallel p) = 0.3681\\) and \\(\\mathrm{KL}(p \\parallel q) = -0.2939 + 0.8047 = 0.5108\\). Are they equal?"
+   ],
+   "steps": "One counterexample is enough to show it fails \"for all q, p\".\n\n1. Take q = (0.9, 0.1), p = (0.5, 0.5).\n2. \\(\\mathrm{KL}(q \\parallel p)\\) = 0.9 ln 1.8 + 0.1 ln 0.2 = 0.5290 + (-0.1609) = 0.3681.\n3. \\(\\mathrm{KL}(p \\parallel q)\\) = 0.5 ln(0.5/0.9) + 0.5 ln(0.5/0.1) = -0.2939 + 0.8047 = 0.5108.\n4. 0.3681 ≠ 0.5108.\n\n**Answer:** False.\n\nWhy \"True\" is wrong: KL is not symmetric, so it is not a true distance."
+  },
+  {
+   "k": "m",
+   "q": "True or false: in forward diffusion, the noise added at each step is learned by a neural network.",
+   "o": [
+    "True",
+    "False"
+   ],
+   "a": 1,
+   "why": "**False.** The schedule \\(\\beta_t\\) is a fixed hyperparameter; only the reverse step is learned.",
+   "hints": [
+    "Diffusion has two directions: forward (add noise) and reverse (remove noise). Ask which one has learned parameters.",
+    "Forward step: \\(x_t = \\sqrt{1 - \\beta_t}\\, x_{t-1} + \\sqrt{\\beta_t}\\, \\varepsilon\\). Check: is \\(\\beta_t\\) a network output, or a number you choose before training?",
+    "\\(\\beta_t\\) is a fixed schedule, and ε is plain \\(\\mathcal{N}(0, 1)\\) noise. The network \\(\\mu_\\theta(x_t, t)\\) appears only in the reverse step. True or false?"
+   ],
+   "steps": "Separate the fixed part from the learned part.\n\n1. Forward step: \\(x_t = \\sqrt{1 - \\beta_t}\\, x_{t-1} + \\sqrt{\\beta_t}\\, \\varepsilon\\).\n2. \\(\\beta_t\\) is a hyperparameter schedule, set before training.\n3. ε is drawn from \\(\\mathcal{N}(0, 1)\\); nothing about it is learned.\n4. The network learns only the reverse step \\(p(x_{t-1} \\mid x_t) = \\mathcal{N}(\\mu_\\theta(x_t, t), \\sigma_t^2 I)\\).\n\n**Answer:** False.\n\nWhy \"True\" is wrong: the forward noise has no learned parameters."
+  },
+  {
+   "k": "m",
+   "q": "True or false: the reparameterization trick lets gradients flow through the sampling of z.",
+   "o": [
+    "True",
+    "False"
+   ],
+   "a": 0,
+   "why": "**True.** \\(z = \\mu + \\sigma\\varepsilon\\) makes z a differentiable function of μ, σ; the randomness sits in ε.",
+   "hints": [
+    "Recall the reparameterization trick. Start by writing z as a formula in μ, σ and ε.",
+    "\\(z = \\mu + \\sigma \\varepsilon\\) with \\(\\varepsilon \\sim \\mathcal{N}(0, 1)\\). Check: what are \\(\\partial z / \\partial \\mu\\) and \\(\\partial z / \\partial \\sigma\\)?",
+    "\\(\\partial z / \\partial \\mu = 1\\) and \\(\\partial z / \\partial \\sigma = \\varepsilon\\), both well defined. Does the gradient reach μ and σ?"
+   ],
+   "steps": "Rewrite the sample so it is differentiable.\n\n1. Instead of drawing \\(z \\sim \\mathcal{N}(\\mu, \\sigma^2)\\) directly, draw \\(\\varepsilon \\sim \\mathcal{N}(0, 1)\\).\n2. Set \\(z = \\mu + \\sigma \\varepsilon\\).\n3. ε does not depend on μ or σ, so z is an ordinary function of them.\n4. \\(\\partial z / \\partial \\mu = 1\\), \\(\\partial z / \\partial \\sigma = \\varepsilon\\), so backpropagation reaches the encoder.\n\n**Answer:** True.\n\nWhy \"False\" is wrong: after the rewrite, all the randomness sits in ε, and z is differentiable in μ and σ."
+  },
+  {
+   "k": "h",
+   "t": "## Your turn\n\nLatent z ∈ {1, 2}. Prior p(z) = (0.5, 0.5). Decoder \\(p(x \\mid z)\\) = (0.8, 0.2). Encoder q(z) = (0.75, 0.25). Natural log.\n\n(a) Compute the reconstruction term, the KL term and the ELBO.\n\n(b) Compute ln p(x). Is the bound satisfied? What q makes the gap zero?\n\n(c) Encoder outputs μ = −2, σ = 3, and you draw ε = −0.5. What is z*?\n\n(d) One forward diffusion step: \\(x_{t-1}\\) = 3.0, \\(\\beta_t\\) = 0.64, ε = 1.0. What is \\(x_t\\)?\n\n(e) A friend sets β = 100 on the KL term. What happens to the reconstructions, and why?"
+  },
+  {
+   "k": "n",
+   "q": "(a) Reconstruction term \\(\\sum_z q(z) \\ln p(x \\mid z)\\).",
+   "f": [
+    {
+     "l": "reconstruction",
+     "a": -0.5697
+    }
+   ],
+   "why": "0.75 ln 0.8 + 0.25 ln 0.2 = −0.1674 − 0.4024 = **-0.5697**.",
+   "hints": [
+    "The reconstruction term is an average of \\(\\ln p(x \\mid z)\\), weighted by q. Start with the z = 1 term: \\(q(1) \\ln p(x \\mid z = 1)\\).",
+    "$$0.75 \\ln 0.8 + 0.25 \\ln 0.2$$",
+    "\\(= 0.75 \\cdot (-0.2231) + 0.25 \\cdot (-1.6094) = -0.1674 + (-0.4024) = \\ ?\\)"
+   ],
+   "steps": "Average the log-likelihoods under q.\n\n1. Logs: ln 0.8 = -0.2231, ln 0.2 = -1.6094.\n2. z = 1 term: 0.75 · (-0.2231) = -0.1674.\n3. z = 2 term: 0.25 · (-1.6094) = -0.4024.\n4. Sum: -0.1674 + (-0.4024) = -0.5697.\n\n**Answer:** −0.57"
+  },
+  {
+   "k": "n",
+   "q": "(a) KL term \\(\\mathrm{KL}(q \\parallel p)\\).",
+   "f": [
+    {
+     "l": "KL",
+     "a": 0.1308
+    }
+   ],
+   "why": "0.75 ln 1.5 + 0.25 ln 0.5 = 0.3041 − 0.1733 = **0.1308**.",
+   "hints": [
+    "This is the KL divergence from q to the prior. Start with the ratios q(z)/p(z).",
+    "$$\\mathrm{KL} = 0.75 \\ln\\frac{0.75}{0.5} + 0.25 \\ln\\frac{0.25}{0.5}$$",
+    "\\(= 0.75 \\ln 1.5 + 0.25 \\ln 0.5 = 0.3041 + (-0.1733) = \\ ?\\)"
+   ],
+   "steps": "Use the KL formula, one term per outcome.\n\n1. Ratios: 0.75/0.5 = 1.5, 0.25/0.5 = 0.5.\n2. Logs: ln 1.5 = 0.4055, ln 0.5 = -0.6931.\n3. Terms: 0.75 · 0.4055 = 0.3041; 0.25 · (-0.6931) = -0.1733.\n4. Sum: 0.3041 − 0.1733 = 0.1308.\n\n**Answer:** 0.13"
+  },
+  {
+   "k": "n",
+   "q": "(a) ELBO (β = 1).",
+   "f": [
+    {
+     "l": "ELBO",
+     "a": -0.7005
+    }
+   ],
+   "why": "−0.5697 − 0.1308 = **-0.7005**.",
+   "hints": [
+    "With β = 1, ELBO = reconstruction − KL. Start by writing down the two numbers you just found.",
+    "$$\\mathrm{ELBO} = -0.5697 - 0.1308$$",
+    "Both pieces push the same way (down). \\(-0.5697 - 0.1308 = \\ ?\\)"
+   ],
+   "steps": "ELBO = reconstruction − β · KL with β = 1.\n\n1. Reconstruction = -0.5697.\n2. KL = 0.1308.\n3. ELBO = -0.5697 − 0.1308 = -0.7005.\n\n**Answer:** −0.70"
+  },
+  {
+   "k": "n",
+   "q": "(b) ln p(x), and the gap \\(\\ln p(x) - \\mathrm{ELBO}\\).",
+   "f": [
+    {
+     "l": "ln p(x)",
+     "a": -0.6931
+    },
+    {
+     "l": "gap",
+     "a": 0.0074,
+     "dp": 4
+    }
+   ],
+   "why": "p(x) = 0.4 + 0.1 = 0.5, ln 0.5 = **-0.6931**. Gap = **0.0074**.",
+   "hints": [
+    "First get p(x) by summing \\(p(z)\\, p(x \\mid z)\\) over z, then take ln. The gap is ln p(x) minus your ELBO.",
+    "$$\\ln p(x) = \\ln(0.5 \\cdot 0.8 + 0.5 \\cdot 0.2), \\quad \\text{gap} = \\ln p(x) - (-0.7005)$$",
+    "p(x) = 0.4 + 0.1 = 0.5, so ln p(x) = ln 0.5 = -0.6931. Gap = \\(-0.6931 + 0.7005 = \\ ?\\)"
+   ],
+   "steps": "Compute p(x), take the log, subtract the ELBO.\n\n1. z = 1 term: 0.5 · 0.8 = 0.4.\n2. z = 2 term: 0.5 · 0.2 = 0.1.\n3. p(x) = 0.4 + 0.1 = 0.5.\n4. ln p(x) = ln 0.5 = -0.6931.\n5. Gap with the 4-decimal values: −0.6931 − (−0.7005) = 0.0074. (Unrounded it is 0.00738; enter 0.00740.)\n\n**Answer:** ln p(x) = −0.69, gap = 0.00740."
+  },
+  {
+   "k": "m",
+   "q": "(b) Is the bound \\(\\mathrm{ELBO} \\le \\ln p(x)\\) satisfied here?",
+   "o": [
+    "Yes, \\(\\mathrm{ELBO} \\le \\ln p(x)\\)",
+    "No, \\(\\mathrm{ELBO} > \\ln p(x)\\)"
+   ],
+   "a": 0,
+   "why": "-0.7005 ≤ -0.6931: yes. It always holds, since the gap is a KL ≥ 0.",
+   "hints": [
+    "Compare your ELBO with your ln p(x). Remember: more negative means smaller.",
+    "ELBO = −0.7005, ln p(x) = −0.6931. Check which is more negative, or look at the sign of the gap you found.",
+    "The gap ln p(x) − ELBO = 0.0074 is positive. Does that mean ELBO ≤ ln p(x) or ELBO > ln p(x)?"
+   ],
+   "steps": "Compare the two numbers.\n\n1. ELBO = −0.7005, ln p(x) = −0.6931.\n2. −0.7005 is more negative, so −0.7005 < −0.6931.\n3. Equivalently, the gap 0.0074 is positive.\n4. This always holds: the gap equals \\(\\mathrm{KL}(q \\parallel p(z \\mid x)) \\ge 0\\).\n\n**Answer:** Yes, \\(\\mathrm{ELBO} \\le \\ln p(x)\\).\n\nWhy \"No\" is wrong: it would need a negative gap, which is a negative KL, which is impossible."
+  },
+  {
+   "k": "n",
+   "q": "(b) The q that makes the gap zero (the true posterior \\(p(z \\mid x)\\)).",
+   "f": [
+    {
+     "l": "q(z=1)",
+     "a": 0.8
+    },
+    {
+     "l": "q(z=2)",
+     "a": 0.2
+    }
+   ],
+   "why": "\\(p(z \\mid x)\\) = (0.5·0.8, 0.5·0.2)/0.5 = **(0.8, 0.2)**. Then rec = −0.5004, KL = 0.1927, ELBO = −0.6931 = ln p(x).",
+   "hints": [
+    "The gap is zero when q is the true posterior. Use Bayes' rule: start with the numerators \\(p(z)\\, p(x \\mid z)\\).",
+    "$$q(z{=}1) = \\frac{0.5 \\cdot 0.8}{0.5}, \\quad q(z{=}2) = \\frac{0.5 \\cdot 0.2}{0.5}$$",
+    "Numerators: 0.4 and 0.1, and p(x) = 0.5. So q(z=1) = 0.4/0.5 = ? and q(z=2) = 0.1/0.5 = ?"
+   ],
+   "steps": "The gap is \\(\\mathrm{KL}(q \\parallel p(z \\mid x))\\), which is 0 only when q = p(z | x). Use Bayes' rule.\n\n1. Numerators: 0.5 · 0.8 = 0.4 and 0.5 · 0.2 = 0.1.\n2. p(x) = 0.5 (from part b).\n3. q(z=1) = 0.4/0.5 = 0.8.\n4. q(z=2) = 0.1/0.5 = 0.2.\n5. Check: reconstruction = 0.8 ln 0.8 + 0.2 ln 0.2 = -0.5004.\n6. KL = 0.8 ln 1.6 + 0.2 ln 0.4 = 0.1927.\n7. ELBO = -0.5004 − 0.1927 = -0.6931 = ln p(x). Gap 0.\n\n**Answer:** q(z=1) = 0.80, q(z=2) = 0.20."
+  },
+  {
+   "k": "n",
+   "q": "(c) z* for μ = −2, σ = 3, ε = −0.5.",
+   "f": [
+    {
+     "l": "z*",
+     "a": -3.5
+    }
+   ],
+   "why": "−2 + 3·(−0.5) = **-3.5**.",
+   "hints": [
+    "This is the reparameterization trick. Write \\(z = \\mu + \\sigma \\varepsilon\\) and plug in.",
+    "$$z^* = -2 + 3 \\cdot (-0.5)$$",
+    "\\(3 \\cdot (-0.5) = -1.5\\), so \\(z^* = -2 - 1.5 = \\ ?\\)"
+   ],
+   "steps": "Use \\(z = \\mu + \\sigma \\varepsilon\\).\n\n1. σ · ε = 3 · (−0.5) = −1.5.\n2. z* = μ + σε = −2 + (−1.5) = −3.5.\n\n**Answer:** −3.50"
+  },
+  {
+   "k": "n",
+   "q": "(d) \\(x_t\\) for \\(x_{t-1}\\) = 3.0, \\(\\beta_t\\) = 0.64, ε = 1.0.",
+   "f": [
+    {
+     "l": "x_t",
+     "a": 2.6
+    }
+   ],
+   "why": "0.6·3.0 + 0.8·1.0 = **2.6**.",
+   "hints": [
+    "Use the forward step \\(x_t = \\sqrt{1 - \\beta_t}\\, x_{t-1} + \\sqrt{\\beta_t}\\, \\varepsilon\\). Start with the two square roots.",
+    "$$x_t = \\sqrt{1 - 0.64} \\cdot 3.0 + \\sqrt{0.64} \\cdot 1.0$$",
+    "\\(\\sqrt{0.36} = 0.6\\) and \\(\\sqrt{0.64} = 0.8\\), so \\(x_t = 1.8 + 0.8 = \\ ?\\)"
+   ],
+   "steps": "Plug into the forward diffusion step.\n\n1. \\(\\sqrt{1 - 0.64} = \\sqrt{0.36} = 0.6\\).\n2. \\(\\sqrt{0.64} = 0.8\\).\n3. Signal: 0.6 · 3.0 = 1.8.\n4. Noise: 0.8 · 1.0 = 0.8.\n5. \\(x_t\\) = 1.8 + 0.8 = 2.6.\n\n**Answer:** 2.60"
+  },
+  {
+   "k": "m",
+   "q": "(e) A friend sets β = 100 on the KL term. What happens to the reconstructions?",
+   "o": [
+    "They become sharper, because the encoder is forced to be more precise",
+    "They become blurry and alike, because \\(q(z \\mid x) \\approx \\mathcal{N}(0, I)\\) for every x so z carries almost no information about x",
+    "Nothing changes, because β only affects sampling",
+    "Sampling breaks, because latent codes go anywhere"
+   ],
+   "a": 1,
+   "why": "KL dominates, so the encoder sets \\(q(z \\mid x) \\approx p(z)\\) for every x. z then says almost nothing about x, and the decoder can only output something near the average image: blurry, similar reconstructions. (Codes going anywhere is the β = 0 extreme.)",
+   "hints": [
+    "Ask which term of the objective dominates when β is huge. Start by writing the objective with β = 100.",
+    "Objective = reconstruction − 100 · KL. The cheapest way to make KL tiny is \\(q(z \\mid x) \\approx \\mathcal{N}(0, I)\\) for every x. Check each option: what does that do to the information z carries about x?",
+    "Sharper (first) and nothing changes (third) are out. Codes going anywhere (fourth) is the β = 0 extreme, the opposite case. One option is left."
+   ],
+   "steps": "Think about what the optimizer does when the KL weight is huge.\n\n1. Objective = reconstruction − 100 · KL.\n2. Any KL above 0 is multiplied by 100, so the encoder drives KL toward 0.\n3. KL ≈ 0 means \\(q(z \\mid x) \\approx p(z) = \\mathcal{N}(0, I)\\) for every x.\n4. Then z looks the same for every image and carries almost no information about x.\n5. The decoder's best guess is then close to the average image: blurry, similar reconstructions.\n\n**Answer:** They become blurry and alike, because \\(q(z \\mid x) \\approx \\mathcal{N}(0, I)\\) for every x.\n\nWhy the others are wrong:\n- \"Sharper\": a stronger pull to the prior removes information; it does not add precision.\n- \"Nothing changes\": β changes the training objective, so it changes the encoder.\n- \"Sampling breaks\": that is the β = 0 case, where nothing holds codes near the prior."
+  }
+ ]
+}

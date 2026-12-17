@@ -1,0 +1,619 @@
+{
+ "items": [
+  {
+   "k": "n",
+   "q": "A node has 1 positive and 6 negative examples. Compute H(Y) (log base 2).",
+   "f": [
+    {
+     "l": "H(Y)",
+     "a": 0.5917
+    }
+   ],
+   "why": "$$H = -\\frac{1}{7}\\log\\frac{1}{7} - \\frac{6}{7}\\log\\frac{6}{7} = 0.5917$$",
+   "hints": [
+    "This is binary entropy. Start by turning the counts into proportions: 1 positive out of 7, 6 negative out of 7.",
+    "$$H = -\\frac{1}{7}\\log_2\\frac{1}{7} - \\frac{6}{7}\\log_2\\frac{6}{7}$$",
+    "\\(-\\frac{1}{7}\\log_2\\frac{1}{7} = 0.4011\\) and \\(-\\frac{6}{7}\\log_2\\frac{6}{7} = 0.1906\\). So \\(H = 0.4011 + 0.1906 = \\ ?\\)"
+   ],
+   "steps": "Use \\(H = -\\sum_{k} p_k \\log_2 p_k\\), where \\(k\\) runs over the classes, on the node's proportions.\n\n1. Total: 1 + 6 = 7. Proportions 1/7 and 6/7.\n2. \\(\\log_2 \\frac{1}{7} = -2.8074\\).\n3. \\(-\\frac{1}{7} \\cdot (-2.8074) = 0.4011\\).\n4. \\(\\log_2 \\frac{6}{7} = -0.2224\\).\n5. \\(-\\frac{6}{7} \\cdot (-0.2224) = 0.1906\\).\n6. Add: \\(0.4011 + 0.1906 = 0.5917\\).\n\n**Answer:** H(Y) = 0.5917"
+  },
+  {
+   "k": "n",
+   "q": "A node with counts (6 Y, 4 N) splits on X into branch A with (5, 1) and branch B with (1, 3). Compute \\(H(Y \\mid X)\\) and IG(Y,X).",
+   "f": [
+    {
+     "l": "\\(H(Y \\mid X)\\)",
+     "a": 0.7145
+    },
+    {
+     "l": "IG",
+     "a": 0.2564
+    }
+   ],
+   "why": "\\(H(Y \\mid A) = H(\\frac{1}{6}) = 0.6500\\), \\(H(Y \\mid B) = H(\\frac{1}{4}) = 0.8113\\). \\(H(Y \\mid X) = \\frac{6}{10} \\cdot 0.6500 + \\frac{4}{10} \\cdot 0.8113 = 0.7145\\). H(Y) = H(0.4) = 0.9710, so IG = 0.2564.",
+   "hints": [
+    "This is conditional entropy then information gain. Start by finding each branch's entropy from its counts: A is (5, 1), B is (1, 3).",
+    "$$H(Y \\mid X) = \\frac{6}{10} \\cdot H\\left(\\frac{1}{6}\\right) + \\frac{4}{10} \\cdot H\\left(\\frac{1}{4}\\right)$$ $$\\mathrm{IG} = H(0.4) - H(Y \\mid X)$$ The parent is (6, 4), so its proportion is 0.4.",
+    "\\(H(\\frac{1}{6}) = 0.6500\\), \\(H(\\frac{1}{4}) = 0.8113\\), \\(H(0.4) = 0.9710\\). So \\(H(Y \\mid X) = 0.3900 + 0.3245 = 0.7145\\), and IG = \\(0.9710 - 0.7145 = \\ ?\\)"
+   ],
+   "steps": "Weight each branch's entropy by its share of rows, then subtract from the parent's entropy.\n\n1. Branch A (5, 1): 6 rows. \\(-\\frac{5}{6}\\log_2\\frac{5}{6} = 0.2192\\), \\(-\\frac{1}{6}\\log_2\\frac{1}{6} = 0.4308\\).\n2. H(A) = \\(0.2192 + 0.4308 = 0.6500\\).\n3. Branch B (1, 3): 4 rows. \\(-\\frac{1}{4}\\log_2\\frac{1}{4} = 0.5000\\), \\(-\\frac{3}{4}\\log_2\\frac{3}{4} = 0.3113\\).\n4. H(B) = \\(0.5000 + 0.3113 = 0.8113\\).\n5. \\(\\frac{6}{10} \\cdot 0.6500 = 0.3900\\).\n6. \\(\\frac{4}{10} \\cdot 0.8113 = 0.3245\\).\n7. \\(H(Y \\mid X) = 0.3900 + 0.3245 = 0.7145\\).\n8. Parent (6, 4): \\(-0.6\\log_2 0.6 = 0.4422\\), \\(-0.4\\log_2 0.4 = 0.5288\\), so H(Y) = 0.9710.\n9. IG = \\(0.9710 - 0.7145 = 0.2564\\).\n\n**Answer:** \\(H(Y \\mid X)\\) = 0.7145, IG = 0.2564"
+  },
+  {
+   "k": "n",
+   "q": "Bagging with n = 5 training points. What is the probability that a given point is left out of one bootstrap sample (exact, not the 1/e approximation)?",
+   "f": [
+    {
+     "l": "P(left out)",
+     "a": 0.3277
+    }
+   ],
+   "why": "\\(\\left(1 - \\frac{1}{5}\\right)^5 = \\left(\\frac{4}{5}\\right)^5 = 0.32768\\). For large n this tends to \\(\\frac{1}{e} \\approx 0.368\\).",
+   "hints": [
+    "The point is left out only if every draw misses it. Start by finding the chance one draw misses it.",
+    "One draw misses the point with probability \\(1 - \\frac{1}{5} = \\frac{4}{5}\\). Five independent draws: $$P = \\left(\\frac{4}{5}\\right)^5$$",
+    "\\(0.8^2 = 0.64\\), \\(0.8^4 = 0.4096\\). So \\(0.8^5 = 0.4096 \\cdot 0.8 = \\ ?\\)"
+   ],
+   "steps": "Multiply the miss probability over the 5 independent draws.\n\n1. One draw picks one of 5 points. Chance it misses our point: \\(1 - \\frac{1}{5} = 0.8\\).\n2. \\(0.8^2 = 0.64\\).\n3. \\(0.8^4 = 0.64 \\cdot 0.64 = 0.4096\\).\n4. \\(0.8^5 = 0.4096 \\cdot 0.8 = 0.32768\\).\n5. Compare: \\(\\frac{1}{e} \\approx 0.368\\), the large-n limit. This is the exact small-n value.\n\n**Answer:** P(left out) = 0.3277"
+  },
+  {
+   "k": "h",
+   "t": "## Traps"
+  },
+  {
+   "k": "m",
+   "q": "A random forest has lower bias than a single deep decision tree.",
+   "o": [
+    "True",
+    "False"
+   ],
+   "a": 1,
+   "why": "False. Averaging trees lowers variance; bias stays about the same.",
+   "hints": [
+    "Split the forest into its two error sources. Start by asking which one averaging many trees changes: bias or variance.",
+    "A single deep tree has low bias and high variance. A forest averages many such trees. Check: does the average of many deep trees get more accurate on average, or less jumpy?",
+    "Averaging leaves the average prediction about the same and smooths the jumps. So is 'lower bias' True or False?"
+   ],
+   "steps": "1. A deep tree fits its training data closely: low bias, high variance.\n2. A random forest averages many deep trees.\n3. Averaging keeps the average prediction about the same, so bias stays about the same.\n4. Averaging smooths out the noise between trees, so variance drops.\n\n**Answer:** False. A forest lowers variance, not bias.\n\n- True is wrong: bias is roughly unchanged by averaging."
+  },
+  {
+   "k": "m",
+   "q": "\\(H(Y \\mid X) = 0\\) exactly when X and Y are independent.",
+   "o": [
+    "True",
+    "False"
+   ],
+   "a": 1,
+   "why": "False. Independence gives \\(H(Y \\mid X) = H(Y)\\). \\(H(Y \\mid X) = 0\\) means Y is a function of X.",
+   "hints": [
+    "Recall the two extremes of \\(H(Y \\mid X)\\). Start by asking what \\(H(Y \\mid X) = 0\\) means in words: no uncertainty about Y left once you know X.",
+    "Check the independent case: if X and Y are independent, knowing X tells you nothing, so \\(H(Y \\mid X) = H(Y)\\). Is that 0?",
+    "Independence gives \\(H(Y \\mid X) = H(Y)\\), which is usually above 0. \\(H(Y \\mid X) = 0\\) instead means Y is fully set by X. So True or False?"
+   ],
+   "steps": "1. \\(H(Y \\mid X) = 0\\) means once you know X, there is no uncertainty about Y. Y is a function of X.\n2. If X and Y are independent, knowing X changes nothing, so \\(H(Y \\mid X) = H(Y)\\).\n3. \\(H(Y) > 0\\) unless Y is constant, so independence does not give 0.\n\n**Answer:** False.\n\n- True is wrong: it mixes up the two extremes (0 means Y is set by X; H(Y) means independent)."
+  },
+  {
+   "k": "m",
+   "q": "Setting a minimum depth for the tree helps prevent overfitting.",
+   "o": [
+    "True",
+    "False"
+   ],
+   "a": 1,
+   "why": "False. You cap the depth with a maximum depth.",
+   "hints": [
+    "Overfitting in trees comes from trees that are too deep. Start by asking which limit on depth stops a tree from growing too deep.",
+    "Check: a minimum depth forces the tree to be at least some depth. A maximum depth stops it past some depth. Which one prevents too-deep trees?",
+    "A minimum depth can only make trees deeper or leave them alone. So True or False?"
+   ],
+   "steps": "1. Deep trees fit noise in the training data. That is overfitting.\n2. To fight it, you stop the tree from growing too deep.\n3. A maximum depth does that. A minimum depth only forces extra depth.\n\n**Answer:** False. You cap depth with a maximum depth.\n\n- True is wrong: a minimum depth cannot stop a tree from getting too deep."
+  },
+  {
+   "k": "m",
+   "q": "Greedy IG splitting that stops only when a node is pure or all its features are identical always reaches the lowest possible training error.",
+   "o": [
+    "True",
+    "False"
+   ],
+   "a": 0,
+   "why": "True. It keeps splitting until each leaf is pure or its points are indistinguishable, so no tree can do better on training data (HW3).",
+   "hints": [
+    "Think about when this algorithm stops. Start by asking what every leaf looks like at the end: pure, or a set of rows with identical features.",
+    "Check each leaf type: a pure leaf makes 0 training errors. A leaf with identical features: can any tree separate those rows? If not, the majority label is the best any tree can do there.",
+    "Every leaf is either error-free or as good as any tree can do on rows it cannot tell apart. So can another tree get lower training error? True or False?"
+   ],
+   "steps": "1. The algorithm only stops at a node when it is pure or all its rows have identical features.\n2. A pure leaf makes 0 training errors.\n3. Rows with identical features cannot be separated by any tree, so the majority label is the best possible there.\n4. Every leaf is at its best possible training error, so the whole tree is too.\n\n**Answer:** True (HW3).\n\n- False is wrong: no tree can beat this on training data."
+  },
+  {
+   "k": "m",
+   "q": "Stopping as soon as every feature has zero IG at a node is always safe.",
+   "o": [
+    "True",
+    "False"
+   ],
+   "a": 1,
+   "why": "False. XOR: each feature alone has IG = 0, but splitting on both predicts Y perfectly.",
+   "hints": [
+    "Look for a counterexample. Start by thinking of a label that depends on two features together but on neither alone: XOR.",
+    "Take Y = X₁ XOR X₂ with all four combinations. Split on X₁: each branch has one Y=0 and one Y=1. Compute IG for X₁, then for X₂.",
+    "Both features have IG = 0 at the root, yet splitting on X₁ then X₂ gives pure leaves. So is stopping always safe? True or False?"
+   ],
+   "steps": "1. Let Y = X₁ XOR X₂ over the four rows (0,0)→0, (0,1)→1, (1,0)→1, (1,1)→0.\n2. Split on X₁: each branch is (1, 1), the same 50/50 as the parent. IG = 0.\n3. Split on X₂: same, IG = 0.\n4. But split on X₁ then X₂: every leaf is pure. Training error 0.\n5. Stopping at the root would give a 50% error tree.\n\n**Answer:** False.\n\n- True is wrong: XOR shows zero IG for every single feature does not mean nothing can be learned."
+  },
+  {
+   "k": "m",
+   "q": "In a random forest, the random subset of k features is drawn once per tree and reused at every node.",
+   "o": [
+    "True",
+    "False"
+   ],
+   "a": 1,
+   "why": "False. A fresh random subset of k features is drawn at every node.",
+   "hints": [
+    "Recall what makes a random forest different from plain bagging. Start by asking where the random feature subset is drawn: per tree, or per node.",
+    "Check: if one subset were drawn per tree and kept, a tree that got Snow could use Snow everywhere. Drawing fresh at every node makes trees differ more.",
+    "The class definition draws a fresh random subset of k features at every node. So True or False?"
+   ],
+   "steps": "1. Random forest = bagging + random feature subsets.\n2. The subset of k < d features is drawn fresh at every node, not once per tree.\n3. This keeps the trees less correlated, so averaging cuts variance more.\n\n**Answer:** False.\n\n- True is wrong: reusing one subset per tree is not the random forest rule."
+  },
+  {
+   "k": "h",
+   "t": "## Your turn\n\nPredict Pass (Y) from Slept S, Studied St, Coffee C.\n\n| # | S | St | C | Y |\n|---|---|---|---|---|\n| 1 | Y | Lot | N | Y |\n| 2 | Y | Lot | Y | Y |\n| 3 | Y | Some | Y | Y |\n| 4 | Y | None | N | N |\n| 5 | N | Lot | Y | Y |\n| 6 | N | Some | N | N |\n| 7 | N | Some | Y | N |\n| 8 | N | None | Y | N |\n\n(a) Find H(Y), \\(H(Y \\mid S)\\), \\(H(Y \\mid \\mathrm{St})\\), \\(H(Y \\mid C)\\). (b) Which feature is the root? (c) Build the full tree with the class algorithm. (d) A node has (9, 3). It splits into (6, 0) and (a, b). Find (a, b) and the IG of this split."
+  },
+  {
+   "k": "n",
+   "q": "(a) Compute H(Y) at the root.",
+   "f": [
+    {
+     "l": "H(Y)",
+     "a": 1.0
+    }
+   ],
+   "why": "Labels (4, 4), so \\(H(Y) = H(\\frac{1}{2}) = 1\\).",
+   "hints": [
+    "Root entropy needs the label counts. Start by counting Pass = Y and Pass = N in the 8 rows.",
+    "Y rows: 1, 2, 3, 5. N rows: 4, 6, 7, 8. Counts (4, 4). $$H(Y) = -\\frac{4}{8}\\log_2\\frac{4}{8} - \\frac{4}{8}\\log_2\\frac{4}{8}$$",
+    "\\(\\log_2 \\frac{1}{2} = -1\\), so each term is 0.5. \\(H(Y) = 0.5 + 0.5 = \\ ?\\)"
+   ],
+   "steps": "Count labels, then use \\(H = -\\sum_{k} p_k \\log_2 p_k\\), where \\(k\\) runs over the classes.\n\n1. Pass = Y: rows 1, 2, 3, 5. That is 4.\n2. Pass = N: rows 4, 6, 7, 8. That is 4.\n3. Proportions 1/2 and 1/2.\n4. \\(\\log_2 \\frac{1}{2} = -1\\).\n5. Each term: \\(-\\frac{1}{2} \\cdot (-1) = 0.5\\).\n6. Add: 0.5 + 0.5 = 1.\n\n**Answer:** H(Y) = 1"
+  },
+  {
+   "k": "n",
+   "q": "(a) Compute \\(H(Y \\mid S)\\) and IG(Y,S).",
+   "f": [
+    {
+     "l": "\\(H(Y \\mid S)\\)",
+     "a": 0.8113
+    },
+    {
+     "l": "IG",
+     "a": 0.1887
+    }
+   ],
+   "why": "S=Y: (3,1), S=N: (1,3), each \\(H(\\frac{1}{4}) = 0.811\\). \\(H(Y \\mid S) = \\frac{4}{8} \\cdot 0.811 + \\frac{4}{8} \\cdot 0.811 = 0.8113\\); IG = 0.1887.",
+   "hints": [
+    "Split by Slept, find each branch's entropy, weight by size. Start by listing the labels for rows 1–4 (S=Y) and rows 5–8 (S=N).",
+    "S=Y: rows 1–4 labels Y, Y, Y, N → (3, 1). S=N: rows 5–8 labels Y, N, N, N → (1, 3). $$H(Y \\mid S) = \\frac{4}{8} H\\left(\\frac{1}{4}\\right) + \\frac{4}{8} H\\left(\\frac{1}{4}\\right)$$ $$\\mathrm{IG} = 1 - H(Y \\mid S)$$",
+    "\\(H(\\frac{1}{4}) = 0.8113\\), so \\(H(Y \\mid S) = 0.4056 + 0.4056 = 0.8113\\). IG = \\(1 - 0.8113 = \\ ?\\)"
+   ],
+   "steps": "Size-weighted branch entropy, then IG = H(Y) − H(Y | S).\n\n1. S=Y is rows 1–4. Labels Y, Y, Y, N. Counts (3, 1).\n2. S=N is rows 5–8. Labels Y, N, N, N. Counts (1, 3).\n3. \\(-\\frac{1}{4}\\log_2\\frac{1}{4} = 0.5000\\) and \\(-\\frac{3}{4}\\log_2\\frac{3}{4} = 0.3113\\).\n4. So each branch has H = \\(0.5000 + 0.3113 = 0.8113\\).\n5. Each branch has 4 of 8 rows: \\(\\frac{4}{8} \\cdot 0.8113 = 0.4056\\).\n6. \\(H(Y \\mid S) = 0.4056 + 0.4056 = 0.8113\\).\n7. IG = \\(1 - 0.8113 = 0.1887\\).\n\n**Answer:** \\(H(Y \\mid S)\\) = 0.8113, IG = 0.1887"
+  },
+  {
+   "k": "n",
+   "q": "(a) Compute \\(H(Y \\mid \\mathrm{St})\\) and IG(Y,St).",
+   "f": [
+    {
+     "l": "\\(H(Y \\mid \\mathrm{St})\\)",
+     "a": 0.3444
+    },
+    {
+     "l": "IG",
+     "a": 0.6556
+    }
+   ],
+   "why": "Lot: (3,0), Some: (1,2), None: (0,2). \\(H(Y \\mid \\mathrm{St}) = \\frac{3}{8} \\cdot 0 + \\frac{3}{8} \\cdot 0.918 + \\frac{2}{8} \\cdot 0 = 0.3444\\); IG = 0.6556.",
+   "hints": [
+    "Same recipe with three branches. Start by grouping the rows by St: Lot, Some, None, and writing each group's labels.",
+    "Lot: rows 1, 2, 5 → (3, 0). Some: rows 3, 6, 7 → (1, 2). None: rows 4, 8 → (0, 2). $$H(Y \\mid \\mathrm{St}) = \\frac{3}{8} \\cdot 0 + \\frac{3}{8} \\cdot H\\left(\\frac{1}{3}\\right) + \\frac{2}{8} \\cdot 0$$",
+    "\\(H(\\frac{1}{3}) = 0.9183\\), so \\(H(Y \\mid \\mathrm{St}) = \\frac{3}{8} \\cdot 0.9183 = 0.3444\\). IG = \\(1 - 0.3444 = \\ ?\\)"
+   ],
+   "steps": "Size-weighted branch entropy over three branches, then IG = H(Y) − H(Y | St).\n\n1. Lot is rows 1, 2, 5. Labels Y, Y, Y. Counts (3, 0), H = 0.\n2. Some is rows 3, 6, 7. Labels Y, N, N. Counts (1, 2).\n3. \\(-\\frac{1}{3}\\log_2\\frac{1}{3} = 0.5283\\) and \\(-\\frac{2}{3}\\log_2\\frac{2}{3} = 0.3900\\), so H(Some) = 0.9183.\n4. None is rows 4, 8. Labels N, N. Counts (0, 2), H = 0.\n5. \\(\\frac{3}{8} \\cdot 0 = 0\\).\n6. \\(\\frac{3}{8} \\cdot 0.9183 = 0.3444\\).\n7. \\(\\frac{2}{8} \\cdot 0 = 0\\).\n8. \\(H(Y \\mid \\mathrm{St}) = 0 + 0.3444 + 0 = 0.3444\\).\n9. IG = \\(1 - 0.3444 = 0.6556\\).\n\n**Answer:** \\(H(Y \\mid \\mathrm{St})\\) = 0.3444, IG = 0.6556"
+  },
+  {
+   "k": "n",
+   "q": "(a) Compute \\(H(Y \\mid C)\\) and IG(Y,C).",
+   "f": [
+    {
+     "l": "\\(H(Y \\mid C)\\)",
+     "a": 0.9512
+    },
+    {
+     "l": "IG",
+     "a": 0.0488
+    }
+   ],
+   "why": "C=Y: (3,2), H = 0.971; C=N: (1,2), H = 0.918. \\(H(Y \\mid C) = \\frac{5}{8} \\cdot 0.971 + \\frac{3}{8} \\cdot 0.918 = 0.9512\\); IG = 0.0488.",
+   "hints": [
+    "Same recipe for Coffee. Start by listing which rows have C = Y and which have C = N, with their labels.",
+    "C=Y: rows 2, 3, 5, 7, 8 → (3, 2). C=N: rows 1, 4, 6 → (1, 2). $$H(Y \\mid C) = \\frac{5}{8} H\\left(\\frac{2}{5}\\right) + \\frac{3}{8} H\\left(\\frac{1}{3}\\right)$$",
+    "\\(H(\\frac{2}{5}) = 0.9710\\) and \\(H(\\frac{1}{3}) = 0.9183\\). So \\(H(Y \\mid C) = 0.6068 + 0.3444 = 0.9512\\), and IG = \\(1 - 0.9512 = \\ ?\\)"
+   ],
+   "steps": "Size-weighted branch entropy, then IG = H(Y) − H(Y | C).\n\n1. C=Y is rows 2, 3, 5, 7, 8. Labels Y, Y, Y, N, N. Counts (3, 2).\n2. \\(-\\frac{3}{5}\\log_2\\frac{3}{5} = 0.4422\\) and \\(-\\frac{2}{5}\\log_2\\frac{2}{5} = 0.5288\\), so H(C=Y) = 0.9710.\n3. C=N is rows 1, 4, 6. Labels Y, N, N. Counts (1, 2), H = 0.9183.\n4. \\(\\frac{5}{8} \\cdot 0.9710 = 0.6068\\).\n5. \\(\\frac{3}{8} \\cdot 0.9183 = 0.3444\\).\n6. \\(H(Y \\mid C) = 0.6068 + 0.3444 = 0.9512\\).\n7. IG = \\(1 - 0.9512 = 0.0488\\).\n\n**Answer:** \\(H(Y \\mid C)\\) = 0.9512, IG = 0.0488"
+  },
+  {
+   "k": "t",
+   "q": "(b) Which feature is split on at the root? (S, St or C)",
+   "a": [
+    "St",
+    "Studied"
+   ],
+   "why": "St has the smallest \\(H(Y \\mid X) = 0.344\\) (largest IG = 0.656).",
+   "hints": [
+    "The root split is the feature that leaves the least uncertainty. Start by writing down the three \\(H(Y \\mid X)\\) values you just found.",
+    "Compare \\(H(Y \\mid S) = 0.811\\), \\(H(Y \\mid \\mathrm{St}) = 0.344\\), \\(H(Y \\mid C) = 0.951\\). Pick the smallest (same as the largest IG).",
+    "S and C both leave more than 0.8. The answer starts with the letter S, but it is not S alone."
+   ],
+   "steps": "Split the root on the feature with the smallest \\(H(Y \\mid X)\\), which is the largest IG.\n\n1. \\(H(Y \\mid S) = 0.8113\\), IG = 0.1887.\n2. \\(H(Y \\mid \\mathrm{St}) = 0.3444\\), IG = 0.6556.\n3. \\(H(Y \\mid C) = 0.9512\\), IG = 0.0488.\n4. Smallest is St.\n\n**Answer:** St (Studied)"
+  },
+  {
+   "k": "n",
+   "q": "(c) The St = Lot and St = None children are pure leaves. Consider the St = Some child (rows 3, 6, 7). Compute its H, then \\(H(Y \\mid S)\\) and \\(H(Y \\mid C)\\) on those rows only.",
+   "f": [
+    {
+     "l": "H(Some node)",
+     "a": 0.9183
+    },
+    {
+     "l": "\\(H(Y \\mid S)\\)",
+     "a": 0.0
+    },
+    {
+     "l": "\\(H(Y \\mid C)\\)",
+     "a": 0.6667
+    }
+   ],
+   "why": "Labels (1,2): H = 0.9183. S=Y: (1,0), S=N: (0,2) → \\(H(Y \\mid S) = 0\\). C=Y: (1,1), C=N: (0,1) → \\(H(Y \\mid C) = \\frac{2}{3} \\cdot 1 + \\frac{1}{3} \\cdot 0 = 0.6667\\).",
+   "hints": [
+    "Same recipe on a 3-row node. Start by copying rows 3, 6, 7 with their S, C and label.",
+    "Row 3: S=Y, C=Y, Y. Row 6: S=N, C=N, N. Row 7: S=N, C=Y, N. Node (1, 2). S=Y → (1, 0), S=N → (0, 2). C=Y → (1, 1), C=N → (0, 1). $$H(Y \\mid C) = \\frac{2}{3} H(1,1) + \\frac{1}{3} H(0,1)$$",
+    "H(node) = H(1/3) = 0.9183. \\(H(Y \\mid S) = \\frac{1}{3} \\cdot 0 + \\frac{2}{3} \\cdot 0 = 0\\). \\(H(Y \\mid C) = \\frac{2}{3} \\cdot 1 + \\frac{1}{3} \\cdot 0 = \\ ?\\)"
+   ],
+   "steps": "Use only rows 3, 6, 7: node entropy, then size-weighted entropy for S and for C.\n\nNode:\n1. Labels: row 3 Y, row 6 N, row 7 N. Counts (1, 2).\n2. H = \\(-\\frac{1}{3}\\log_2\\frac{1}{3} - \\frac{2}{3}\\log_2\\frac{2}{3} = 0.5283 + 0.3900 = 0.9183\\).\n\nSlept S:\n3. S=Y is row 3. Counts (1, 0), H = 0.\n4. S=N is rows 6, 7. Counts (0, 2), H = 0.\n5. \\(H(Y \\mid S) = \\frac{1}{3} \\cdot 0 + \\frac{2}{3} \\cdot 0 = 0\\).\n\nCoffee C:\n6. C=Y is rows 3, 7. Labels Y, N. Counts (1, 1), H = 1.\n7. C=N is row 6. Counts (0, 1), H = 0.\n8. \\(\\frac{2}{3} \\cdot 1 = 0.6667\\).\n9. \\(\\frac{1}{3} \\cdot 0 = 0\\).\n10. \\(H(Y \\mid C) = 0.6667 + 0 = 0.6667\\).\n\n**Answer:** H(Some node) = 0.9183, \\(H(Y \\mid S)\\) = 0, \\(H(Y \\mid C)\\) = 0.6667"
+  },
+  {
+   "k": "m",
+   "q": "(c) Which is the full tree the class algorithm builds?",
+   "o": [
+    "St at root; Lot → Y; None → N; Some → split on S (S=Y → Y, S=N → N)",
+    "St at root; Lot → Y; None → N; Some → split on C (C=Y → Y, C=N → N)",
+    "St at root; Lot → Y; None → N; Some → leaf N (majority)",
+    "S at root; then St under both branches"
+   ],
+   "a": 0,
+   "why": "Root St. Lot (rows 1,2,5) all Y → leaf Y. None (rows 4,8) all N → leaf N. Some is (1,2), not pure, so split on S (\\(H(Y \\mid S) = 0 < 0.667\\)): S=Y → Y, S=N → N. Coffee is never used; 4 leaves, 100% training accuracy.",
+   "hints": [
+    "Build the tree top-down with the recipe. Start with the root you picked in (b), then check which children are pure.",
+    "Root St: Lot (3, 0) and None (0, 2) are pure leaves. Some (1, 2) is not pure. Check each option: does it keep splitting Some, and on the feature with the smaller \\(H(Y \\mid X)\\) from (c)?",
+    "'S at root' is out (root is St). 'Some → leaf N' is out (Some is not pure and its rows differ). That leaves split on S or split on C. Which had \\(H(Y \\mid X) = 0\\)?"
+   ],
+   "steps": "Apply the recipe: root on the best feature, pure children become leaves, impure children split again.\n\n1. Root: St (smallest \\(H(Y \\mid X)\\) = 0.344).\n2. Lot: rows 1, 2, 5, all Y. Leaf Y.\n3. None: rows 4, 8, all N. Leaf N.\n4. Some: rows 3, 6, 7 with counts (1, 2). Not pure, and the rows differ in S and C. Keep splitting.\n5. On Some: \\(H(Y \\mid S) = 0\\) and \\(H(Y \\mid C) = 0.667\\). Split on S.\n6. S=Y: row 3 → leaf Y. S=N: rows 6, 7 → leaf N.\n7. 4 leaves, 100% training accuracy. Coffee is never used.\n\n**Answer:** St at root; Lot → Y; None → N; Some → split on S (S=Y → Y, S=N → N).\n\n- Split on C is wrong: \\(H(Y \\mid C) = 0.667 > 0\\), and C=Y would still be mixed.\n- Majority leaf N is wrong: the node is not pure and its rows have different features.\n- S at root is wrong: St has a much smaller \\(H(Y \\mid X)\\) than S."
+  },
+  {
+   "k": "n",
+   "q": "(d) A node has (9, 3). It splits into (6, 0) and (a, b). Find a, b, \\(H(Y \\mid X)\\) and the IG of this split.",
+   "f": [
+    {
+     "l": "a",
+     "a": 3
+    },
+    {
+     "l": "b",
+     "a": 3
+    },
+    {
+     "l": "\\(H(Y \\mid X)\\)",
+     "a": 0.5
+    },
+    {
+     "l": "IG",
+     "a": 0.3113
+    }
+   ],
+   "why": "(a, b) = (9−6, 3−0) = (3, 3). \\(H(\\text{parent}) = H(\\frac{1}{4}) = 0.8113\\). \\(H(Y \\mid X) = \\frac{6}{12} \\cdot 0 + \\frac{6}{12} \\cdot 1 = 0.5000\\). IG = 0.3113.",
+   "hints": [
+    "Child counts must add up to the parent's counts. Start by subtracting the first child from the parent, class by class.",
+    "a = 9 − 6, b = 3 − 0. Parent H = H(1/4). $$H(Y \\mid X) = \\frac{6}{12} \\cdot H(6,0) + \\frac{6}{12} \\cdot H(a,b)$$ $$\\mathrm{IG} = H\\left(\\frac{1}{4}\\right) - H(Y \\mid X)$$",
+    "(a, b) = (3, 3), so H(3,3) = 1. \\(H(Y \\mid X) = 0 + \\frac{6}{12} \\cdot 1 = 0.5\\). IG = \\(0.8113 - 0.5 = \\ ?\\)"
+   ],
+   "steps": "Use 'children add up to the parent', then size-weighted entropy and IG.\n\n1. a = 9 − 6 = 3.\n2. b = 3 − 0 = 3.\n3. Child 1 (6, 0): pure, H = 0.\n4. Child 2 (3, 3): 50/50, H = 1.\n5. Each child has 6 of 12 rows.\n6. \\(H(Y \\mid X) = \\frac{6}{12} \\cdot 0 + \\frac{6}{12} \\cdot 1 = 0.5000\\).\n7. Parent (9, 3): \\(-\\frac{3}{4}\\log_2\\frac{3}{4} = 0.3113\\) and \\(-\\frac{1}{4}\\log_2\\frac{1}{4} = 0.5000\\), so H = 0.8113.\n8. IG = \\(0.8113 - 0.5000 = 0.3113\\).\n\n**Answer:** a = 3, b = 3, \\(H(Y \\mid X)\\) = 0.5000, IG = 0.3113"
+  }
+ ],
+ "discover": [
+  {
+   "k": "m",
+   "q": "**A guessing game.** A friend draws one marble from a bag and you must guess its colour.\n\nBag A: 10 red, 0 blue. Bag B: 5 red, 5 blue. Bag C: 9 red, 1 blue.\n\nWhich bag leaves you the MOST unsure about the colour?",
+   "o": [
+    "Bag A",
+    "Bag B",
+    "Bag C",
+    "All the same"
+   ],
+   "a": 1,
+   "why": "Bag B. A 50/50 mix is the hardest to guess. Bag A is certain, Bag C is almost certain.",
+   "hints": [
+    "Think about guessing. Start by asking, for each bag, how often your best guess would be wrong.",
+    "Check each bag: Bag A always gives red. Bag C gives red 9 times in 10. Bag B gives red 5 times in 10. Which bag makes your best guess fail most often?",
+    "Bag A and Bag C are both easy to guess (always or almost always red). That leaves Bag B or 'All the same'. Are the three bags really equally hard?"
+   ],
+   "steps": "Pick the bag where your best guess is most often wrong.\n\n1. Bag A: 10 red, 0 blue. Guess red. You are wrong 0 times in 10.\n2. Bag C: 9 red, 1 blue. Guess red. You are wrong 1 time in 10.\n3. Bag B: 5 red, 5 blue. Any guess is wrong 5 times in 10.\n4. Bag B has the most mistakes, so it leaves you the most unsure.\n\n**Answer:** Bag B.\n\n- Bag A is wrong: the colour is certain.\n- Bag C is wrong: red is almost certain.\n- All the same is wrong: the mistake rates (0, 1, 5 in 10) differ."
+  },
+  {
+   "k": "n",
+   "q": "Measure uncertainty as the number of yes/no questions you need to find the outcome.\n\nIf there are 2 equally likely outcomes you need 1 question. With 4 equally likely outcomes, how many? With 8?",
+   "f": [
+    {
+     "l": "4 outcomes",
+     "a": 2
+    },
+    {
+     "l": "8 outcomes",
+     "a": 3
+    }
+   ],
+   "why": "4 → 2 → 1 takes 2 questions; 8 takes 3. With m equally likely outcomes you need \\(\\log_2 m\\) questions, i.e. \\(-\\log_2 p\\) with p = 1/m.",
+   "hints": [
+    "Each yes/no question can cut the list of possible outcomes in half. Start by halving 4 and counting how many halvings reach 1.",
+    "Halve until one outcome is left: 4 → 2 → 1, and 8 → 4 → 2 → 1. Count the arrows. In formula form, the count is \\(\\log_2 m\\).",
+    "For 4: \\(\\log_2 4 = 2\\). For 8: \\(\\log_2 8 = \\ ?\\)"
+   ],
+   "steps": "Each yes/no answer halves the possible outcomes, so count the halvings.\n\n1. 4 outcomes: one question leaves 2.\n2. A second question leaves 1. That is 2 questions.\n3. 8 outcomes: one question leaves 4.\n4. A second leaves 2.\n5. A third leaves 1. That is 3 questions.\n6. Check with the formula: \\(\\log_2 4 = 2\\) and \\(\\log_2 8 = 3\\).\n\n**Answer:** 4 outcomes: 2. 8 outcomes: 3."
+  },
+  {
+   "k": "n",
+   "q": "When outcomes have different probabilities, average the 'surprise' \\(-\\log_2 p\\) over the outcomes:\n\n$$H = -\\sum_{k} p_k \\log_2 p_k$$\n\nwhere \\(k\\) runs over the colors (red, blue). Compute H for a bag with 7 red and 3 blue.",
+   "f": [
+    {
+     "l": "H",
+     "a": 0.8813,
+     "tol": 0.002
+    }
+   ],
+   "why": "$$H = -0.7 \\cdot \\log_2 0.7 - 0.3 \\cdot \\log_2 0.3 = 0.8813$$",
+   "hints": [
+    "Use the given formula. Start by writing the two probabilities: red and blue as fractions of 10.",
+    "With p = 0.7 and 0.3: $$H = -0.7 \\cdot \\log_2 0.7 - 0.3 \\cdot \\log_2 0.3$$ Use \\(\\log_2 x = \\frac{\\ln x}{\\ln 2}\\) on a calculator.",
+    "\\(\\log_2 0.7 = -0.5146\\) and \\(\\log_2 0.3 = -1.7370\\). So \\(H = 0.3602 + \\ ?\\)"
+   ],
+   "steps": "Average the surprise \\(-\\log_2 p\\) over the two colours, weighted by p.\n\n1. Probabilities: red p = 7/10 = 0.7, blue p = 3/10 = 0.3.\n2. \\(\\log_2 0.7 = -0.5146\\).\n3. \\(\\log_2 0.3 = -1.7370\\).\n4. Red term: \\(-0.7 \\cdot (-0.5146) = 0.3602\\).\n5. Blue term: \\(-0.3 \\cdot (-1.7370) = 0.5211\\).\n6. Add: \\(0.3602 + 0.5211 = 0.8813\\).\n\n**Answer:** H = 0.8813"
+  },
+  {
+   "k": "n",
+   "q": "Now compute H for Bag C (9 red, 1 blue), Bag B (5, 5) and Bag A (10, 0). Use \\(0 \\cdot \\log 0 = 0\\).",
+   "f": [
+    {
+     "l": "Bag C",
+     "a": 0.469,
+     "tol": 0.002
+    },
+    {
+     "l": "Bag B",
+     "a": 1
+    },
+    {
+     "l": "Bag A",
+     "a": 0
+    }
+   ],
+   "why": "H(9,1) = 0.4690, H(5,5) = 1, H(10,0) = 0. The ranking matches your gut from the first step.",
+   "hints": [
+    "Same formula as the last step, once per bag. Start with the easy ones: a bag with one colour has no surprise, and a 50/50 bag needs exactly one yes/no question.",
+    "Bag C: \\(H = -0.9 \\cdot \\log_2 0.9 - 0.1 \\cdot \\log_2 0.1\\). Bag B: \\(H = -0.5 \\cdot \\log_2 0.5 - 0.5 \\cdot \\log_2 0.5\\). Bag A: \\(H = -1 \\cdot \\log_2 1 - 0 \\cdot \\log_2 0\\).",
+    "Bag C: \\(H = 0.1368 + 0.3322 = \\ ?\\). Bag B: \\(0.5 + 0.5 = 1\\). Bag A: \\(0 + 0 = 0\\)."
+   ],
+   "steps": "Apply \\(H = -\\sum_{k} p_k \\log_2 p_k\\) (\\(k\\) runs over the colors) to each bag.\n\nBag C (p = 0.9, 0.1):\n1. \\(\\log_2 0.9 = -0.1520\\), so \\(-0.9 \\cdot (-0.1520) = 0.1368\\).\n2. \\(\\log_2 0.1 = -3.3219\\), so \\(-0.1 \\cdot (-3.3219) = 0.3322\\).\n3. Add: \\(0.1368 + 0.3322 = 0.4690\\).\n\nBag B (p = 0.5, 0.5):\n4. \\(\\log_2 0.5 = -1\\), so each term is \\(-0.5 \\cdot (-1) = 0.5\\).\n5. Add: \\(0.5 + 0.5 = 1\\).\n\nBag A (p = 1, 0):\n6. \\(\\log_2 1 = 0\\), so the red term is 0.\n7. The blue term is \\(0 \\cdot \\log 0 = 0\\) by the rule given.\n8. Add: 0.\n\n**Answer:** Bag C = 0.469, Bag B = 1, Bag A = 0."
+  },
+  {
+   "k": "insight",
+   "t": "**You found entropy.** For a node with class proportions p₁, p₂, …:\n\n$$H(Y) = -\\sum_{k} p_k \\log_2 p_k$$\n\nwhere \\(k\\) runs over the classes. It is 0 for a pure node and largest (1 bit, for two classes) at a 50/50 split. A decision tree wants nodes with low entropy."
+  },
+  {
+   "k": "n",
+   "q": "**The bus game.** You want to predict if the bus is Late from facts you can check first.\n\n| # | Snow S | Peak P | Route R | Bus |\n|---|---|---|---|---|\n| 1 | Y | Y | A | Late |\n| 2 | Y | Y | A | Late |\n| 3 | Y | Y | B | Late |\n| 4 | Y | N | C | Late |\n| 5 | N | Y | A | Late |\n| 6 | N | N | B | Late |\n| 7 | N | Y | B | On time |\n| 8 | N | Y | C | On time |\n| 9 | N | N | C | On time |\n\nBefore asking anything: count the labels and compute H(Y) for all 9 rows.",
+   "f": [
+    {
+     "l": "# Late",
+     "a": 6
+    },
+    {
+     "l": "# On time",
+     "a": 3
+    },
+    {
+     "l": "H(Y)",
+     "a": 0.9183,
+     "tol": 0.002
+    }
+   ],
+   "why": "(6, 3), so \\(H(Y) = -\\frac{2}{3}\\log_2\\frac{2}{3} - \\frac{1}{3}\\log_2\\frac{1}{3} = 0.9183\\).",
+   "hints": [
+    "Entropy needs the label proportions. Start by counting how many rows say Late and how many say On time.",
+    "Rows 1–6 are Late and rows 7–9 are On time, so p = 6/9 and 3/9. $$H(Y) = -\\frac{6}{9}\\log_2\\frac{6}{9} - \\frac{3}{9}\\log_2\\frac{3}{9}$$",
+    "\\(-\\frac{2}{3}\\log_2\\frac{2}{3} = 0.3900\\) and \\(-\\frac{1}{3}\\log_2\\frac{1}{3} = 0.5283\\). So \\(H(Y) = 0.3900 + 0.5283 = \\ ?\\)"
+   ],
+   "steps": "Count the labels, then use \\(H = -\\sum_{k} p_k \\log_2 p_k\\), where \\(k\\) runs over the classes.\n\n1. Late rows: 1, 2, 3, 4, 5, 6. That is 6.\n2. On time rows: 7, 8, 9. That is 3.\n3. Proportions: 6/9 = 2/3 and 3/9 = 1/3.\n4. \\(\\log_2 \\frac{2}{3} = -0.5850\\), so \\(-\\frac{2}{3} \\cdot (-0.5850) = 0.3900\\).\n5. \\(\\log_2 \\frac{1}{3} = -1.5850\\), so \\(-\\frac{1}{3} \\cdot (-1.5850) = 0.5283\\).\n6. Add: \\(0.3900 + 0.5283 = 0.9183\\).\n\n**Answer:** # Late = 6, # On time = 3, H(Y) = 0.9183"
+  },
+  {
+   "k": "m",
+   "q": "Suppose you ask one question and the 10 rows of some other node split into a branch with 1 row (pure, H = 0) and a branch with 9 rows (4 vs 5, H ≈ 0.991). How should you score the split with ONE number?",
+   "o": [
+    "Plain average of the two entropies: \\(\\frac{0 + 0.991}{2} \\approx 0.496\\)",
+    "Average weighted by branch size: \\(\\frac{1}{10} \\cdot 0 + \\frac{9}{10} \\cdot 0.991 \\approx 0.892\\)",
+    "Take the smallest branch entropy: 0"
+   ],
+   "a": 1,
+   "why": "Weight each branch by the fraction of rows that land in it: 0.892, almost the starting 0.991. The plain average (0.496) wrongly rewards splitting off one lucky row.",
+   "hints": [
+    "Think about what a good score should say. Start by asking: did peeling off 1 row out of 10 really remove much uncertainty?",
+    "For each option, check: does the score stay close to the starting 0.991 (little real progress), or does it drop a lot? The 9-row branch holds 90% of the rows.",
+    "'Smallest branch entropy = 0' ignores the big messy branch, so rule it out. That leaves the plain average (0.496) or the size-weighted average (0.892). Which one counts the 9-row branch 9 times as much as the 1-row branch?"
+   ],
+   "steps": "Score a split by weighting each branch by the share of rows it gets.\n\n1. The 1-row branch holds 1/10 of the rows and has H = 0.\n2. The 9-row branch holds 9/10 of the rows and has H ≈ 0.991.\n3. Weighted score: \\(\\frac{1}{10} \\cdot 0 = 0\\).\n4. Plus \\(\\frac{9}{10} \\cdot 0.991 = 0.892\\).\n5. Total 0.892. It is close to the starting 0.991, which matches the fact that splitting off one row barely helps.\n\n**Answer:** Average weighted by branch size (≈ 0.892).\n\n- Plain average is wrong: it counts the 1-row branch as much as the 9-row branch, giving a fake drop to 0.496.\n- Smallest branch entropy is wrong: it ignores the 9 messy rows entirely."
+  },
+  {
+   "k": "n",
+   "q": "Back to the bus. Ask Snow first. Find the (Late, On time) counts in each branch, then the weighted entropy after the split.",
+   "f": [
+    {
+     "l": "H(branch S=Y)",
+     "a": 0
+    },
+    {
+     "l": "H(branch S=N)",
+     "a": 0.971,
+     "tol": 0.002
+    },
+    {
+     "l": "weighted H after S",
+     "a": 0.5394,
+     "tol": 0.002
+    }
+   ],
+   "why": "S=Y: (4,0), H = 0. S=N: (2,3), H = 0.9710. Weighted: \\(\\frac{4}{9} \\cdot 0 + \\frac{5}{9} \\cdot 0.9710 = 0.5394\\).",
+   "hints": [
+    "Split the rows by Snow, then find each branch's entropy, then weight by branch size. Start by listing rows 1–4 (S=Y) and rows 5–9 (S=N) with their labels.",
+    "S=Y: rows 1–4 are all Late, counts (4, 0). S=N: rows 5, 6 Late and 7, 8, 9 On time, counts (2, 3). $$H(Y \\mid S) = \\frac{4}{9} \\cdot H(4,0) + \\frac{5}{9} \\cdot H(2,3)$$",
+    "H(4,0) = 0 and H(2,3) = 0.9710. So weighted H = \\(\\frac{4}{9} \\cdot 0 + \\frac{5}{9} \\cdot 0.9710 = \\ ?\\)"
+   ],
+   "steps": "Split on Snow, get each branch's entropy, then take the size-weighted sum.\n\n1. S=Y is rows 1–4. Labels: Late, Late, Late, Late. Counts (4, 0).\n2. A pure branch has H = 0.\n3. S=N is rows 5–9. Labels: Late, Late, On time, On time, On time. Counts (2, 3).\n4. \\(-\\frac{2}{5}\\log_2\\frac{2}{5} = 0.5288\\).\n5. \\(-\\frac{3}{5}\\log_2\\frac{3}{5} = 0.4422\\).\n6. H(S=N) = \\(0.5288 + 0.4422 = 0.9710\\).\n7. Weights: 4/9 of rows go to S=Y, 5/9 go to S=N.\n8. \\(\\frac{4}{9} \\cdot 0 = 0\\).\n9. \\(\\frac{5}{9} \\cdot 0.9710 = 0.5394\\).\n10. Sum: \\(0 + 0.5394 = 0.5394\\).\n\n**Answer:** H(S=Y) = 0, H(S=N) = 0.9710, weighted H after S = 0.5394"
+  },
+  {
+   "k": "n",
+   "q": "Do the same for Peak P and for Route R (three branches A, B, C).",
+   "f": [
+    {
+     "l": "weighted H after P",
+     "a": 0.9183,
+     "tol": 0.002
+    },
+    {
+     "l": "weighted H after R",
+     "a": 0.6122,
+     "tol": 0.002
+    }
+   ],
+   "why": "P: Y (4,2), N (2,1); both \\(H(\\frac{1}{3}) = 0.918\\), so 0.9183. R: A (3,0), B (2,1), C (1,2) → \\(\\frac{3}{9} \\cdot 0 + \\frac{3}{9} \\cdot 0.918 + \\frac{3}{9} \\cdot 0.918 = 0.6122\\).",
+   "hints": [
+    "Same method as for Snow: split the rows by each value, count (Late, On time) per branch, find each branch's H, then weight by branch size. Start with Peak: list the P=Y rows.",
+    "P=Y: rows 1, 2, 3, 5, 7, 8 → (4, 2). P=N: rows 4, 6, 9 → (2, 1). R=A: rows 1, 2, 5 → (3, 0). R=B: rows 3, 6, 7 → (2, 1). R=C: rows 4, 8, 9 → (1, 2). $$H(Y \\mid P) = \\frac{6}{9} H(4,2) + \\frac{3}{9} H(2,1)$$ $$H(Y \\mid R) = \\frac{3}{9} H(3,0) + \\frac{3}{9} H(2,1) + \\frac{3}{9} H(1,2)$$",
+    "Every non-pure branch here has a 2:1 split, so its H = 0.9183. Peak: \\(\\frac{6}{9} \\cdot 0.9183 + \\frac{3}{9} \\cdot 0.9183 = 0.9183\\). Route: \\(0 + 0.3061 + 0.3061 = \\ ?\\)"
+   ],
+   "steps": "For each feature, split, find branch entropies, then take the size-weighted sum.\n\nPeak P:\n1. P=Y is rows 1, 2, 3, 5, 7, 8. Labels: L, L, L, L, O, O. Counts (4, 2).\n2. P=N is rows 4, 6, 9. Labels: L, L, O. Counts (2, 1).\n3. Both are a 2:1 split, so each has \\(H(\\frac{1}{3}) = 0.9183\\).\n4. \\(\\frac{6}{9} \\cdot 0.9183 = 0.6122\\).\n5. \\(\\frac{3}{9} \\cdot 0.9183 = 0.3061\\).\n6. Sum: \\(0.6122 + 0.3061 = 0.9183\\).\n\nRoute R:\n7. R=A is rows 1, 2, 5. All Late. Counts (3, 0), H = 0.\n8. R=B is rows 3, 6, 7. Labels: L, L, O. Counts (2, 1), H = 0.9183.\n9. R=C is rows 4, 8, 9. Labels: L, O, O. Counts (1, 2), H = 0.9183.\n10. Each branch has 3 of 9 rows, weight 3/9.\n11. \\(\\frac{3}{9} \\cdot 0 = 0\\).\n12. \\(\\frac{3}{9} \\cdot 0.9183 = 0.3061\\), twice.\n13. Sum: \\(0 + 0.3061 + 0.3061 = 0.6122\\).\n\n**Answer:** weighted H after P = 0.9183, weighted H after R = 0.6122"
+  },
+  {
+   "k": "m",
+   "q": "Which question should you ask first, and what do you notice about Peak?",
+   "o": [
+    "Snow; Peak's branches each keep the 2:1 ratio of the whole data, so asking it gains nothing",
+    "Route, because it has the most branches",
+    "Peak; it leaves the most rows in one branch",
+    "Snow; Peak is useless and can never be used anywhere in the tree"
+   ],
+   "a": 0,
+   "why": "Snow leaves the least uncertainty (0.539). Peak leaves 0.918 = H(Y): each branch looks just like the parent, so its gain is 0 here. (It can still help deeper down, on a subset of rows.)",
+   "hints": [
+    "The best first question leaves the least uncertainty. Start by lining up the three weighted entropies you found: Snow 0.539, Peak 0.918, Route 0.612.",
+    "Compare each with H(Y) = 0.918. Then check each option on two things: is the named feature the smallest, and is the reason given correct?",
+    "Route and Peak are not the smallest, so rule out those two options. That leaves two Snow options. Does Peak's zero gain at the root mean it can never help on a smaller set of rows?"
+   ],
+   "steps": "Pick the feature with the smallest weighted entropy, then look at why Peak scores badly.\n\n1. Weighted H: Snow 0.539, Route 0.612, Peak 0.918.\n2. Smallest is Snow, so ask Snow first.\n3. Peak leaves 0.918, which equals H(Y) = 0.918. Its gain is 0.\n4. Why: P=Y is (4, 2) and P=N is (2, 1). Both keep the parent's 2:1 ratio, so knowing P tells you nothing here.\n5. Gain is recomputed on each node's own rows, so Peak can still help deeper in the tree.\n\n**Answer:** Snow; Peak's branches each keep the 2:1 ratio of the whole data, so asking it gains nothing.\n\n- Route is wrong: number of branches does not matter; Route leaves 0.612 > 0.539.\n- Peak is wrong: it leaves the most uncertainty, not the least.\n- \"Peak can never be used\" is wrong: on a subset of rows Peak can have positive gain (it does later in this tree)."
+  },
+  {
+   "k": "insight",
+   "t": "**You found conditional entropy and information gain.**\n\n$$H(Y \\mid X) = \\sum_v \\frac{\\text{rows with } X=v}{\\text{rows at node}} \\cdot H(Y \\mid X=v)$$\n\n$$\\mathrm{IG}(Y,X) = H(Y) - H(Y \\mid X)$$\n\nSplit on the feature with the largest IG, i.e. the smallest \\(H(Y \\mid X)\\). Here IG(S) = 0.379, IG(R) = 0.306, IG(P) = 0.\n\nExtremes: IG = 0 when every branch keeps the parent's class ratio; \\(H(Y \\mid X) = 0\\) (IG = H(Y)) when every branch is pure."
+  },
+  {
+   "k": "n",
+   "q": "The S=Y branch is pure: it becomes a leaf 'Late'. Now work on the S=N branch (rows 5–9) only. Compute its H, then \\(H(Y \\mid P)\\) and \\(H(Y \\mid R)\\) on those 5 rows.",
+   "f": [
+    {
+     "l": "H(S=N node)",
+     "a": 0.971,
+     "tol": 0.002
+    },
+    {
+     "l": "\\(H(Y \\mid P)\\)",
+     "a": 0.951,
+     "tol": 0.002
+    },
+    {
+     "l": "\\(H(Y \\mid R)\\)",
+     "a": 0.4,
+     "tol": 0.002
+    }
+   ],
+   "why": "Labels (2,3), H = 0.9710. P: Y (1,2), N (1,1) → \\(\\frac{3}{5} \\cdot 0.918 + \\frac{2}{5} \\cdot 1 = 0.9510\\). R: A (1,0), B (1,1), C (0,2) → \\(\\frac{2}{5} \\cdot 1 = 0.4000\\). Split on R. Notice P now has a small positive gain.",
+   "hints": [
+    "This is the same recipe again, on a smaller node. Start by copying out rows 5–9 only, with their P, R and label.",
+    "Node: (2 Late, 3 On time). P=Y: rows 5, 7, 8 → (1, 2). P=N: rows 6, 9 → (1, 1). R=A: row 5 → (1, 0). R=B: rows 6, 7 → (1, 1). R=C: rows 8, 9 → (0, 2). $$H(Y \\mid P) = \\frac{3}{5} H(1,2) + \\frac{2}{5} H(1,1)$$ $$H(Y \\mid R) = \\frac{1}{5} H(1,0) + \\frac{2}{5} H(1,1) + \\frac{2}{5} H(0,2)$$",
+    "H(node) = H(2,3) = 0.9710. Peak: \\(\\frac{3}{5} \\cdot 0.9183 + \\frac{2}{5} \\cdot 1 = 0.5510 + 0.4 = \\ ?\\). Route: \\(0 + \\frac{2}{5} \\cdot 1 + 0 = \\ ?\\)"
+   ],
+   "steps": "Work only on rows 5–9: node entropy, then the size-weighted entropy for each remaining feature.\n\nNode:\n1. Rows 5, 6 Late; rows 7, 8, 9 On time. Counts (2, 3).\n2. Same counts as before: H = 0.9710.\n\nPeak P:\n3. P=Y is rows 5, 7, 8. Labels: L, O, O. Counts (1, 2), H = 0.9183.\n4. P=N is rows 6, 9. Labels: L, O. Counts (1, 1), H = 1.\n5. \\(\\frac{3}{5} \\cdot 0.9183 = 0.5510\\).\n6. \\(\\frac{2}{5} \\cdot 1 = 0.4000\\).\n7. Sum: \\(0.5510 + 0.4000 = 0.9510\\).\n\nRoute R:\n8. R=A is row 5. Counts (1, 0), H = 0.\n9. R=B is rows 6, 7. Counts (1, 1), H = 1.\n10. R=C is rows 8, 9. Counts (0, 2), H = 0.\n11. \\(\\frac{1}{5} \\cdot 0 + \\frac{2}{5} \\cdot 1 + \\frac{2}{5} \\cdot 0 = 0.4000\\).\n\n12. Route is smaller, so split this node on R. Peak's gain here is \\(0.9710 - 0.9510 = 0.0200 > 0\\).\n\n**Answer:** H(S=N node) = 0.9710, \\(H(Y \\mid P)\\) = 0.9510, \\(H(Y \\mid R)\\) = 0.4000"
+  },
+  {
+   "k": "m",
+   "q": "Under S=N, R=A → leaf Late and R=C → leaf On time. The R=B node holds rows 6 (P=N, Late) and 7 (P=Y, On time). What does the algorithm do?",
+   "o": [
+    "Make a leaf with the majority label",
+    "Split on P: P=N → Late, P=Y → On time",
+    "Stop, because Peak had IG = 0 at the root",
+    "Split on S again"
+   ],
+   "a": 1,
+   "why": "Not pure, and the rows differ in P, so split on P (\\(H(Y \\mid P) = 0\\)). Gain is recomputed on each node's own rows. A majority leaf is only used when all features are identical. Final tree: S, then R, then P; 100% training accuracy.",
+   "hints": [
+    "Follow the stopping rules. Start by asking: is this node pure? If not, do its rows differ in any feature?",
+    "Row 6 is (P=N, Late) and row 7 is (P=Y, On time). Labels differ, so it is not pure. Check each option against the rules: majority leaf only when all features are identical; gain is recomputed on this node's rows.",
+    "S is the same (N) for both rows, so splitting on S again does nothing. 'IG = 0 at the root' does not carry over. That leaves the majority leaf or a split on P. Do rows 6 and 7 have identical features?"
+   ],
+   "steps": "Apply the stopping rules to the R=B node.\n\n1. The node holds rows 6 (Late) and 7 (On time). Counts (1, 1), not pure.\n2. The rows differ in P (N vs Y), so the features are not identical. Keep splitting.\n3. S is N for both rows, so S cannot separate them.\n4. P=N gets row 6 → (1, 0), pure. P=Y gets row 7 → (0, 1), pure.\n5. \\(H(Y \\mid P) = \\frac{1}{2} \\cdot 0 + \\frac{1}{2} \\cdot 0 = 0\\), the best possible.\n6. Final tree: S, then R, then P. 100% training accuracy.\n\n**Answer:** Split on P: P=N → Late, P=Y → On time.\n\n- Majority leaf is wrong: that is only for nodes whose rows have identical features.\n- \"Peak had IG = 0 at the root\" is wrong: gain is recomputed on each node's own rows.\n- Split on S is wrong: both rows have S=N, so it separates nothing."
+  },
+  {
+   "k": "n",
+   "q": "**Many trees.** A deep tree fits its training rows exactly, so a small change in data can change it a lot. One fix: train each tree on a bootstrap sample (n draws WITH replacement from n rows). With n = 4 rows, what is the probability a given row is never drawn?",
+   "f": [
+    {
+     "l": "P(left out)",
+     "a": 0.3164
+    }
+   ],
+   "why": "\\(\\left(\\frac{3}{4}\\right)^4 = 0.3164\\). For large n, \\(\\left(1 - \\frac{1}{n}\\right)^n \\to \\frac{1}{e} \\approx 0.37\\), so each tree sees a different ~63% of rows.",
+   "hints": [
+    "Think of one draw at a time. Start by finding the chance that a single draw misses the given row.",
+    "One draw picks 1 of 4 rows, so it misses our row with probability 3/4. The 4 draws are independent, so multiply: $$P(\\text{left out}) = \\left(\\frac{3}{4}\\right)^4$$",
+    "\\(\\left(\\frac{3}{4}\\right)^2 = 0.5625\\). So \\(\\left(\\frac{3}{4}\\right)^4 = 0.5625 \\cdot 0.5625 = \\ ?\\)"
+   ],
+   "steps": "The row is left out only if every one of the n independent draws misses it.\n\n1. One draw picks one of 4 rows. Chance it is our row: 1/4.\n2. Chance it misses our row: \\(1 - \\frac{1}{4} = \\frac{3}{4} = 0.75\\).\n3. There are 4 independent draws, so multiply four times.\n4. \\(0.75^2 = 0.5625\\).\n5. \\(0.5625^2 = 0.3164\\).\n\n**Answer:** P(left out) = 0.3164"
+  },
+  {
+   "k": "m",
+   "q": "You train 50 trees on different bootstrap samples and take a majority vote. In the bus data, Snow is by far the best first question. What happens, and what is the fix?",
+   "o": [
+    "Votes lower bias; nothing to fix",
+    "Votes lower variance, but most trees split on Snow first so they are correlated; at every node, choose the split from a random subset of k < d features",
+    "Votes lower variance; fix correlation by picking k random features once per tree",
+    "Votes lower both bias and variance; the fix is deeper trees"
+   ],
+   "a": 1,
+   "why": "Averaging cuts variance, not bias. If all trees share the same top split they err together. A random forest draws a fresh random set of k < d features at every node.",
+   "hints": [
+    "Think about when averaging helps. Start by asking: does a majority vote change how wrong the average tree is (bias), or how much the trees jump around (variance)?",
+    "Check each option for two things: does it say votes lower variance (not bias)? And does its fix make the trees less alike at every split?",
+    "Options that say votes lower bias are out, which leaves two. Both draw random features. If you pick the k features once per tree, can Snow still be the top split of most trees? Compare with drawing at every node."
+   ],
+   "steps": "Averaging cuts variance; it works best when the trees make different mistakes.\n\n1. A vote over many trees smooths out how much the prediction depends on the sample. That lowers variance.\n2. Each tree is still a deep tree, so the average bias stays about the same.\n3. Snow is by far the best first split, so most bootstrap trees split on Snow first.\n4. Trees with the same top split make the same mistakes. They are correlated, which limits the variance drop.\n5. Fix: at every node, pick the split only from a fresh random subset of k < d features. Many nodes then cannot use Snow, so the trees differ.\n\n**Answer:** Votes lower variance, but most trees split on Snow first so they are correlated; at every node, choose the split from a random subset of k < d features.\n\n- \"Votes lower bias; nothing to fix\" is wrong: averaging lowers variance, and correlation is a real problem.\n- \"k features once per tree\" is wrong: a random forest draws a fresh subset at every node.\n- \"Lower both bias and variance; deeper trees\" is wrong: bias does not drop, and deeper trees add variance."
+  },
+  {
+   "k": "insight",
+   "t": "**The recipe you just built.**\n1. At a node, count labels and compute H(Y).\n2. For each feature, \\(H(Y \\mid X)\\) = size-weighted sum of branch entropies.\n3. Split on the smallest \\(H(Y \\mid X)\\) (largest IG); one child per value.\n4. Pure child → leaf. All features identical → majority leaf. Else repeat on that child's rows only.\n5. Bagging = majority vote over trees on bootstrap samples (lowers variance). Random forest = bagging + a random k < d features at every node."
+  }
+ ]
+}

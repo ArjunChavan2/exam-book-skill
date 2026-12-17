@@ -1,0 +1,658 @@
+{
+ "discover": [
+  {
+   "k": "h",
+   "t": "## Puzzle: two ovens\n\nA bakery has two ovens, A and B. Each loaf comes from oven A with some probability γ_A, else from oven B. A loaf from oven j has weight x ~ N(μ_j, σ_j²) (d = 1, weights in hundreds of grams, shifted).\n\nYou watched five loaves come out, so you KNOW which oven made each:\n\n| oven A | oven B |\n|---|---|\n| 1, 2, 3 | 7, 9 |\n\nYour job: estimate every parameter of this model from the data."
+  },
+  {
+   "k": "n",
+   "q": "Using only common sense (counting and averaging), what are your best guesses for γ_A, μ_A and μ_B?",
+   "f": [
+    {
+     "l": "γ_A",
+     "a": 0.6
+    },
+    {
+     "l": "μ_A",
+     "a": 2
+    },
+    {
+     "l": "μ_B",
+     "a": 8
+    }
+   ],
+   "why": "3 of 5 loaves are from A, so \\(\\gamma_A = \\frac{3}{5} = 0.6\\) (and γ_B = 0.4). \\(\\mu_A = \\frac{1+2+3}{3} = 2\\), \\(\\mu_B = \\frac{7+9}{2} = 8\\). These are exactly the maximum-likelihood estimates.",
+   "hints": [
+    "This is counting and averaging. Start by counting how many of the 5 loaves came from oven A.",
+    "\\(\\gamma_A = \\frac{3}{5}\\), \\(\\mu_A = \\frac{1+2+3}{3}\\), \\(\\mu_B = \\frac{7+9}{2}\\).",
+    "\\(\\gamma_A = 0.6\\), \\(\\mu_A = \\frac{6}{3} = 2\\), \\(\\mu_B = \\frac{16}{2} = \\ ?\\)"
+   ],
+   "steps": "Use the labels: each parameter is a count or an average over one oven's loaves.\n\n1. Oven A made 3 loaves (1, 2, 3). Oven B made 2 (7, 9). Total n = 5.\n2. \\(\\gamma_A = \\frac{3}{5} = 0.6\\). (So γ_B = 0.4.)\n3. Sum of A weights: 1 + 2 + 3 = 6.\n4. \\(\\mu_A = \\frac{6}{3} = 2\\).\n5. Sum of B weights: 7 + 9 = 16.\n6. \\(\\mu_B = \\frac{16}{2} = 8\\).\n\nThese are the maximum-likelihood estimates.\n\n**Answer:** γ_A = 0.6, μ_A = 2, μ_B = 8"
+  },
+  {
+   "k": "n",
+   "q": "Now the spreads. Estimate σ_A² and σ_B² as the average squared distance from each oven's own mean.",
+   "f": [
+    {
+     "l": "σ_A²",
+     "a": 0.6667
+    },
+    {
+     "l": "σ_B²",
+     "a": 1
+    }
+   ],
+   "why": "\\(\\sigma_A^2 = \\frac{1 + 0 + 1}{3} = 0.6667\\). \\(\\sigma_B^2 = \\frac{1 + 1}{2} = 1\\). Divide by n_j (MLE), not n_j − 1.",
+   "hints": [
+    "This is the MLE variance. Start with oven A: subtract μ_A = 2 from each A loaf.",
+    "\\(\\sigma_A^2 = \\frac{(1-2)^2 + (2-2)^2 + (3-2)^2}{3}\\), \\(\\sigma_B^2 = \\frac{(7-8)^2 + (9-8)^2}{2}\\).",
+    "\\(\\sigma_A^2 = \\frac{1 + 0 + 1}{3} = \\frac{2}{3}\\), \\(\\sigma_B^2 = \\frac{1 + 1}{2} = \\ ?\\)"
+   ],
+   "steps": "Average the squared distance to each oven's own mean, dividing by n_j (MLE), not n_j − 1.\n\n1. Oven A deviations from 2: −1, 0, 1.\n2. Squared: 1, 0, 1. Sum = 2.\n3. \\(\\sigma_A^2 = \\frac{2}{3} = 0.6667\\).\n4. Oven B deviations from 8: −1, 1.\n5. Squared: 1, 1. Sum = 2.\n6. \\(\\sigma_B^2 = \\frac{2}{2} = 1\\).\n\n**Answer:** σ_A² = 0.6667, σ_B² = 1"
+  },
+  {
+   "k": "m",
+   "q": "Now go to 2D (d = 2). A cluster with a SPHERICAL Gaussian \\(\\mathcal{N}(\\mu, \\sigma^2 I)\\) has labeled points (0,0), (2,0), (0,2), (2,2). Its mean is (1,1) and each point has squared distance \\(\\lVert x - \\mu \\rVert^2 = 2\\), so the sum is 8. σ² is the variance of EACH coordinate. Which is σ²?",
+   "o": [
+    "8/4 = 2",
+    "8/(2·4) = 1",
+    "8/(4−1) = 2.667",
+    "√8/4 = 0.707"
+   ],
+   "a": 1,
+   "why": "\\(\\sigma^2 = \\frac{8}{2 \\cdot 4} = 1\\). Each squared distance sums d = 2 coordinate deviations, so the total 8 counts 2·4 = 8 one-coordinate deviations. Check: the first coordinates 0,2,0,2 have variance 1. Dividing by n_j alone gives d·σ², too big by a factor d.",
+   "hints": [
+    "σ² is the variance of ONE coordinate. Start by asking: how many one-coordinate squared deviations are inside the total 8?",
+    "Each \\(\\lVert x - \\mu \\rVert^2\\) adds d = 2 coordinate terms, and there are 4 points, so check which option divides 8 by \\(2 \\cdot 4\\).",
+    "Dividing by 4 alone gives d·σ², and dividing by 3 is the unbiased count for one coordinate, not the MLE. That leaves 8/(2·4) = 1 vs √8/4. Which one is a variance of squared terms?"
+   ],
+   "steps": "A spherical Gaussian shares one σ² across all d coordinates, so divide the total squared distance by d·n.\n\n1. Each squared distance is 2, sum over 4 points = 8.\n2. Each squared distance is (Δx₁)² + (Δx₂)², so 8 is a sum of 2 · 4 = 8 one-coordinate terms.\n3. \\(\\sigma^2 = \\frac{8}{2 \\cdot 4} = 1\\).\n4. Check: first coordinates 0, 2, 0, 2 have mean 1 and deviations ±1, so variance 1.\n\n**Answer:** 8/(2·4) = 1\n\nWhy the others are wrong:\n- 8/4 = 2 is d·σ², too big by a factor d = 2.\n- 8/3 = 2.667 uses n − 1 and forgets d.\n- √8/4 takes a square root of a variance sum, which has no meaning here."
+  },
+  {
+   "k": "insight",
+   "t": "**You found the complete-data MLE.** When every point's label z is known, a GMM fit is just counting and averaging per cluster:\n\n$$\\gamma_j = \\frac{n_j}{n}$$\n\\(\\mu^{(j)}\\) = mean of the points with label j\n$$\\sigma_j^2 = \\frac{\\sum_{i \\in j} \\lVert x^{(i)} - \\mu^{(j)} \\rVert^2}{d \\, n_j}$$\n\nThe d is there because a spherical Gaussian shares one σ² across all d coordinates."
+  },
+  {
+   "k": "n",
+   "q": "Labels are now LOST. Use the fitted model with simpler numbers: γ_A = 0.6, γ_B = 0.4, μ_A = 2, μ_B = 8, σ_A² = σ_B² = 1. A new loaf weighs x = 5, exactly halfway. What is P(oven A | x = 5)?",
+   "f": [
+    {
+     "l": "\\(P(A \\mid x=5)\\)",
+     "a": 0.6
+    }
+   ],
+   "why": "Same distance, same σ², so both densities are equal and cancel. \\(P(A \\mid x) = \\frac{0.6}{0.6 + 0.4} = 0.6\\): only the prior γ decides.",
+   "hints": [
+    "This is Bayes' rule. Start by writing the numerator: \\(\\gamma_A\\) times the density of oven A at x = 5.",
+    "\\(P(A \\mid x=5) = \\frac{0.6 \\, \\mathcal{N}(5; 2, 1)}{0.6 \\, \\mathcal{N}(5; 2, 1) + 0.4 \\, \\mathcal{N}(5; 8, 1)}\\). Both points are 3 away, same σ².",
+    "The two densities are equal and cancel: \\(= \\frac{0.6}{0.6 + 0.4} = \\ ?\\)"
+   ],
+   "steps": "Use Bayes' rule: posterior ∝ prior × density.\n\n1. Distance to μ_A: |5 − 2| = 3. Distance to μ_B: |5 − 8| = 3.\n2. Same distance and same σ² = 1, so \\(\\mathcal{N}(5; 2, 1) = \\mathcal{N}(5; 8, 1)\\). Call it N.\n3. \\(P(A \\mid x=5) = \\frac{0.6 N}{0.6 N + 0.4 N}\\).\n4. Cancel N: \\(= \\frac{0.6}{0.6 + 0.4} = \\frac{0.6}{1} = 0.6\\).\n\nOnly the prior decides here.\n\n**Answer:** 0.6"
+  },
+  {
+   "k": "n",
+   "q": "Same model. Now x = 4.5. Compute the ratio \\(\\frac{w_B}{w_A} = \\frac{\\gamma_B \\mathcal{N}(x; \\mu_B, 1)}{\\gamma_A \\mathcal{N}(x; \\mu_A, 1)}\\), then P(A | x).",
+   "f": [
+    {
+     "l": "\\(w_B/w_A\\)",
+     "a": 0.03319,
+     "tol": 0.0005
+    },
+    {
+     "l": "\\(P(A \\mid x)\\)",
+     "a": 0.9679
+    }
+   ],
+   "why": "\\(\\frac{w_B}{w_A} = \\frac{0.4}{0.6} \\exp\\left(\\frac{6.25 - 12.25}{2}\\right) = 0.6667 \\, e^{-3} = 0.03319\\). \\(P(A \\mid x) = \\frac{1}{1 + 0.03319} = 0.9679\\). Half a unit off-centre already makes A about 97% likely.",
+   "hints": [
+    "This is the E-step ratio. With equal σ² the \\(1/\\sqrt{2\\pi\\sigma^2}\\) factors cancel, so start by finding the distances d_A = |4.5 − 2| and d_B = |4.5 − 8|.",
+    "\\(\\frac{w_B}{w_A} = \\frac{0.4}{0.6} \\exp\\left(\\frac{2.5^2 - 3.5^2}{2 \\cdot 1}\\right)\\), then \\(P(A \\mid x) = \\frac{1}{1 + w_B/w_A}\\).",
+    "\\(\\frac{w_B}{w_A} = 0.6667 \\, e^{-3} = 0.03319\\), \\(P(A \\mid x) = \\frac{1}{1.03319} = \\ ?\\)"
+   ],
+   "steps": "Use the k = 2 E-step shortcut: divide numerator and denominator of Bayes' rule by w_A.\n\n1. d_A = 4.5 − 2 = 2.5, so d_A² = 6.25.\n2. d_B = 8 − 4.5 = 3.5, so d_B² = 12.25.\n3. Equal σ² = 1, so the normalising factors cancel.\n4. \\(\\frac{w_B}{w_A} = \\frac{\\gamma_B}{\\gamma_A} \\exp\\left(\\frac{d_A^2 - d_B^2}{2\\sigma^2}\\right) = \\frac{0.4}{0.6} \\exp\\left(\\frac{6.25 - 12.25}{2}\\right)\\).\n5. Exponent: \\(\\frac{-6}{2} = -3\\). \\(e^{-3} = 0.04979\\).\n6. \\(\\frac{0.4}{0.6} = 0.6667\\). \\(0.6667 \\cdot 0.04979 = 0.03319\\).\n7. \\(P(A \\mid x) = \\frac{w_A}{w_A + w_B} = \\frac{1}{1 + 0.03319} = \\frac{1}{1.03319} = 0.9679\\).\n\n**Answer:** \\(w_B/w_A\\) = 0.03319, \\(P(A \\mid x)\\) = 0.9679"
+  },
+  {
+   "k": "m",
+   "q": "Change the model: γ_A = γ_B = 0.5, μ_A = 2, μ_B = 8, but σ_A² = 1 and σ_B² = 4. The loaf at x = 5 is still equidistant. Which oven is more likely?",
+   "o": [
+    "Oven A",
+    "Oven B",
+    "Both 0.5: it is equidistant and γ is equal"
+   ],
+   "a": 1,
+   "why": "Oven B. \\(\\frac{w_B}{w_A} = \\left(\\frac{\\sigma_A^2}{\\sigma_B^2}\\right)^{1/2} \\exp\\left(\\frac{9}{2} - \\frac{9}{8}\\right) = 0.5 \\, e^{3.375} = 14.61\\), so \\(P(B \\mid x) = \\frac{14.61}{15.61} = 0.936\\). x is 3σ from A but only 1.5σ from B: the wider Gaussian has much more density far from its mean.",
+   "hints": [
+    "Equal distance does not mean equal density when the σ² differ. Start by writing each density at x = 5, keeping the \\(1/\\sqrt{2\\pi\\sigma^2}\\) factor.",
+    "\\(\\frac{w_B}{w_A} = \\frac{0.5}{0.5} \\left(\\frac{1}{4}\\right)^{1/2} \\exp\\left(\\frac{9}{2 \\cdot 1} - \\frac{9}{2 \\cdot 4}\\right)\\). Check whether this is above or below 1.",
+    "\\(\\frac{w_B}{w_A} = 0.5 \\, e^{4.5 - 1.125} = 0.5 \\, e^{3.375}\\). Is that bigger than 1? Then 'both 0.5' is out, and you pick between A and B."
+   ],
+   "steps": "Compare the weighted densities w_A and w_B; the larger one wins.\n\n1. Distance from x = 5 to each mean is 3, so d² = 9 for both.\n2. \\(w_A = 0.5 \\cdot \\frac{1}{\\sqrt{2\\pi \\cdot 1}} e^{-9/2}\\).\n3. \\(w_B = 0.5 \\cdot \\frac{1}{\\sqrt{2\\pi \\cdot 4}} e^{-9/8}\\).\n4. Ratio: \\(\\frac{w_B}{w_A} = \\left(\\frac{1}{4}\\right)^{1/2} \\exp\\left(\\frac{9}{2} - \\frac{9}{8}\\right) = 0.5 \\, e^{3.375}\\).\n5. \\(e^{3.375} = 29.22\\), so \\(\\frac{w_B}{w_A} = 14.61\\).\n6. \\(P(B \\mid x) = \\frac{14.61}{1 + 14.61} = 0.936\\).\n\nx is 3σ from A but only 1.5σ from B.\n\n**Answer:** Oven B\n\nWhy the others are wrong:\n- Oven A: its narrow Gaussian has almost no density 3σ out.\n- Both 0.5: true only if σ_A² = σ_B²."
+  },
+  {
+   "k": "insight",
+   "t": "**You found the E-step.** Without labels, give each point a SOFT label (its responsibility):\n\n$$w_{ij} = \\gamma_j \\, (2\\pi\\sigma_j^2)^{-d/2} \\exp\\left(-\\frac{\\lVert x^{(i)} - \\mu^{(j)} \\rVert^2}{2\\sigma_j^2}\\right), \\qquad p(j \\mid i) = \\frac{w_{ij}}{\\sum_t w_{it}}$$\n\nFor k = 2: \\(p(1 \\mid i) = \\frac{1}{1 + w_{i2}/w_{i1}}\\), with\n$$\\frac{w_{i2}}{w_{i1}} = \\frac{\\gamma_2}{\\gamma_1} \\left(\\frac{\\sigma_1^2}{\\sigma_2^2}\\right)^{d/2} \\exp\\left(\\frac{d_1^2}{2\\sigma_1^2} - \\frac{d_2^2}{2\\sigma_2^2}\\right)$$ The 2π always cancels; with equal σ² the whole prefactor cancels. Each row of \\(p(j \\mid i)\\) sums to 1."
+  },
+  {
+   "k": "n",
+   "q": "Now refit the model from soft labels. Data (d = 1): x = 0, 2, 6, with \\(p(1 \\mid i)\\) = 0.9, 0.5, 0.1. Treat each point as '\\(p(1 \\mid i)\\) of a cluster-1 point'. Find the effective count n̂_1, then \\(\\hat{\\gamma}_1 = \\frac{\\hat{n}_1}{n}\\), then the weighted mean μ̂_1.",
+   "f": [
+    {
+     "l": "n̂_1",
+     "a": 1.5
+    },
+    {
+     "l": "γ̂_1",
+     "a": 0.5
+    },
+    {
+     "l": "μ̂_1",
+     "a": 1.0667
+    }
+   ],
+   "why": "\\(\\hat{n}_1 = 0.9 + 0.5 + 0.1 = 1.5\\), \\(\\hat{\\gamma}_1 = \\frac{1.5}{3} = 0.5\\). \\(\\sum_i p(1 \\mid i) \\, x^{(i)} = 0 + 1 + 0.6 = 1.6\\), so \\(\\hat{\\mu}_1 = \\frac{1.6}{1.5} = 1.0667\\).",
+   "hints": [
+    "Treat each point as a fraction of a cluster-1 point. Start by adding up the fractions 0.9, 0.5, 0.1.",
+    "\\(\\hat{n}_1 = 0.9 + 0.5 + 0.1\\), \\(\\hat{\\gamma}_1 = \\frac{\\hat{n}_1}{3}\\), \\(\\hat{\\mu}_1 = \\frac{0.9 \\cdot 0 + 0.5 \\cdot 2 + 0.1 \\cdot 6}{\\hat{n}_1}\\).",
+    "\\(\\hat{n}_1 = 1.5\\), \\(\\hat{\\gamma}_1 = 0.5\\), \\(\\hat{\\mu}_1 = \\frac{1.6}{1.5} = \\ ?\\)"
+   ],
+   "steps": "Use the labeled-data formulas, with each 0/1 label replaced by \\(p(1 \\mid i)\\).\n\n1. \\(\\hat{n}_1 = 0.9 + 0.5 + 0.1 = 1.5\\).\n2. \\(\\hat{\\gamma}_1 = \\frac{1.5}{3} = 0.5\\).\n3. Weighted terms: 0.9 · 0 = 0, 0.5 · 2 = 1, 0.1 · 6 = 0.6.\n4. Weighted sum: 0 + 1 + 0.6 = 1.6.\n5. \\(\\hat{\\mu}_1 = \\frac{1.6}{1.5} = 1.0667\\).\n\n**Answer:** n̂_1 = 1.5, γ̂_1 = 0.5, μ̂_1 = 1.0667"
+  },
+  {
+   "k": "n",
+   "q": "Same data and soft labels. Find σ̂_1², using the NEW mean μ̂_1 = 1.0667 (d = 1).",
+   "f": [
+    {
+     "l": "σ̂_1²",
+     "a": 2.5956,
+     "tol": 0.002
+    }
+   ],
+   "why": "Terms: \\(0.9 \\cdot 1.0667^2 = 1.0240\\), \\(0.5 \\cdot 0.9333^2 = 0.4356\\), \\(0.1 \\cdot 4.9333^2 = 2.4338\\). Sum 3.8933, divided by 1·1.5: σ̂_1² = 2.5956.",
+   "hints": [
+    "This is the weighted MLE variance. Start by finding each point's distance to the new mean 1.0667.",
+    "\\(\\hat{\\sigma}_1^2 = \\frac{0.9 (0 - 1.0667)^2 + 0.5 (2 - 1.0667)^2 + 0.1 (6 - 1.0667)^2}{1 \\cdot 1.5}\\).",
+    "Terms 1.0240 + 0.4356 + 2.4338 = 3.8933, so \\(\\hat{\\sigma}_1^2 = \\frac{3.8933}{1.5} = \\ ?\\)"
+   ],
+   "steps": "Weight each squared distance by \\(p(1 \\mid i)\\), sum, and divide by \\(d \\, \\hat{n}_1\\).\n\n1. Distances to μ̂_1 = 1.0667: −1.0667, 0.9333, 4.9333.\n2. Squared: 1.1378, 0.8711, 24.3378.\n3. Weighted: 0.9 · 1.1378 = 1.0240, 0.5 · 0.8711 = 0.4356, 0.1 · 24.3378 = 2.4338.\n4. Sum: 1.0240 + 0.4356 + 2.4338 = 3.8933.\n5. Divide by d·n̂_1 = 1 · 1.5: \\(\\frac{3.8933}{1.5} = 2.5956\\).\n\n**Answer:** σ̂_1² = 2.5956"
+  },
+  {
+   "k": "m",
+   "q": "Suppose you force σ_1² = σ_2² (fixed), γ_1 = γ_2, and replace each soft label by a hard one: 1 for the most likely cluster, 0 otherwise. Which cluster does each point get, and what algorithm is the loop then?",
+   "o": [
+    "The nearest mean; the loop is k-means",
+    "The cluster with more points; the loop is EM",
+    "The farthest mean; the loop is hierarchical clustering",
+    "A random cluster; the loop is Gibbs sampling"
+   ],
+   "a": 0,
+   "why": "The nearest mean, since \\(\\exp\\left(-\\frac{d^2}{2\\sigma^2}\\right)\\) is largest for the smallest d². Then the M-step with 0/1 labels sets each μ to the centroid of its points: that is exactly k-means.",
+   "hints": [
+    "With equal γ and σ², start by writing what is left of \\(w_{ij}\\) that still depends on j.",
+    "Only \\(\\exp\\left(-\\frac{\\lVert x - \\mu^{(j)} \\rVert^2}{2\\sigma^2}\\right)\\) differs. In each option, check: does the rule pick the j that makes this largest?",
+    "The exponent is largest when the distance is smallest, which rules out 'farthest' and 'random'. Between 'nearest mean / k-means' and 'more points / EM', which matches a hard label plus centroid update?"
+   ],
+   "steps": "Drop every factor that is the same for all clusters, then see which cluster wins.\n\n1. Equal γ_j: the prior factor is the same for every j.\n2. Equal σ²: the \\((2\\pi\\sigma^2)^{-d/2}\\) factor is the same for every j.\n3. What is left: \\(\\exp\\left(-\\frac{\\lVert x - \\mu^{(j)} \\rVert^2}{2\\sigma^2}\\right)\\).\n4. This is largest for the smallest distance, so the hard label is the nearest mean.\n5. M-step with 0/1 labels: μ^(j) = centroid of its points.\n6. Assign to nearest mean, then recompute centroids: that is k-means.\n\n**Answer:** The nearest mean; the loop is k-means\n\nWhy the others are wrong:\n- 'More points / EM': cluster size plays no role once γ is equal, and soft EM does not use hard labels.\n- 'Farthest mean': the exponent is smallest there.\n- 'Random / Gibbs': the rule is deterministic, nothing is sampled."
+  },
+  {
+   "k": "insight",
+   "t": "**You found the M-step, and k-means inside EM.** The M-step is the complete-data MLE with \\(p(j \\mid i)\\) in place of 0/1 labels:\n\n$$\\hat{n}_j = \\sum_i p(j \\mid i), \\qquad \\hat{\\gamma}_j = \\frac{\\hat{n}_j}{n}$$\n$$\\hat{\\mu}^{(j)} = \\frac{\\sum_i p(j \\mid i) \\, x^{(i)}}{\\hat{n}_j}$$\n$$\\hat{\\sigma}_j^2 = \\frac{\\sum_i p(j \\mid i) \\lVert x^{(i)} - \\hat{\\mu}^{(j)} \\rVert^2}{d \\, \\hat{n}_j} \\quad \\text{(new mean)}$$\n\nCheck \\(\\sum_j \\hat{n}_j = n\\). Alternating E and M never lowers the log-likelihood but only reaches a local max. k-means = hard labels + equal fixed σ² + γ_j = 1/k."
+  },
+  {
+   "k": "m",
+   "q": "How many clusters k? You fit GMMs with k = 1, 2, 3, ... and pick the k with the highest log-likelihood l. What happens?",
+   "o": [
+    "You always pick the largest k you tried (in the limit, one tiny cluster per point)",
+    "You always pick k = 1",
+    "You find the true k",
+    "l stops changing after the true k"
+   ],
+   "a": 0,
+   "why": "More clusters can always copy the smaller model and then do at least as well, so l never drops with k. With one shrinking Gaussian per point l → ∞. You need a penalty for extra parameters.",
+   "hints": [
+    "Think about nesting. Start by asking: can a model with k + 1 clusters copy the best k-cluster model?",
+    "For each option, check whether l can ever drop when k grows.",
+    "l never drops with k, which rules out 'k = 1' and 'true k'. Between 'largest k' and 'stops changing', does l keep rising as clusters shrink onto single points?"
+   ],
+   "steps": "Log-likelihood can only go up as you add clusters, so picking max l always picks the biggest k.\n\n1. A (k + 1)-cluster model can set one γ to 0 and copy the k-cluster model.\n2. So its best l is at least as high: l never drops as k grows.\n3. Put one Gaussian on each point and shrink its σ²: the density there → ∞, so l → ∞.\n4. So 'highest l' always picks the largest k you tried.\n\n**Answer:** You always pick the largest k you tried\n\nWhy the others are wrong:\n- 'Always k = 1': k = 1 has the lowest l, not the highest.\n- 'True k': l keeps rising past the true k.\n- 'Stops changing': it keeps rising (to ∞ in the limit)."
+  },
+  {
+   "k": "n",
+   "q": "\\(\\mathrm{BIC} = l - \\frac{\\#\\text{param}}{2} \\ln n\\), larger is better. 1D data (d = 1), n = 50, own σ_j² per cluster. Count #param = \\((k-1)\\) mixing weights + \\(kd\\) means + k variances. Then compute BIC for k = 1 (l = −120) and k = 2 (l = −105).",
+   "f": [
+    {
+     "l": "#param k=1",
+     "a": 2,
+     "tol": 0
+    },
+    {
+     "l": "#param k=2",
+     "a": 5,
+     "tol": 0
+    },
+    {
+     "l": "BIC(1)",
+     "a": -123.91,
+     "tol": 0.01
+    },
+    {
+     "l": "BIC(2)",
+     "a": -114.78,
+     "tol": 0.01
+    }
+   ],
+   "why": "k = 1: 0 + 1 + 1 = 2, \\(\\mathrm{BIC} = -120 - 1 \\cdot \\ln 50 = -123.91\\). k = 2: 1 + 2 + 2 = 5, \\(\\mathrm{BIC} = -105 - 2.5 \\ln 50 = -114.78\\). BIC(2) is larger, so k = 2: the 15-point gain in l beats the 1.5·ln 50 ≈ 5.9 extra penalty.",
+   "hints": [
+    "This is BIC: count parameters first. Start with k = 1: how many mixing weights, means and variances?",
+    "#param = (k − 1) + k·1 + k. \\(\\mathrm{BIC}(1) = -120 - \\frac{2}{2} \\ln 50\\), \\(\\mathrm{BIC}(2) = -105 - \\frac{5}{2} \\ln 50\\).",
+    "ln 50 = 3.912. BIC(1) = −120 − 3.912 = −123.91, BIC(2) = −105 − 2.5 · 3.912 = −105 − 9.78 = \\ ?"
+   ],
+   "steps": "Count parameters, then subtract half of them times ln n from l.\n\n1. k = 1: (1 − 1) + 1 + 1 = 2 parameters.\n2. k = 2: (2 − 1) + 2 + 2 = 5 parameters.\n3. ln 50 = 3.9120.\n4. BIC(1) = −120 − (2/2) · 3.9120 = −120 − 3.9120 = −123.91.\n5. BIC(2) = −105 − (5/2) · 3.9120 = −105 − 9.7800 = −114.78.\n6. −114.78 > −123.91, so k = 2 is preferred.\n\n**Answer:** #param k=1 = 2, #param k=2 = 5, BIC(1) = −123.91, BIC(2) = −114.78"
+  },
+  {
+   "k": "insight",
+   "t": "**You built the whole recipe.** \\(\\mathrm{BIC} = l(D;\\theta) - \\frac{\\#\\text{param}}{2} \\ln n\\); spherical GMM with own σ_j² has \\((k-1) + kd + k\\) parameters; pick the LARGEST BIC.\n\n1. Labels known: \\(\\gamma_j = \\frac{n_j}{n}\\), \\(\\mu^{(j)}\\) = cluster mean, \\(\\sigma_j^2 = \\frac{\\sum_{i \\in j} \\lVert x^{(i)} - \\mu^{(j)} \\rVert^2}{d \\, n_j}\\).\n2. Labels unknown, E-step: \\(p(j \\mid i) \\propto \\gamma_j (2\\pi\\sigma_j^2)^{-d/2} \\exp\\left(-\\frac{\\lVert x^{(i)} - \\mu^{(j)} \\rVert^2}{2\\sigma_j^2}\\right)\\), rows sum to 1.\n3. M-step: same formulas as step 1 with \\(p(j \\mid i)\\) as fractional counts; use the new mean for σ̂_j².\n4. Hard labels + equal σ² and γ = k-means. Choose k by max BIC."
+  }
+ ],
+ "items": [
+  {
+   "k": "n",
+   "q": "Drill (complete data). Cluster j has labeled points (1,0), (3,0), (2,3) in R² (d = 2). Find μ^(j) and σ_j².",
+   "f": [
+    {
+     "l": "μ₁",
+     "a": 2.0
+    },
+    {
+     "l": "μ₂",
+     "a": 1.0
+    },
+    {
+     "l": "σ_j²",
+     "a": 1.3333
+    }
+   ],
+   "why": "\\(\\mu = \\left(\\frac{6}{3}, \\frac{3}{3}\\right) = (2, 1)\\). Squared distances: 2, 2, 4, sum 8. \\(\\sigma^2 = \\frac{8}{2 \\cdot 3} = 1.3333\\).",
+   "hints": [
+    "This is the complete-data MLE. Start with the mean: average the first coordinates, then the second.",
+    "\\(\\mu = \\left(\\frac{1+3+2}{3}, \\frac{0+0+3}{3}\\right)\\), then \\(\\sigma^2 = \\frac{\\sum_{i=1}^{3} \\lVert x^{(i)} - \\mu \\rVert^2}{2 \\cdot 3}\\), where \\(i\\) runs over the 3 points.",
+    "μ = (2, 1). Squared distances 2, 2, 4, sum 8. \\(\\sigma^2 = \\frac{8}{6} = \\ ?\\)"
+   ],
+   "steps": "Labels are known, so average for the mean and divide the squared-distance sum by d·n_j.\n\n1. μ₁ = (1 + 3 + 2)/3 = 6/3 = 2.\n2. μ₂ = (0 + 0 + 3)/3 = 3/3 = 1.\n3. (1,0): (1−2)² + (0−1)² = 1 + 1 = 2.\n4. (3,0): (3−2)² + (0−1)² = 1 + 1 = 2.\n5. (2,3): (2−2)² + (3−1)² = 0 + 4 = 4.\n6. Sum = 2 + 2 + 4 = 8.\n7. \\(\\sigma_j^2 = \\frac{8}{2 \\cdot 3} = \\frac{8}{6} = 1.3333\\).\n\n**Answer:** μ₁ = 2, μ₂ = 1, σ_j² = 1.3333"
+  },
+  {
+   "k": "n",
+   "q": "Drill (E-step, k = 2). d = 1, γ = (0.25, 0.75), μ^(1) = 0, μ^(2) = 3, σ_1² = σ_2² = 1. For x = 1, find \\(w_2/w_1\\) and \\(p(1 \\mid x)\\).",
+   "f": [
+    {
+     "l": "\\(w_2/w_1\\)",
+     "a": 0.6694
+    },
+    {
+     "l": "\\(p(1 \\mid x)\\)",
+     "a": 0.599
+    }
+   ],
+   "why": "\\(\\frac{w_2}{w_1} = \\frac{0.75}{0.25} \\exp\\left(\\frac{1}{2} - \\frac{4}{2}\\right) = 3 \\, e^{-1.5} = 0.6694\\). \\(p(1 \\mid x) = \\frac{1}{1 + 0.6694} = 0.599\\). x is closer to μ^(1), but the larger γ_2 pulls it toward cluster 2.",
+   "hints": [
+    "This is the E-step ratio. Equal σ², so start by finding the squared distances from x = 1 to each mean.",
+    "\\(\\frac{w_2}{w_1} = \\frac{0.75}{0.25} \\exp\\left(\\frac{1^2}{2} - \\frac{2^2}{2}\\right)\\), then \\(p(1 \\mid x) = \\frac{1}{1 + w_2/w_1}\\).",
+    "\\(\\frac{w_2}{w_1} = 3 \\, e^{-1.5} = 0.6694\\), \\(p(1 \\mid x) = \\frac{1}{1.6694} = \\ ?\\)"
+   ],
+   "steps": "Use the k = 2 ratio; the normalising factors cancel because σ² is equal.\n\n1. d_1² = (1 − 0)² = 1. d_2² = (1 − 3)² = 4.\n2. \\(\\frac{\\gamma_2}{\\gamma_1} = \\frac{0.75}{0.25} = 3\\).\n3. Exponent: \\(\\frac{d_1^2}{2} - \\frac{d_2^2}{2} = 0.5 - 2 = -1.5\\).\n4. \\(e^{-1.5} = 0.2231\\).\n5. \\(\\frac{w_2}{w_1} = 3 \\cdot 0.2231 = 0.6694\\).\n6. \\(p(1 \\mid x) = \\frac{1}{1 + 0.6694} = \\frac{1}{1.6694} = 0.599\\).\n\n**Answer:** \\(w_2/w_1\\) = 0.6694, \\(p(1 \\mid x)\\) = 0.599"
+  },
+  {
+   "k": "n",
+   "q": "Drill (BIC). Spherical GMM, k = 4, d = 3. Count the parameters with own σ_j² and with one shared σ². Then with own σ_j², n = 1000 and l = −500, compute BIC.",
+   "f": [
+    {
+     "l": "#param (own σ_j²)",
+     "a": 19,
+     "tol": 0
+    },
+    {
+     "l": "#param (shared σ²)",
+     "a": 16,
+     "tol": 0
+    },
+    {
+     "l": "BIC",
+     "a": -565.62,
+     "tol": 0.01
+    }
+   ],
+   "why": "Own: 3 + 12 + 4 = 19. Shared: 3 + 12 + 1 = 16. \\(\\mathrm{BIC} = -500 - \\frac{19}{2} \\ln 1000 = -565.62\\).",
+   "hints": [
+    "Count parameters by type. Start with the mixing weights: k − 1 = 3, because they sum to 1.",
+    "Own: 3 + 4·3 + 4. Shared: 3 + 4·3 + 1. \\(\\mathrm{BIC} = -500 - \\frac{19}{2} \\ln 1000\\).",
+    "ln 1000 = 6.9078, 9.5 · 6.9078 = 65.62, so BIC = −500 − 65.62 = \\ ?"
+   ],
+   "steps": "Add up mixing weights, mean entries and variances, then apply BIC with the natural log.\n\n1. Mixing weights: k − 1 = 3.\n2. Mean entries: k·d = 4 · 3 = 12.\n3. Own variances: k = 4. Total: 3 + 12 + 4 = 19.\n4. Shared variance: 1. Total: 3 + 12 + 1 = 16.\n5. ln 1000 = 6.9078.\n6. Penalty: (19/2) · 6.9078 = 9.5 · 6.9078 = 65.62.\n7. BIC = −500 − 65.62 = −565.62.\n\n**Answer:** #param (own) = 19, #param (shared) = 16, BIC = −565.62"
+  },
+  {
+   "k": "h",
+   "t": "## Traps"
+  },
+  {
+   "k": "m",
+   "q": "EM for GMMs always finds the global maximum of the likelihood.",
+   "o": [
+    "True",
+    "False"
+   ],
+   "a": 1,
+   "why": "False. EM only reaches a local max, and which one depends on the start.",
+   "hints": [
+    "Recall what EM guarantees. Start by asking: does EM depend on where it starts?",
+    "If different starts can give different final likelihoods, the statement is false.",
+    "EM is a hill-climbing method like k-means. Hill-climbing guarantees a local or a global max?"
+   ],
+   "steps": "Check the statement against what EM guarantees.\n\n1. EM never lowers the log-likelihood at any step.\n2. It stops at a point where no E or M step helps: a local max.\n3. Different starting parameters can end at different local maxima.\n4. So it does not always find the global max.\n\n**Answer:** False\n\nWhy 'True' is wrong: EM, like k-means, only reaches a local max that depends on the start."
+  },
+  {
+   "k": "m",
+   "q": "One EM iteration never lowers the log-likelihood.",
+   "o": [
+    "True",
+    "False"
+   ],
+   "a": 0,
+   "why": "True. EM is coordinate ascent, the same way k-means is.",
+   "hints": [
+    "Recall what kind of algorithm EM is. Start by naming it: coordinate ascent.",
+    "Ask whether the E-step or the M-step can ever make the objective worse.",
+    "Each step maximises over one block with the other fixed, so the objective can only stay or rise. True or false?"
+   ],
+   "steps": "Check the monotonicity guarantee of EM.\n\n1. EM is coordinate ascent on a lower bound of the log-likelihood.\n2. The E-step makes the bound tight at the current parameters.\n3. The M-step maximises the bound over the parameters.\n4. So the log-likelihood never goes down, like the k-means cost never goes up.\n\n**Answer:** True\n\nWhy 'False' is wrong: no EM iteration can lower l; only the final answer may be a local max."
+  },
+  {
+   "k": "m",
+   "q": "With equal γ_j, a point equidistant from both means always gets \\(p(1 \\mid i) = 0.5\\).",
+   "o": [
+    "True",
+    "False"
+   ],
+   "a": 1,
+   "why": "False. That holds only if σ_1² = σ_2². Otherwise the \\((\\sigma^2)^{-d/2}\\) factor and the exponent differ.",
+   "hints": [
+    "Equal distance and equal γ do not cancel everything. Start by listing which factors of \\(w_{ij}\\) are still left.",
+    "\\(\\frac{w_{i2}}{w_{i1}} = \\left(\\frac{\\sigma_1^2}{\\sigma_2^2}\\right)^{d/2} \\exp\\left(\\frac{d^2}{2\\sigma_1^2} - \\frac{d^2}{2\\sigma_2^2}\\right)\\). Is this always 1?",
+    "It is 1 only when σ_1² = σ_2². The statement says 'always'. True or false?"
+   ],
+   "steps": "Write the k = 2 ratio with equal γ and equal distance d.\n\n1. The γ factor cancels.\n2. Left: \\(\\frac{w_{i2}}{w_{i1}} = \\left(\\frac{\\sigma_1^2}{\\sigma_2^2}\\right)^{d/2} \\exp\\left(\\frac{d^2}{2\\sigma_1^2} - \\frac{d^2}{2\\sigma_2^2}\\right)\\).\n3. This equals 1 only if σ_1² = σ_2².\n4. Example from the puzzle: σ² = 1 vs 4 gave P(B | x) = 0.936, not 0.5.\n\n**Answer:** False\n\nWhy 'True' is wrong: different σ² change both the prefactor and the exponent."
+  },
+  {
+   "k": "m",
+   "q": "In R^d, σ̂_j² is the weighted squared-distance sum divided by n̂_j.",
+   "o": [
+    "True",
+    "False"
+   ],
+   "a": 1,
+   "why": "False. You divide by d·n̂_j.",
+   "hints": [
+    "Recall the M-step variance formula. Start by asking what a spherical Gaussian's σ² measures: one coordinate or all d.",
+    "\\(\\hat{\\sigma}_j^2 = \\frac{\\sum_i p(j \\mid i) \\lVert x^{(i)} - \\hat{\\mu}^{(j)} \\rVert^2}{? \\cdot \\hat{n}_j}\\). What goes in the blank?",
+    "Each squared norm adds d coordinate terms, so the denominator needs a factor d. Is 'divide by n̂_j' then true or false?"
+   ],
+   "steps": "Compare the statement with the M-step formula.\n\n1. \\(\\hat{\\sigma}_j^2 = \\frac{\\sum_i p(j \\mid i) \\lVert x^{(i)} - \\hat{\\mu}^{(j)} \\rVert^2}{d \\, \\hat{n}_j}\\).\n2. Each \\(\\lVert \\cdot \\rVert^2\\) is a sum of d squared coordinate deviations.\n3. σ² is the variance of one coordinate, so you divide by d too.\n4. Dividing by n̂_j alone gives d·σ².\n\n**Answer:** False\n\nWhy 'True' is wrong: it forgets the factor d, and is only right when d = 1."
+  },
+  {
+   "k": "m",
+   "q": "k-means is GMM-EM with hard assignments, fixed equal σ², and γ_j = 1/k.",
+   "o": [
+    "True",
+    "False"
+   ],
+   "a": 0,
+   "why": "True. Then \\(\\operatorname{argmax}_h p(h \\mid i)\\) is the nearest mean.",
+   "hints": [
+    "Recall how k-means sits inside EM. Start by checking what each listed condition removes from \\(p(h \\mid i)\\).",
+    "Hard labels: argmax of \\(p(h \\mid i)\\). Equal σ² and γ_j = 1/k: only \\(\\exp\\left(-\\frac{\\lVert x - \\mu^{(h)} \\rVert^2}{2\\sigma^2}\\right)\\) is left.",
+    "The argmax of that exponent is the nearest mean, and the M-step gives centroids. True or false?"
+   ],
+   "steps": "Apply each condition to the E-step and M-step.\n\n1. γ_j = 1/k: the prior is the same for all clusters.\n2. Fixed equal σ²: the prefactor is the same for all clusters.\n3. Left: \\(\\exp\\left(-\\frac{\\lVert x - \\mu^{(h)} \\rVert^2}{2\\sigma^2}\\right)\\), largest at the nearest mean.\n4. Hard label = nearest mean. M-step with 0/1 labels = centroid.\n5. That is exactly the k-means loop.\n\n**Answer:** True\n\nWhy 'False' is wrong: with these three conditions every EM step matches a k-means step."
+  },
+  {
+   "k": "m",
+   "q": "Adding a cluster always raises the BIC.",
+   "o": [
+    "True",
+    "False"
+   ],
+   "a": 1,
+   "why": "False. l goes up, but the penalty \\(\\frac{\\#\\text{param}}{2} \\log n\\) grows too.",
+   "hints": [
+    "BIC has two parts. Start by asking what happens to each part when you add a cluster.",
+    "\\(\\mathrm{BIC} = l - \\frac{\\#\\text{param}}{2} \\ln n\\). l goes up; #param also goes up. Can the penalty grow more than l?",
+    "In the Your-turn problem, k = 3 had higher l but lower BIC. So is 'always raises' true or false?"
+   ],
+   "steps": "Look at both terms of BIC.\n\n1. Adding a cluster never lowers l.\n2. It adds 1 mixing weight, d mean entries and 1 variance, so the penalty grows by \\(\\frac{d+2}{2} \\ln n\\).\n3. If the gain in l is smaller than that, BIC goes down.\n4. Example: n = 200, l from −310 to −300 gave BIC from −328.54 to −329.14.\n\n**Answer:** False\n\nWhy 'True' is wrong: that is the property of l, not BIC; the penalty exists to stop it."
+  },
+  {
+   "k": "h",
+   "t": "## Your turn\n\nPoints in R²: x1 = (0,0), x2 = (2,2), x3 = (4,0). k = 2.\nStart: γ = (0.5, 0.5), μ^(1) = (0,0), μ^(2) = (4,0), σ_1² = 2, σ_2² = 4.\n\n(a) E-step: find \\(p(1 \\mid i)\\) and \\(p(2 \\mid i)\\) for all three points. (Hint: x2 is equidistant from both means.)\n\n(b) M-step: find n̂_j, γ̂_j, μ̂^(j), σ̂_j² for j = 1, 2. Round to 4 decimals.\n\n(c) Do one k-means step from the same means instead (ties go to the smaller index). Give the new means.\n\n(d) n = 200 points. l = −310 for k = 2 and −300 for k = 3 (own σ_j² per cluster). Which k does BIC pick?"
+  },
+  {
+   "k": "n",
+   "q": "(a) Step 1. For each point, compute \\(\\frac{w_{i2}}{w_{i1}} = \\left(\\frac{\\sigma_1^2}{\\sigma_2^2}\\right)^{d/2} \\exp\\left(\\frac{d_1^2}{2\\sigma_1^2} - \\frac{d_2^2}{2\\sigma_2^2}\\right)\\).",
+   "f": [
+    {
+     "l": "x1",
+     "a": 0.0677,
+     "tol": 0.002
+    },
+    {
+     "l": "x2",
+     "a": 1.3591,
+     "tol": 0.002
+    },
+    {
+     "l": "x3",
+     "a": 27.2991,
+     "tol": 0.002
+    }
+   ],
+   "why": "d_1² = 0, 8, 16 and d_2² = 16, 8, 0. Ratio = \\(0.5 \\exp\\left(\\frac{d_1^2}{4} - \\frac{d_2^2}{8}\\right)\\): \\(0.5 \\, e^{-2} = 0.0677\\), \\(0.5 \\, e^{1} = 1.3591\\), \\(0.5 \\, e^{4} = 27.299\\).",
+   "hints": [
+    "This is the E-step ratio with unequal σ². Start by finding d_1² and d_2² for each point.",
+    "\\(\\left(\\frac{2}{4}\\right)^{2/2} = 0.5\\), so ratio \\(= 0.5 \\exp\\left(\\frac{d_1^2}{4} - \\frac{d_2^2}{8}\\right)\\). Plug in d_1² = 0, 8, 16 and d_2² = 16, 8, 0.",
+    "Exponents: −2, 1, 4. Ratios: \\(0.5 \\, e^{-2} = 0.0677\\), \\(0.5 \\, e^{1} = 1.3591\\), \\(0.5 \\, e^{4} = \\ ?\\)"
+   ],
+   "steps": "Use the k = 2 ratio; γ is equal so it cancels, but σ² differs so the prefactor stays.\n\n1. Squared distances to μ^(1) = (0,0): x1: 0, x2: 4 + 4 = 8, x3: 16.\n2. Squared distances to μ^(2) = (4,0): x1: 16, x2: 4 + 4 = 8, x3: 0.\n3. Prefactor: \\(\\left(\\frac{\\sigma_1^2}{\\sigma_2^2}\\right)^{d/2} = \\left(\\frac{2}{4}\\right)^1 = 0.5\\).\n4. Exponent: \\(\\frac{d_1^2}{2 \\cdot 2} - \\frac{d_2^2}{2 \\cdot 4} = \\frac{d_1^2}{4} - \\frac{d_2^2}{8}\\).\n5. x1: 0 − 2 = −2. \\(0.5 \\, e^{-2} = 0.5 \\cdot 0.1353 = 0.0677\\).\n6. x2: 2 − 1 = 1. \\(0.5 \\, e^{1} = 0.5 \\cdot 2.7183 = 1.3591\\).\n7. x3: 4 − 0 = 4. \\(0.5 \\, e^{4} = 0.5 \\cdot 54.598 = 27.2991\\).\n\n**Answer:** x1 = 0.0677, x2 = 1.3591, x3 = 27.2991"
+  },
+  {
+   "k": "n",
+   "q": "(a) Step 2. Give \\(p(1 \\mid i)\\) and \\(p(2 \\mid i)\\) for each point.",
+   "f": [
+    {
+     "l": "\\(p(1 \\mid 1)\\)",
+     "a": 0.9366
+    },
+    {
+     "l": "\\(p(2 \\mid 1)\\)",
+     "a": 0.0634
+    },
+    {
+     "l": "\\(p(1 \\mid 2)\\)",
+     "a": 0.4239
+    },
+    {
+     "l": "\\(p(2 \\mid 2)\\)",
+     "a": 0.5761
+    },
+    {
+     "l": "\\(p(1 \\mid 3)\\)",
+     "a": 0.0353
+    },
+    {
+     "l": "\\(p(2 \\mid 3)\\)",
+     "a": 0.9647
+    }
+   ],
+   "why": "\\(p(1 \\mid i)\\) = 0.9366, 0.4239, 0.0353; \\(p(2 \\mid i)\\) = 0.0634, 0.5761, 0.9647. x2 is equidistant but leans to cluster 2: the wider Gaussian has more density far from its mean.",
+   "hints": [
+    "Turn each ratio from step 1 into a probability. Start with \\(p(1 \\mid i) = \\frac{1}{1 + w_{i2}/w_{i1}}\\).",
+    "\\(p(1 \\mid 1) = \\frac{1}{1 + 0.0677}\\), \\(p(1 \\mid 2) = \\frac{1}{1 + 1.3591}\\), \\(p(1 \\mid 3) = \\frac{1}{1 + 27.2991}\\); each \\(p(2 \\mid i) = 1 - p(1 \\mid i)\\).",
+    "\\(p(1 \\mid i)\\) = 0.9366, 0.4239, 0.0353, so \\(p(2 \\mid 3) = 1 - 0.0353 = \\ ?\\)"
+   ],
+   "steps": "Divide Bayes' rule by w_{i1}, and use that each row sums to 1.\n\n1. \\(p(1 \\mid 1) = \\frac{1}{1.0677} = 0.9366\\).\n2. \\(p(2 \\mid 1) = 1 - 0.9366 = 0.0634\\).\n3. \\(p(1 \\mid 2) = \\frac{1}{2.3591} = 0.4239\\).\n4. \\(p(2 \\mid 2) = 1 - 0.4239 = 0.5761\\).\n5. \\(p(1 \\mid 3) = \\frac{1}{28.2991} = 0.0353\\).\n6. \\(p(2 \\mid 3) = 1 - 0.0353 = 0.9647\\).\n\nx2 leans to cluster 2 because the wider Gaussian has more density far from its mean.\n\n**Answer:** \\(p(1 \\mid 1)\\) = 0.9366, \\(p(2 \\mid 1)\\) = 0.0634, \\(p(1 \\mid 2)\\) = 0.4239, \\(p(2 \\mid 2)\\) = 0.5761, \\(p(1 \\mid 3)\\) = 0.0353, \\(p(2 \\mid 3)\\) = 0.9647"
+  },
+  {
+   "k": "n",
+   "q": "(b) Step 1. Find n̂_1, n̂_2, γ̂_1, γ̂_2.",
+   "f": [
+    {
+     "l": "n̂_1",
+     "a": 1.3958
+    },
+    {
+     "l": "n̂_2",
+     "a": 1.6042
+    },
+    {
+     "l": "γ̂_1",
+     "a": 0.4653
+    },
+    {
+     "l": "γ̂_2",
+     "a": 0.5347
+    }
+   ],
+   "why": "\\(\\hat{n}_1 = 0.9366 + 0.4239 + 0.0353 = 1.3958\\), n̂_2 = 1.6042 (they sum to 3). γ̂ = (0.4653, 0.5347).",
+   "hints": [
+    "Effective counts are column sums. Start by adding the three \\(p(1 \\mid i)\\) values.",
+    "\\(\\hat{n}_1 = 0.9366 + 0.4239 + 0.0353\\), \\(\\hat{n}_2 = 0.0634 + 0.5761 + 0.9647\\), \\(\\hat{\\gamma}_j = \\frac{\\hat{n}_j}{3}\\).",
+    "n̂_1 = 1.3958, n̂_2 = 1.6042, γ̂_1 = 0.4653, γ̂_2 = \\(\\frac{1.6042}{3}\\) = ?"
+   ],
+   "steps": "Sum each column of the \\(p(j \\mid i)\\) table, then divide by n = 3.\n\n1. \\(\\hat{n}_1 = 0.9366 + 0.4239 + 0.0353 = 1.3958\\).\n2. \\(\\hat{n}_2 = 0.0634 + 0.5761 + 0.9647 = 1.6042\\).\n3. Check: 1.3958 + 1.6042 = 3 = n.\n4. \\(\\hat{\\gamma}_1 = \\frac{1.3958}{3} = 0.4653\\).\n5. \\(\\hat{\\gamma}_2 = \\frac{1.6042}{3} = 0.5347\\).\n\n**Answer:** n̂_1 = 1.3958, n̂_2 = 1.6042, γ̂_1 = 0.4653, γ̂_2 = 0.5347"
+  },
+  {
+   "k": "n",
+   "q": "(b) Step 2. Find μ̂^(1) and μ̂^(2).",
+   "f": [
+    {
+     "l": "μ̂^(1) x",
+     "a": 0.7086
+    },
+    {
+     "l": "μ̂^(1) y",
+     "a": 0.6074
+    },
+    {
+     "l": "μ̂^(2) x",
+     "a": 3.1237
+    },
+    {
+     "l": "μ̂^(2) y",
+     "a": 0.7183
+    }
+   ],
+   "why": "\\(\\sum_i p(1 \\mid i) \\, x^{(i)} = (0.9891, 0.8478)\\), so μ̂^(1) = (0.7086, 0.6074). \\(\\sum_i p(2 \\mid i) \\, x^{(i)} = (5.0109, 1.1522)\\), so μ̂^(2) = (3.1237, 0.7183).",
+   "hints": [
+    "This is a weighted mean, one coordinate at a time. Start with cluster 1, x-coordinate: weight each point's x by \\(p(1 \\mid i)\\).",
+    "\\(\\hat{\\mu}^{(1)} = \\frac{0.9366 \\cdot (0,0) + 0.4239 \\cdot (2,2) + 0.0353 \\cdot (4,0)}{1.3958}\\), \\(\\hat{\\mu}^{(2)} = \\frac{0.0634 \\cdot (0,0) + 0.5761 \\cdot (2,2) + 0.9647 \\cdot (4,0)}{1.6042}\\).",
+    "Weighted sums (0.9891, 0.8478) and (5.0109, 1.1522). So μ̂^(1) = (0.7086, 0.6074), μ̂^(2) x = 3.1237, μ̂^(2) y = \\(\\frac{1.1522}{1.6042}\\) = ?"
+   ],
+   "steps": "Weight each point by \\(p(j \\mid i)\\), sum, divide by n̂_j.\n\n1. Cluster 1, x: 0.9366·0 + 0.4239·2 + 0.0353·4 = 0 + 0.8478 + 0.1413 = 0.9891.\n2. Cluster 1, y: 0.9366·0 + 0.4239·2 + 0.0353·0 = 0.8478.\n3. μ̂^(1) = (0.9891/1.3958, 0.8478/1.3958) = (0.7086, 0.6074).\n4. Cluster 2, x: 0.0634·0 + 0.5761·2 + 0.9647·4 = 0 + 1.1522 + 3.8587 = 5.0109.\n5. Cluster 2, y: 0.0634·0 + 0.5761·2 + 0.9647·0 = 1.1522.\n6. μ̂^(2) = (5.0109/1.6042, 1.1522/1.6042) = (3.1237, 0.7183).\n\n**Answer:** μ̂^(1) = (0.7086, 0.6074), μ̂^(2) = (3.1237, 0.7183)"
+  },
+  {
+   "k": "n",
+   "q": "(b) Step 3. Find σ̂_1² and σ̂_2² (use the new means).",
+   "f": [
+    {
+     "l": "σ̂_1²",
+     "a": 0.9817
+    },
+    {
+     "l": "σ̂_2²",
+     "a": 1.1107
+    }
+   ],
+   "why": "Cluster 1 terms 0.8158, 1.529, 0.3958, sum 2.7407, \\(\\hat{\\sigma}_1^2 = \\frac{2.7407}{2 \\cdot 1.3958} = 0.9817\\). Cluster 2 terms 0.6511, 1.6739, 1.2385, sum 3.5635, σ̂_2² = 1.1107.",
+   "hints": [
+    "This is the weighted variance with the NEW means. Start with cluster 1: find \\(\\lVert x^{(i)} - \\hat{\\mu}^{(1)} \\rVert^2\\) for each point.",
+    "\\(\\hat{\\sigma}_1^2 = \\frac{0.9366 \\lVert x_1 - \\hat{\\mu}^{(1)} \\rVert^2 + 0.4239 \\lVert x_2 - \\hat{\\mu}^{(1)} \\rVert^2 + 0.0353 \\lVert x_3 - \\hat{\\mu}^{(1)} \\rVert^2}{2 \\cdot 1.3958}\\), same for cluster 2 with \\(p(2 \\mid i)\\) and 1.6042.",
+    "Sums 2.7407 and 3.5635. \\(\\hat{\\sigma}_1^2 = \\frac{2.7407}{2.7917} = 0.9817\\), \\(\\hat{\\sigma}_2^2 = \\frac{3.5635}{3.2083} = \\ ?\\)"
+   ],
+   "steps": "Weight each squared distance to the new mean by \\(p(j \\mid i)\\), sum, divide by d·n̂_j with d = 2.\n\n1. Cluster 1, μ̂ = (0.7086, 0.6074). Squared distances: x1: 0.8710, x2: 3.6071, x3: 11.2021.\n2. Weighted: 0.9366·0.8710 = 0.8158, 0.4239·3.6071 = 1.5290, 0.0353·11.2021 = 0.3958.\n3. Sum: 0.8158 + 1.5290 + 0.3958 = 2.7407.\n4. \\(\\hat{\\sigma}_1^2 = \\frac{2.7407}{2 \\cdot 1.3958} = \\frac{2.7407}{2.7917} = 0.9817\\).\n5. Cluster 2, μ̂ = (3.1237, 0.7183). Squared distances: x1: 10.2733, x2: 2.9055, x3: 1.2839.\n6. Weighted: 0.0634·10.2733 = 0.6511, 0.5761·2.9055 = 1.6739, 0.9647·1.2839 = 1.2385.\n7. Sum: 0.6511 + 1.6739 + 1.2385 = 3.5635.\n8. \\(\\hat{\\sigma}_2^2 = \\frac{3.5635}{2 \\cdot 1.6042} = \\frac{3.5635}{3.2083} = 1.1107\\).\n\n**Answer:** σ̂_1² = 0.9817, σ̂_2² = 1.1107"
+  },
+  {
+   "k": "n",
+   "q": "(c) One k-means step from μ^(1) = (0,0), μ^(2) = (4,0). Give the new means.",
+   "f": [
+    {
+     "l": "μ^(1) x",
+     "a": 1.0
+    },
+    {
+     "l": "μ^(1) y",
+     "a": 1.0
+    },
+    {
+     "l": "μ^(2) x",
+     "a": 4.0
+    },
+    {
+     "l": "μ^(2) y",
+     "a": 0.0
+    }
+   ],
+   "why": "x1 → 1, x3 → 2, x2 ties (8 vs 8) and goes to cluster 1. μ^(1) = mean of (0,0), (2,2) = (1.0, 1.0), μ^(2) = (4.0, 0.0). The hard step sends x2 to cluster 1, while soft EM leaned it to cluster 2.",
+   "hints": [
+    "k-means is assign, then average. Start by computing each point's squared distance to (0,0) and to (4,0).",
+    "x1: 0 vs 16, x2: 8 vs 8, x3: 16 vs 0. Ties go to cluster 1. Then μ^(j) = mean of its points.",
+    "Cluster 1 = {(0,0), (2,2)}, cluster 2 = {(4,0)}. μ^(1) = (1, 1), μ^(2) = ?"
+   ],
+   "steps": "Assign each point to its nearest mean, then replace each mean by the centroid of its points.\n\n1. x1 = (0,0): 0 to μ^(1), 16 to μ^(2). Goes to 1.\n2. x2 = (2,2): 8 to μ^(1), 8 to μ^(2). Tie, goes to 1 (smaller index).\n3. x3 = (4,0): 16 to μ^(1), 0 to μ^(2). Goes to 2.\n4. μ^(1) = mean of (0,0), (2,2) = (2/2, 2/2) = (1.0, 1.0).\n5. μ^(2) = (4,0) alone = (4.0, 0.0).\n\nSoft EM leaned x2 to cluster 2; the hard step sends it to cluster 1.\n\n**Answer:** μ^(1) = (1.0, 1.0), μ^(2) = (4.0, 0.0)"
+  },
+  {
+   "k": "n",
+   "q": "(d) Step 1. Count parameters for k = 2 and k = 3 (d = 2, own σ_j²), then compute BIC for each (n = 200).",
+   "f": [
+    {
+     "l": "#param k=2",
+     "a": 7,
+     "tol": 0
+    },
+    {
+     "l": "#param k=3",
+     "a": 11,
+     "tol": 0
+    },
+    {
+     "l": "BIC(2)",
+     "a": -328.54,
+     "tol": 0.01
+    },
+    {
+     "l": "BIC(3)",
+     "a": -329.14,
+     "tol": 0.01
+    }
+   ],
+   "why": "k = 2: 1 + 4 + 2 = 7, \\(\\mathrm{BIC} = -310 - 3.5 \\ln 200 = -328.54\\). k = 3: 2 + 6 + 3 = 11, \\(\\mathrm{BIC} = -300 - 5.5 \\ln 200 = -329.14\\).",
+   "hints": [
+    "This is BIC. Start by counting parameters: (k − 1) mixing weights + k·d means + k variances, with d = 2.",
+    "k = 2: 1 + 4 + 2. k = 3: 2 + 6 + 3. \\(\\mathrm{BIC}(2) = -310 - \\frac{7}{2} \\ln 200\\), \\(\\mathrm{BIC}(3) = -300 - \\frac{11}{2} \\ln 200\\).",
+    "ln 200 = 5.2983. BIC(2) = −310 − 18.54 = −328.54, BIC(3) = −300 − 29.14 = ?"
+   ],
+   "steps": "Count parameters, then subtract half of them times ln n from l.\n\n1. k = 2: (2 − 1) + 2·2 + 2 = 1 + 4 + 2 = 7.\n2. k = 3: (3 − 1) + 3·2 + 3 = 2 + 6 + 3 = 11.\n3. ln 200 = 5.2983.\n4. Penalty k = 2: 3.5 · 5.2983 = 18.54. BIC(2) = −310 − 18.54 = −328.54.\n5. Penalty k = 3: 5.5 · 5.2983 = 29.14. BIC(3) = −300 − 29.14 = −329.14.\n\n**Answer:** #param k=2 = 7, #param k=3 = 11, BIC(2) = −328.54, BIC(3) = −329.14"
+  },
+  {
+   "k": "m",
+   "q": "(d) Step 2. Which k does BIC pick?",
+   "o": [
+    "k = 2",
+    "k = 3"
+   ],
+   "a": 0,
+   "why": "BIC(2) = -328.54 > BIC(3) = -329.14, so k = 2. The 10-point gain in l does not pay for 4 extra parameters at ln 200 ≈ 5.3.",
+   "hints": [
+    "BIC is 'larger is better'. Start by putting the two BIC values from step 1 side by side.",
+    "Compare BIC(2) = −328.54 with BIC(3) = −329.14.",
+    "−328.54 is closer to 0 than −329.14. Which k has it?"
+   ],
+   "steps": "Pick the k with the larger BIC.\n\n1. BIC(2) = −328.54, BIC(3) = −329.14.\n2. −328.54 > −329.14.\n3. The 10-point gain in l is smaller than the extra penalty 2 · 5.2983 = 10.60 for 4 more parameters.\n\n**Answer:** k = 2\n\nWhy 'k = 3' is wrong: its higher l does not cover the larger parameter penalty."
+  }
+ ]
+}

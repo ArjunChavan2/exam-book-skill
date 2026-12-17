@@ -1,0 +1,643 @@
+{
+ "discover": [
+  {
+   "k": "n",
+   "q": "A model says three independent events have probabilities 0.5, 0.2 and 0.1. What is the probability that all three happen?",
+   "f": [
+    {
+     "l": "P(all three)",
+     "a": 0.01
+    }
+   ],
+   "why": "\\(0.5 \\cdot 0.2 \\cdot 0.1 = 0.01\\). With 1000 points this product would underflow to 0 on a computer, which is why we will want logs.",
+   "hints": [
+    "The three events are independent. For independent events, the chance that all of them happen is the product of their chances. Start by writing the three probabilities with a times sign between them.",
+    "\\(P(\\text{all three}) = 0.5 \\cdot 0.2 \\cdot 0.1\\)",
+    "\\(0.5 \\cdot 0.2 = 0.1\\), so the answer is \\(0.1 \\cdot 0.1 = \\ ?\\)"
+   ],
+   "steps": "Use the product rule for independent events, because the three events are independent.\n\n1. Independent means \\(P(A, B, C) = P(A) \\cdot P(B) \\cdot P(C)\\).\n2. Plug in: \\(0.5 \\cdot 0.2 \\cdot 0.1\\).\n3. First pair: \\(0.5 \\cdot 0.2 = 0.1\\).\n4. Times the last one: \\(0.1 \\cdot 0.1 = 0.01\\).\n\n**Answer:** 0.0100"
+  },
+  {
+   "k": "n",
+   "q": "Now use a calculator: \\(\\ln 0.5 + \\ln 0.2 + \\ln 0.1\\) = ?",
+   "f": [
+    {
+     "l": "sum of logs",
+     "a": -4.60517
+    }
+   ],
+   "why": "\\(-0.6931 - 1.6094 - 2.3026 = -4.6052\\).",
+   "hints": [
+    "Take the natural log (the ln key, not log10) of each number on its own, then add. Start with ln 0.5.",
+    "Write it as \\(\\ln 0.5 + \\ln 0.2 + \\ln 0.1\\). All three logs are negative, because each number is below 1.",
+    "\\(-0.6931 + (-1.6094) + (-2.3026) = \\ ?\\)"
+   ],
+   "steps": "Find each natural log, then add them.\n\n1. \\(\\ln 0.5 = -0.6931\\).\n2. \\(\\ln 0.2 = -1.6094\\).\n3. \\(\\ln 0.1 = -2.3026\\).\n4. Add the first two: \\(-0.6931 - 1.6094 = -2.3025\\).\n5. Add the third: \\(-2.3025 - 2.3026 = -4.6052\\).\n\n**Answer:** −4.61 (more precisely −4.6052)"
+  },
+  {
+   "k": "m",
+   "q": "ln 0.01 = −4.6052. Compare with your last answer. What do you notice?",
+   "o": [
+    "\\(\\ln(abc) = \\ln a + \\ln b + \\ln c\\)",
+    "\\(\\ln(abc) = \\ln a \\cdot \\ln b \\cdot \\ln c\\)",
+    "\\(\\ln(abc) = 3 \\ln(a+b+c)\\)",
+    "They are unrelated"
+   ],
+   "a": 0,
+   "why": "\\(\\ln(0.5 \\cdot 0.2 \\cdot 0.1) = \\ln 0.01 = -4.6052 = \\ln 0.5 + \\ln 0.2 + \\ln 0.1\\). The log of a product is the sum of the logs.",
+   "hints": [
+    "Put the two numbers side by side: ln of the product (ln 0.01) and the sum of logs from the last step. Then test each option with a = 0.5, b = 0.2, c = 0.1.",
+    "For each option, compute its right-hand side with a = 0.5, b = 0.2, c = 0.1 and see which one gives −4.6052.",
+    "'Unrelated' is out: the two numbers are identical. \\(3 \\ln(0.8) = -0.669\\), so that option is out. That leaves the sum of logs or the product of logs. The product is \\((-0.6931)(-1.6094)(-2.3026)\\). Which one gives −4.6052?"
+   ],
+   "steps": "Test each option with a = 0.5, b = 0.2, c = 0.1. The left side is \\(\\ln(0.01) = -4.6052\\).\n\n1. Option 1: \\(\\ln 0.5 + \\ln 0.2 + \\ln 0.1 = -0.6931 - 1.6094 - 2.3026 = -4.6052\\). It matches.\n2. Option 2: \\((-0.6931) \\cdot (-1.6094) \\cdot (-2.3026) = -2.5687\\). No match.\n3. Option 3: \\(a + b + c = 0.8\\), and \\(3 \\ln 0.8 = 3 \\cdot (-0.2231) = -0.6694\\). No match.\n4. Option 4: the two numbers are exactly equal, so they are related.\n\n**Answer:** \\(\\ln(abc) = \\ln a + \\ln b + \\ln c\\). The log of a product is the sum of the logs.\n\nWhy the others are wrong:\n- Product of logs: gives −2.5687, not −4.6052.\n- \\(3 \\ln(a+b+c)\\): gives −0.6694; there is no rule for the log of a sum.\n- Unrelated: the numbers match to 4 decimals."
+  },
+  {
+   "k": "m",
+   "q": "ln 32 ≈ 3.4657 and ln 2 ≈ 0.6931. Since 32 = 2⁵, which is true?",
+   "o": [
+    "\\(\\ln(2^5) = 5 \\cdot \\ln 2\\)",
+    "\\(\\ln(2^5) = (\\ln 2)^5\\)",
+    "\\(\\ln(2^5) = \\ln 5 \\cdot \\ln 2\\)",
+    "\\(\\ln(2^5) = \\ln 2 + 5\\)"
+   ],
+   "a": 0,
+   "why": "\\(3.4657 / 0.6931 = 5\\), so \\(\\ln(2^5) = 5 \\ln 2\\). A power comes down as a factor: 2⁵ is five 2s multiplied, so its log is five ln 2s added.",
+   "hints": [
+    "Test each option with the numbers given. Start by dividing ln 32 by ln 2 to see how many ln 2s fit in ln 32.",
+    "Compute \\(3.4657 / 0.6931\\). Then compute each option's right side: \\(5 \\cdot 0.6931\\), \\(0.6931^5\\), \\(\\ln 5 \\cdot 0.6931\\), \\(0.6931 + 5\\). Which equals 3.4657?",
+    "\\(0.6931^5 \\approx 0.16\\) and \\(0.6931 + 5 = 5.69\\), both far from 3.4657. That leaves \\(5 \\ln 2\\) or \\(\\ln 5 \\cdot \\ln 2\\). Compute \\(5 \\cdot 0.6931 = \\ ?\\) and \\(1.6094 \\cdot 0.6931 = \\ ?\\)."
+   ],
+   "steps": "Check which option gives ln 32 = 3.4657.\n\n1. \\(3.4657 / 0.6931 = 5\\), so ln 32 is five copies of ln 2.\n2. Option 1: \\(5 \\cdot 0.6931 = 3.4657\\). It matches.\n3. Option 2: \\(0.6931^5 = 0.1600\\). No match.\n4. Option 3: \\(\\ln 5 \\cdot \\ln 2 = 1.6094 \\cdot 0.6931 = 1.1156\\). No match.\n5. Option 4: \\(0.6931 + 5 = 5.6931\\). No match.\n\n**Answer:** \\(\\ln(2^5) = 5 \\cdot \\ln 2\\). A power comes down as a factor.\n\nWhy the others are wrong:\n- \\((\\ln 2)^5\\) = 0.16: the power does not stay on the log.\n- \\(\\ln 5 \\cdot \\ln 2\\) = 1.12: the exponent 5 is a plain factor, not ln 5.\n- \\(\\ln 2 + 5\\) = 5.69: the power multiplies, it does not add."
+  },
+  {
+   "k": "insight",
+   "t": "**Log rules.** \\(\\ln(ab) = \\ln a + \\ln b\\), \\(\\ln(a/b) = \\ln a - \\ln b\\), \\(\\ln(a^b) = b \\ln a\\), ln 1 = 0, \\(e^{\\ln x} = x\\), \\(e^a e^b = e^{a+b}\\).\n\nSo the log of a likelihood product is a sum: $$\\ln \\prod_i p(x^{(i)}) = \\sum_i \\ln p(x^{(i)})$$. ln is strictly increasing, so it moves the value but not the argmax (lessons 05, 06, 07)."
+  },
+  {
+   "k": "n",
+   "q": "How many fair yes/no questions pin down one of 8 equally likely outcomes? That is, 2 to what power is 8? Check it on a calculator by computing ln 8 / ln 2.",
+   "f": [
+    {
+     "l": "\\(\\ln 8 / \\ln 2\\)",
+     "a": 3.0
+    }
+   ],
+   "why": "\\(\\ln 8 / \\ln 2 = 2.0794 / 0.6931 = 3 = \\log_2 8\\). Dividing by ln 2 turns a natural log into a base-2 log.",
+   "hints": [
+    "Each fair yes/no question cuts the outcomes in half. Ask how many halvings take 8 down to 1, that is, 2 to what power is 8. On a calculator, a base-2 log is ln divided by ln 2. Start by finding ln 8.",
+    "\\(\\log_2 8 = \\frac{\\ln 8}{\\ln 2}\\). Also note \\(8 = 2 \\cdot 2 \\cdot 2\\).",
+    "\\(\\frac{2.0794}{0.6931} = \\ ?\\)"
+   ],
+   "steps": "Use change of base: \\(\\log_2 x = \\ln x / \\ln 2\\).\n\n1. \\(\\ln 8 = 2.0794\\).\n2. \\(\\ln 2 = 0.6931\\).\n3. Divide: \\(2.0794 / 0.6931 = 3\\).\n4. Check: \\(2^3 = 8\\). So 3 yes/no questions pin down one of 8 outcomes.\n\n**Answer:** 3.00"
+  },
+  {
+   "k": "insight",
+   "t": "**Change of base.** \\(\\log_2 x = \\ln x / \\ln 2\\). Entropy in decision trees (lesson 02) uses log2 (bits, \\(H(1/2) = 1\\)). AdaBoost α, MLE, EM, VAE ELBO and BIC use ln (lessons 03, 05, 06, 07, 08). Convention: \\(0 \\cdot \\log 0 = 0\\), so a pure node has entropy 0."
+  },
+  {
+   "k": "n",
+   "q": "Find the slope of ln x numerically: compute \\((\\ln 2.001 - \\ln 2)/0.001\\) and \\((\\ln 4.001 - \\ln 4)/0.001\\).",
+   "f": [
+    {
+     "l": "slope at x = 2",
+     "a": 0.499875,
+     "tol": 0.002
+    },
+    {
+     "l": "slope at x = 4",
+     "a": 0.249969,
+     "tol": 0.002
+    }
+   ],
+   "why": "About 0.49988 ≈ 1/2 and 0.24997 ≈ 1/4.",
+   "hints": [
+    "Slope is rise over run. The run here is 0.001. Start by computing ln 2.001 and ln 2 with all the calculator digits.",
+    "Slope at 2: \\(\\frac{\\ln 2.001 - \\ln 2}{0.001}\\). Slope at 4: \\(\\frac{\\ln 4.001 - \\ln 4}{0.001}\\).",
+    "\\(\\ln 2.001 - \\ln 2 = 0.00049988\\) and \\(\\ln 4.001 - \\ln 4 = 0.00024997\\). Now divide each by 0.001: \\(= \\ ?\\)"
+   ],
+   "steps": "Compute rise over run, keeping many digits because the rise is tiny.\n\n1. \\(\\ln 2.001 = 0.6936471\\) and \\(\\ln 2 = 0.6931472\\).\n2. Rise: \\(0.6936471 - 0.6931472 = 0.00049988\\).\n3. Slope at 2: \\(0.00049988 / 0.001 = 0.49988\\).\n4. \\(\\ln 4.001 = 1.3865443\\) and \\(\\ln 4 = 1.3862944\\).\n5. Rise: \\(1.3865443 - 1.3862944 = 0.00024997\\).\n6. Slope at 4: \\(0.00024997 / 0.001 = 0.24997\\).\n\n**Answer:** slope at 2 = 0.50, slope at 4 = 0.25"
+  },
+  {
+   "k": "m",
+   "q": "Slope ≈ 1/2 at x = 2 and ≈ 1/4 at x = 4. What is \\(\\frac{d}{dx} \\ln x\\)?",
+   "o": [
+    "1/x",
+    "ln x",
+    "x",
+    "\\(1/x^2\\)"
+   ],
+   "a": 0,
+   "why": "At x = 2 the slope is 1/2, at x = 4 it is 1/4: \\(\\frac{d}{dx} \\ln x = 1/x\\).",
+   "hints": [
+    "Look for a rule that gives 1/2 at x = 2 and 1/4 at x = 4. Start by plugging x = 2 into each option.",
+    "Check each option at x = 2 (it must give 0.5) and at x = 4 (it must give 0.25).",
+    "x gives 2 and 4, and ln x gives 0.69 and 1.39: both grow, but the slope shrinks. That leaves 1/x or \\(1/x^2\\). At x = 2, which one gives 0.5?"
+   ],
+   "steps": "Test each option against the two measured slopes.\n\n1. Option 1/x: at x = 2 it gives 1/2 = 0.5; at x = 4 it gives 1/4 = 0.25. Both match.\n2. Option ln x: ln 2 = 0.693 and ln 4 = 1.386. No match.\n3. Option x: gives 2 and 4. No match.\n4. Option \\(1/x^2\\): gives 1/4 = 0.25 and 1/16 = 0.0625. No match.\n\n**Answer:** \\(\\frac{d}{dx} \\ln x = 1/x\\).\n\nWhy the others are wrong:\n- ln x: that is the function itself, not its slope.\n- x: it grows, but the slope shrinks as x grows.\n- \\(1/x^2\\): too small by a factor of x (0.25 instead of 0.5 at x = 2)."
+  },
+  {
+   "k": "n",
+   "q": "\\(f(\\theta) = 3 \\ln \\theta + 2 \\ln(1 - \\theta)\\) on 0 < θ < 1. By the chain rule, \\(\\frac{d}{d\\theta} \\ln(1 - \\theta) = \\frac{1}{1 - \\theta} \\cdot (-1)\\). So \\(f'(\\theta) = \\frac{3}{\\theta} - \\frac{2}{1 - \\theta}\\). At which θ is f′(θ) = 0?",
+   "f": [
+    {
+     "l": "θ",
+     "a": 0.6
+    }
+   ],
+   "why": "\\(3(1 - \\theta) = 2\\theta\\), so θ = 3/5 = 0.6. Check: \\(3/0.6 - 2/0.4 = 5 - 5 = 0\\). \\(f'' = -3/\\theta^2 - 2/(1-\\theta)^2 < 0\\), so it is a max.",
+   "hints": [
+    "f′(θ) is already given. Set it equal to 0, then move one fraction to the other side.",
+    "\\(\\frac{3}{\\theta} = \\frac{2}{1 - \\theta}\\). Cross-multiply: \\(3(1 - \\theta) = 2\\theta\\).",
+    "\\(3 - 3\\theta = 2\\theta\\), so \\(3 = 5\\theta\\) and θ = 3/5 = ?"
+   ],
+   "steps": "Set the derivative to zero and solve for θ.\n\n1. \\(f'(\\theta) = \\frac{3}{\\theta} - \\frac{2}{1 - \\theta} = 0\\).\n2. Move the second term: \\(\\frac{3}{\\theta} = \\frac{2}{1 - \\theta}\\).\n3. Cross-multiply: \\(3(1 - \\theta) = 2\\theta\\).\n4. Expand: \\(3 - 3\\theta = 2\\theta\\).\n5. Add 3θ to both sides: \\(3 = 5\\theta\\).\n6. Divide by 5: θ = 0.6.\n7. Check: \\(3/0.6 - 2/0.4 = 5 - 5 = 0\\).\n8. \\(f''(\\theta) = -\\frac{3}{\\theta^2} - \\frac{2}{(1-\\theta)^2} < 0\\), so it is a max.\n\n**Answer:** θ = 0.60"
+  },
+  {
+   "k": "insight",
+   "t": "**Derivatives.** \\(\\frac{d \\ln \\theta}{d\\theta} = 1/\\theta\\). Chain rule: \\(\\frac{d f(g(\\theta))}{d\\theta} = f'(g(\\theta)) \\cdot g'(\\theta)\\), so \\(\\frac{d \\ln(1-\\theta)}{d\\theta} = -1/(1-\\theta)\\) and \\(\\frac{d \\frac{1}{2}(y-\\hat{y})^2}{d\\hat{y}} = -(y-\\hat{y})\\).\n\n**Optimise.** Set f′ = 0 and solve; f″ < 0 means max. Key pattern: \\(a \\ln \\theta + b \\ln(1-\\theta)\\) peaks at **\\(\\theta = a/(a+b)\\)** (lessons 03, 05). \\(\\operatorname{argmax}_\\theta f\\) = the θ that wins, max f = the value it reaches."
+  },
+  {
+   "k": "n",
+   "q": "Two bags. Pick bag A with prob 0.4 or bag B with prob 0.6. A ball from A is red with prob 0.5, from B with prob 0.25. What is P(red)?",
+   "f": [
+    {
+     "l": "P(red)",
+     "a": 0.35
+    }
+   ],
+   "why": "\\(0.4 \\cdot 0.5 + 0.6 \\cdot 0.25 = 0.2 + 0.15 = 0.35\\).",
+   "hints": [
+    "Red can happen two ways: through bag A or through bag B. This is marginalising (summing out the bag). Start with the chance of picking A and then getting red: P(A) times \\(P(\\text{red} \\mid A)\\).",
+    "\\(P(\\text{red}) = 0.4 \\cdot 0.5 + 0.6 \\cdot 0.25\\)",
+    "\\(= 0.2 + 0.15 = \\ ?\\)"
+   ],
+   "steps": "Sum out the bag: \\(P(\\text{red}) = \\sum_{\\text{bag}} P(\\text{bag}) P(\\text{red} \\mid \\text{bag})\\).\n\n1. Way 1, bag A: \\(P(A) P(\\text{red} \\mid A) = 0.4 \\cdot 0.5 = 0.2\\).\n2. Way 2, bag B: \\(P(B) P(\\text{red} \\mid B) = 0.6 \\cdot 0.25 = 0.15\\).\n3. Add the two ways: \\(0.2 + 0.15 = 0.35\\).\n\n**Answer:** 0.35"
+  },
+  {
+   "k": "n",
+   "q": "You drew a red ball. What is \\(P(A \\mid \\text{red})\\)?",
+   "f": [
+    {
+     "l": "\\(P(A \\mid \\text{red})\\)",
+     "a": 0.571429
+    }
+   ],
+   "why": "\\(P(A, \\text{red}) = 0.4 \\cdot 0.5 = 0.2\\). \\(P(A \\mid \\text{red}) = 0.2/0.35 = 4/7 \\approx 0.5714\\). Red raised our belief in A from 0.4, so bag and colour are not independent.",
+   "hints": [
+    "This is conditional probability: joint divided by marginal. Start with the joint \\(P(A, \\text{red}) = P(A) \\cdot P(\\text{red} \\mid A)\\). You found P(red) in the last step.",
+    "\\(P(A \\mid \\text{red}) = \\frac{0.4 \\cdot 0.5}{0.35}\\)",
+    "\\(= \\frac{0.2}{0.35} = \\ ?\\)"
+   ],
+   "steps": "Use \\(P(A \\mid \\text{red}) = P(A, \\text{red}) / P(\\text{red})\\) (this is Bayes' rule).\n\n1. Joint: \\(P(A, \\text{red}) = 0.4 \\cdot 0.5 = 0.2\\).\n2. Marginal from the last step: \\(P(\\text{red}) = 0.35\\).\n3. Divide: \\(0.2 / 0.35 = 4/7 = 0.5714\\).\n4. It went up from the prior 0.4, so red is evidence for bag A.\n\n**Answer:** 0.57 (exactly 4/7)"
+  },
+  {
+   "k": "insight",
+   "t": "**Probability rules.** Product rule \\(P(a, b) = P(a) P(b \\mid a)\\). Conditional \\(P(a \\mid b) = P(a, b)/P(b)\\). Marginalise (sum out): \\(P(b) = \\sum_a P(a) P(b \\mid a)\\). Bayes: $$P(a \\mid b) = \\frac{P(a) P(b \\mid a)}{\\sum_{a'} P(a') P(b \\mid a')}$$ Independent: \\(P(a, b) = P(a)P(b)\\), i.e. \\(P(a \\mid b) = P(a)\\).\n\nThis is the EM E-step \\(p(j \\mid i)\\) (06), the VAE posterior \\(p(z \\mid x)\\) (07) and Bayes-net inference (08)."
+  },
+  {
+   "k": "n",
+   "q": "X is 1 or 4 with prob ½ each. Compute \\(\\mathbb{E}[\\ln X] = \\frac{1}{2} \\ln 1 + \\frac{1}{2} \\ln 4\\).",
+   "f": [
+    {
+     "l": "\\(\\mathbb{E}[\\ln X]\\)",
+     "a": 0.693147
+    }
+   ],
+   "why": "\\(\\frac{1}{2} \\cdot 0 + \\frac{1}{2} \\cdot 1.3863 = 0.6931\\).",
+   "hints": [
+    "Expectation is a probability-weighted average. Find ln 1 and ln 4 first, then weight each by ½.",
+    "\\(\\mathbb{E}[\\ln X] = \\frac{1}{2} \\cdot \\ln 1 + \\frac{1}{2} \\cdot \\ln 4\\), and ln 1 = 0.",
+    "\\(= 0 + \\frac{1}{2} \\cdot 1.3863 = \\ ?\\)"
+   ],
+   "steps": "Use \\(\\mathbb{E}[f(X)] = \\sum_x p(x) f(x)\\) with f = ln.\n\n1. \\(\\ln 1 = 0\\).\n2. \\(\\ln 4 = 1.3863\\).\n3. Weight each by ½: \\(\\frac{1}{2} \\cdot 0 = 0\\) and \\(\\frac{1}{2} \\cdot 1.3863 = 0.6931\\).\n4. Add: \\(0 + 0.6931 = 0.6931\\). (This is ln 2, since \\(\\frac12 \\ln 4 = \\ln 4^{1/2} = \\ln 2\\).)\n\n**Answer:** 0.69"
+  },
+  {
+   "k": "m",
+   "q": "\\(\\mathbb{E}[X] = 2.5\\) and \\(\\ln \\mathbb{E}[X] = \\ln 2.5 = 0.9163\\). Compare with \\(\\mathbb{E}[\\ln X] = 0.6931\\). Which holds?",
+   "o": [
+    "\\(\\mathbb{E}[\\ln X] \\le \\ln \\mathbb{E}[X]\\)",
+    "\\(\\mathbb{E}[\\ln X] = \\ln \\mathbb{E}[X]\\)",
+    "\\(\\mathbb{E}[\\ln X] \\ge \\ln \\mathbb{E}[X]\\)",
+    "No pattern"
+   ],
+   "a": 0,
+   "why": "0.6931 < 0.9163. ln bends down (concave), so the average of logs is below the log of the average. Equality only if X is constant.",
+   "hints": [
+    "Compare the two numbers you have: \\(\\mathbb{E}[\\ln X] = 0.6931\\) and \\(\\ln \\mathbb{E}[X] = 0.9163\\). Which one is bigger?",
+    "Check each option against 0.6931 vs 0.9163: is the left side less than, equal to, or greater than the right side?",
+    "0.6931 is not 0.9163, so 'equal' is out. One of the two comparisons must hold, so 'No pattern' is out. That leaves ≤ or ≥. Is 0.6931 below or above 0.9163?"
+   ],
+   "steps": "Compare the two numbers directly.\n\n1. \\(\\mathbb{E}[\\ln X] = 0.6931\\).\n2. \\(\\ln \\mathbb{E}[X] = \\ln 2.5 = 0.9163\\).\n3. \\(0.6931 < 0.9163\\), so \\(\\mathbb{E}[\\ln X] \\le \\ln \\mathbb{E}[X]\\).\n4. Reason: ln bends down (concave), so the average of the logs sits below the log of the average. This is Jensen's inequality.\n\n**Answer:** \\(\\mathbb{E}[\\ln X] \\le \\ln \\mathbb{E}[X]\\).\n\nWhy the others are wrong:\n- Equal: 0.6931 and 0.9163 differ. Equality needs X to be constant.\n- ≥: the inequality points the other way for a concave function.\n- No pattern: Jensen says ≤ holds for every X."
+  },
+  {
+   "k": "insight",
+   "t": "**Expectation.** \\(\\mathbb{E}[f(X)] = \\sum_x p(x) f(x)\\), a probability-weighted average (VAE reconstruction \\(\\sum_{z} q(z \\mid x) \\log p(x \\mid z)\\) in 07, where \\(z\\) runs over latent values; Bellman \\(\\sum_{s'} \\Pr(s' \\mid s, a)\\, V(s')\\) in 09, where \\(s'\\) runs over next states; weighted means in 06).\n\n**Jensen.** ln is concave, so **\\(\\mathbb{E}[\\ln X] \\le \\ln \\mathbb{E}[X]\\)**. With \\(X = p(z)/q(z)\\) under q: \\(-\\mathrm{KL}(q \\,\\lVert\\, p) = \\mathbb{E}_q[\\ln(p/q)] \\le \\ln \\sum_z p(z) = \\ln 1 = 0\\), so KL ≥ 0 and \\(\\text{ELBO} \\le \\ln p(x)\\) (07)."
+  },
+  {
+   "k": "n",
+   "q": "x̄ = (1, 2), z̄ = (3, −1). Find \\(\\bar{x} \\cdot \\bar{z}\\), \\(\\lVert \\bar{x} - \\bar{z} \\rVert^2\\), and the mean of the two points.",
+   "f": [
+    {
+     "l": "\\(\\bar{x} \\cdot \\bar{z}\\)",
+     "a": 1
+    },
+    {
+     "l": "\\(\\lVert \\bar{x} - \\bar{z} \\rVert^2\\)",
+     "a": 13
+    },
+    {
+     "l": "mean, 1st coord",
+     "a": 2
+    },
+    {
+     "l": "mean, 2nd coord",
+     "a": 0.5
+    }
+   ],
+   "why": "\\(\\bar{x} \\cdot \\bar{z} = 3 - 2 = 1\\). \\(\\lVert \\bar{x} - \\bar{z} \\rVert^2 = (-2)^2 + 3^2 = 13\\) (also \\(= \\bar{x} \\cdot \\bar{x} - 2\\bar{x} \\cdot \\bar{z} + \\bar{z} \\cdot \\bar{z} = 5 - 2 + 10\\)). Mean \\(= \\left(\\frac{1+3}{2}, \\frac{2-1}{2}\\right) = (2, 0.5)\\).",
+   "hints": [
+    "Work coordinate by coordinate. Dot product: multiply matching entries and add. Squared distance: subtract matching entries, square, add. Mean: average each coordinate. Start with \\(1 \\cdot 3\\).",
+    "Dot: \\(1 \\cdot 3 + 2 \\cdot (-1)\\). Squared distance: \\((1 - 3)^2 + (2 - (-1))^2\\). Mean: \\(\\left(\\frac{1 + 3}{2}, \\frac{2 + (-1)}{2}\\right)\\).",
+    "Dot: \\(3 - 2 = \\ ?\\). Distance: \\(4 + 9 = \\ ?\\). Mean: \\(\\left(\\frac{4}{2}, \\frac{1}{2}\\right) = \\ ?\\)"
+   ],
+   "steps": "Do each quantity one coordinate at a time.\n\n1. Dot, 1st coords: \\(1 \\cdot 3 = 3\\).\n2. Dot, 2nd coords: \\(2 \\cdot (-1) = -2\\).\n3. Dot total: \\(3 + (-2) = 1\\).\n4. Difference \\(\\bar{x} - \\bar{z} = (1 - 3, 2 - (-1)) = (-2, 3)\\).\n5. Square each: \\((-2)^2 = 4\\) and \\(3^2 = 9\\).\n6. Squared distance: \\(4 + 9 = 13\\). Check: \\(\\lVert \\bar{x} \\rVert^2 - 2 \\bar{x} \\cdot \\bar{z} + \\lVert \\bar{z} \\rVert^2 = 5 - 2 + 10 = 13\\).\n7. Mean, 1st coord: \\((1 + 3)/2 = 2\\).\n8. Mean, 2nd coord: \\((2 + (-1))/2 = 0.5\\).\n\n**Answer:** dot = 1, squared distance = 13, mean = (2, 0.50)"
+  },
+  {
+   "k": "insight",
+   "t": "**Vectors.** \\(\\bar{x} \\cdot \\bar{z} = \\sum_j x_j z_j\\) (kernels, perceptron \\(\\operatorname{sign}(\\bar{\\theta} \\cdot \\bar{x})\\), lesson 01). \\(\\lVert \\bar{x} \\rVert^2 = \\bar{x} \\cdot \\bar{x}\\). **\\(\\lVert \\bar{x} - \\bar{z} \\rVert^2 = \\sum_j (x_j - z_j)^2\\)**, no square root needed to compare (k-means 04, Gaussians 06). Mean of n points = coordinate-wise average; it minimises the sum of squared distances (04, 05, 06)."
+  },
+  {
+   "k": "n",
+   "q": "γ = 0.5. Add the first five terms of \\(1 + \\gamma + \\gamma^2 + \\gamma^3 + \\gamma^4\\).",
+   "f": [
+    {
+     "l": "partial sum",
+     "a": 1.9375
+    }
+   ],
+   "why": "1.9375. Each new term closes half the remaining gap to 2.",
+   "hints": [
+    "Write each power of 0.5 as a number, then add them. Start with \\(\\gamma^0 = 1\\) and \\(\\gamma^1 = 0.5\\).",
+    "\\(1 + 0.5 + 0.5^2 + 0.5^3 + 0.5^4 = 1 + 0.5 + 0.25 + 0.125 + 0.0625\\)",
+    "\\(1 + 0.5 + 0.25 + 0.125 = 1.875\\), so the sum is \\(1.875 + 0.0625 = \\ ?\\)"
+   ],
+   "steps": "Write out each term and add.\n\n1. \\(\\gamma^0 = 1\\), \\(\\gamma^1 = 0.5\\), \\(\\gamma^2 = 0.25\\), \\(\\gamma^3 = 0.125\\), \\(\\gamma^4 = 0.0625\\).\n2. \\(1 + 0.5 = 1.5\\).\n3. \\(1.5 + 0.25 = 1.75\\).\n4. \\(1.75 + 0.125 = 1.875\\).\n5. \\(1.875 + 0.0625 = 1.9375\\).\n6. Each new term closes half the remaining gap to 2.\n\n**Answer:** 1.9375 (1.94 to 2 decimals)"
+  },
+  {
+   "k": "m",
+   "q": "As you keep adding terms the sum approaches \\(2 = 1/(1 - 0.5)\\). What is \\(\\sum_{t=0}^{\\infty} \\gamma^t\\) for 0 < γ < 1?",
+   "o": [
+    "\\(1/(1 - \\gamma)\\)",
+    "\\(\\gamma/(1 - \\gamma)\\)",
+    "1/γ",
+    "1 − γ"
+   ],
+   "a": 0,
+   "why": "\\(S = 1 + \\gamma S\\), so \\(S = 1/(1 - \\gamma)\\). At γ = 0.5 that is 2.",
+   "hints": [
+    "Test each option at γ = 0.5. The right one must give 2.",
+    "Plug γ = 0.5 into \\(1/(1 - \\gamma)\\), \\(\\gamma/(1 - \\gamma)\\), 1/γ and 1 − γ. Keep only the ones that give 2.",
+    "\\(\\gamma/(1 - \\gamma) = 1\\) and \\(1 - \\gamma = 0.5\\), so both are out. That leaves \\(1/(1 - \\gamma)\\) and 1/γ, which both give 2 at γ = 0.5. Try γ = 0.9: the sum 1 + 0.9 + 0.81 + … is already above 2.7 after three terms. Which option is above 2.7 at γ = 0.9?"
+   ],
+   "steps": "Find the sum S with a self-loop trick, then check the options.\n\n1. \\(S = 1 + \\gamma + \\gamma^2 + \\dots\\)\n2. Pull out γ from every term after the first: \\(S = 1 + \\gamma(1 + \\gamma + \\dots) = 1 + \\gamma S\\).\n3. Move γS to the left: \\(S - \\gamma S = 1\\), so \\(S(1 - \\gamma) = 1\\).\n4. Divide: \\(S = 1/(1 - \\gamma)\\).\n5. Check at γ = 0.5: \\(1/0.5 = 2\\).\n\n**Answer:** \\(1/(1 - \\gamma)\\).\n\nWhy the others are wrong:\n- \\(\\gamma/(1 - \\gamma)\\): gives 1 at γ = 0.5; that is the sum starting at t = 1.\n- 1/γ: gives 2 at γ = 0.5 by luck, but 1.11 at γ = 0.9, while the sum is 10.\n- 1 − γ: gives 0.5, less than the first term alone."
+  },
+  {
+   "k": "insight",
+   "t": "**Geometric series.** \\(\\sum_{t \\ge 0} c \\gamma^t = c/(1-\\gamma)\\); a reward c from step m on is worth **\\(c \\gamma^m/(1-\\gamma)\\)** (09). Same trick solves V = a + bV: \\(V = a/(1-b)\\).\n\n**Recipe you now own:** 1) Product of probabilities → take ln → sum. 2) Differentiate (1/θ, chain rule), set to 0. 3) Bayes = joint / sum of joints. 4) Expectation = weighted average; Jensen gives KL ≥ 0. 5) Squared distances, means, and γ-sums by hand."
+  }
+ ],
+ "items": [
+  {
+   "k": "n",
+   "q": "Drill (lesson 02): a node has 1 Yes and 3 No. \\(H = -\\frac{1}{4}\\log_2 \\frac{1}{4} - \\frac{3}{4}\\log_2 \\frac{3}{4}\\). Value in bits?",
+   "f": [
+    {
+     "l": "H",
+     "a": 0.811278
+    }
+   ],
+   "why": "\\(0.25 \\cdot 2 + 0.75 \\cdot 0.4150 = 0.8113\\) bits.",
+   "hints": [
+    "This is entropy in bits. Do one term at a time and turn each log2 into ln with \\(\\log_2 x = \\ln x / \\ln 2\\). Start with \\(\\log_2 \\frac{1}{4}\\).",
+    "\\(H = -0.25 \\cdot \\frac{\\ln 0.25}{\\ln 2} - 0.75 \\cdot \\frac{\\ln 0.75}{\\ln 2}\\)",
+    "\\(\\log_2 0.25 = -2\\) and \\(\\log_2 0.75 = -0.4150\\). So \\(H = 0.25 \\cdot 2 + 0.75 \\cdot 0.4150 = 0.5 + 0.3113 = \\ ?\\)"
+   ],
+   "steps": "Use the entropy formula with log base 2, one term at a time.\n\n1. \\(\\log_2 0.25 = \\ln 0.25 / \\ln 2 = -1.3863 / 0.6931 = -2\\).\n2. First term: \\(-0.25 \\cdot (-2) = 0.5\\).\n3. \\(\\log_2 0.75 = \\ln 0.75 / \\ln 2 = -0.2877 / 0.6931 = -0.4150\\).\n4. Second term: \\(-0.75 \\cdot (-0.4150) = 0.3113\\).\n5. Add: \\(0.5 + 0.3113 = 0.8113\\).\n\n**Answer:** 0.81 bits"
+  },
+  {
+   "k": "n",
+   "q": "Drill (lesson 03): ε = 0.1. Find \\(\\alpha = \\frac{1}{2} \\ln\\frac{1 - \\varepsilon}{\\varepsilon}\\) and \\(e^\\alpha\\).",
+   "f": [
+    {
+     "l": "α",
+     "a": 1.098612
+    },
+    {
+     "l": "\\(e^\\alpha\\)",
+     "a": 3
+    }
+   ],
+   "why": "\\(\\alpha = \\frac{1}{2} \\ln 9 = \\ln 3 = 1.0986\\), so \\(e^\\alpha = 3\\).",
+   "hints": [
+    "Find the ratio \\((1 - \\varepsilon)/\\varepsilon\\) first, then take ln and halve it. For \\(e^\\alpha\\) use \\(e^{\\ln x} = x\\).",
+    "\\(\\alpha = \\frac{1}{2} \\ln \\frac{1 - 0.1}{0.1} = \\frac{1}{2} \\ln 9\\) and \\(e^\\alpha = e^{\\frac{1}{2} \\ln 9}\\).",
+    "\\(\\frac{1}{2} \\ln 9 = \\ln 9^{1/2} = \\ln 3\\). So α = ln 3 = ? and \\(e^\\alpha = e^{\\ln 3} = \\ ?\\)"
+   ],
+   "steps": "Plug ε into the AdaBoost formula, then use the log rules.\n\n1. Ratio: \\((1 - 0.1)/0.1 = 0.9/0.1 = 9\\).\n2. \\(\\ln 9 = 2.1972\\).\n3. Halve: \\(\\alpha = 2.1972 / 2 = 1.0986\\).\n4. Same thing with log rules: \\(\\frac{1}{2} \\ln 9 = \\ln \\sqrt{9} = \\ln 3 = 1.0986\\).\n5. \\(e^\\alpha = e^{\\ln 3} = 3\\).\n\n**Answer:** α = 1.10, \\(e^\\alpha\\) = 3.00"
+  },
+  {
+   "k": "n",
+   "q": "Drill (lesson 05): maximise \\(l(\\theta) = 4 \\ln \\theta + 6 \\ln(1 - \\theta)\\). θ = ?",
+   "f": [
+    {
+     "l": "θ",
+     "a": 0.4
+    }
+   ],
+   "why": "\\(4(1 - \\theta) = 6\\theta\\) gives θ = 4/10 = 0.4.",
+   "hints": [
+    "Differentiate l(θ) term by term (\\(\\frac{d}{d\\theta} \\ln \\theta = 1/\\theta\\); chain rule on ln(1 − θ)), then set the derivative to 0.",
+    "\\(l'(\\theta) = \\frac{4}{\\theta} - \\frac{6}{1 - \\theta} = 0\\), so \\(4(1 - \\theta) = 6\\theta\\).",
+    "\\(4 - 4\\theta = 6\\theta\\) gives \\(4 = 10\\theta\\), so θ = ?"
+   ],
+   "steps": "Set the derivative to zero and solve.\n\n1. \\(\\frac{d}{d\\theta} 4 \\ln \\theta = \\frac{4}{\\theta}\\).\n2. \\(\\frac{d}{d\\theta} 6 \\ln(1 - \\theta) = 6 \\cdot \\frac{1}{1 - \\theta} \\cdot (-1) = -\\frac{6}{1 - \\theta}\\).\n3. \\(l'(\\theta) = \\frac{4}{\\theta} - \\frac{6}{1 - \\theta} = 0\\).\n4. Cross-multiply: \\(4(1 - \\theta) = 6\\theta\\).\n5. Expand: \\(4 - 4\\theta = 6\\theta\\).\n6. Add 4θ: \\(4 = 10\\theta\\).\n7. Divide: θ = 0.4. This matches the pattern \\(a/(a + b) = 4/(4 + 6)\\).\n8. \\(l''(\\theta) = -\\frac{4}{\\theta^2} - \\frac{6}{(1-\\theta)^2} < 0\\), so it is a max.\n\n**Answer:** θ = 0.40"
+  },
+  {
+   "k": "n",
+   "q": "Drill (lessons 06, 08): P(B=1) = 0.3, \\(P(C=1 \\mid B=1) = 0.9\\), \\(P(C=1 \\mid B=0) = 0.2\\). Find P(C=1) and \\(P(B=1 \\mid C=1)\\).",
+   "f": [
+    {
+     "l": "P(C=1)",
+     "a": 0.41
+    },
+    {
+     "l": "\\(P(B=1 \\mid C=1)\\)",
+     "a": 0.658537
+    }
+   ],
+   "why": "\\(P(C=1) = 0.27 + 0.14 = 0.41\\). \\(P(B=1 \\mid C=1) = 0.27/0.41 = 0.6585\\).",
+   "hints": [
+    "Two parts. First sum out B: C = 1 can happen with B = 1 or with B = 0. Then use Bayes for B = 1 given C = 1. Start with \\(P(B=1) \\cdot P(C=1 \\mid B=1)\\), and note P(B=0) = 1 − 0.3.",
+    "\\(P(C=1) = 0.3 \\cdot 0.9 + 0.7 \\cdot 0.2\\). Then \\(P(B=1 \\mid C=1) = \\frac{0.3 \\cdot 0.9}{P(C=1)}\\).",
+    "\\(P(C=1) = 0.27 + 0.14 = \\ ?\\). Then \\(P(B=1 \\mid C=1) = 0.27 / 0.41 = \\ ?\\)"
+   ],
+   "steps": "Marginalise over B, then apply Bayes' rule.\n\n1. \\(P(B=0) = 1 - 0.3 = 0.7\\).\n2. Joint with B = 1: \\(P(B=1) P(C=1 \\mid B=1) = 0.3 \\cdot 0.9 = 0.27\\).\n3. Joint with B = 0: \\(P(B=0) P(C=1 \\mid B=0) = 0.7 \\cdot 0.2 = 0.14\\).\n4. Sum out B: \\(P(C=1) = 0.27 + 0.14 = 0.41\\).\n5. Bayes: \\(P(B=1 \\mid C=1) = 0.27 / 0.41 = 0.6585\\).\n\n**Answer:** P(C=1) = 0.41, \\(P(B=1 \\mid C=1)\\) = 0.66"
+  },
+  {
+   "k": "n",
+   "q": "Drill (lesson 07): q = (0.5, 0.25, 0.25), p = (0.25, 0.25, 0.5). \\(\\mathrm{KL}(q \\,\\lVert\\, p) = \\sum_{i=1}^{3} q_i \\ln(q_i/p_i)\\), where \\(i\\) loops over the 3 outcomes = ?",
+   "f": [
+    {
+     "l": "KL",
+     "a": 0.173287
+    }
+   ],
+   "why": "\\(0.3466 + 0 - 0.1733 = 0.1733 = \\frac{1}{4} \\ln 2 \\ge 0\\).",
+   "hints": [
+    "Build the sum one outcome at a time: \\(i\\) runs over the 3 outcomes, and term \\(i\\) is \\(q_i \\ln(q_i/p_i)\\). Start with the ratio \\(q_i/p_i\\) for each \\(i\\).",
+    "\\(\\mathrm{KL} = 0.5 \\ln\\frac{0.5}{0.25} + 0.25 \\ln\\frac{0.25}{0.25} + 0.25 \\ln\\frac{0.25}{0.5}\\)",
+    "\\(= 0.5 \\cdot 0.6931 + 0.25 \\cdot 0 + 0.25 \\cdot (-0.6931) = 0.3466 + 0 - 0.1733 = \\ ?\\)"
+   ],
+   "steps": "Use \\(\\mathrm{KL}(q \\,\\lVert\\, p) = \\sum_{i=1}^{3} q_i \\ln(q_i/p_i)\\): one term per outcome \\(i\\), pairing the \\(i\\)-th entries of \\(q\\) and \\(p\\).\n\n1. Ratios q/p: 0.5/0.25 = 2, 0.25/0.25 = 1, 0.25/0.5 = 0.5.\n2. Logs: ln 2 = 0.6931, ln 1 = 0, ln 0.5 = −0.6931.\n3. Term 1: \\(0.5 \\cdot 0.6931 = 0.3466\\).\n4. Term 2: \\(0.25 \\cdot 0 = 0\\).\n5. Term 3: \\(0.25 \\cdot (-0.6931) = -0.1733\\).\n6. Add: \\(0.3466 + 0 - 0.1733 = 0.1733\\). It is ≥ 0, as KL must be.\n\n**Answer:** 0.173"
+  },
+  {
+   "k": "n",
+   "q": "Drill (lessons 05, 06): Gaussian density $$\\mathcal{N}(x \\mid \\mu, \\sigma^2) = (2\\pi\\sigma^2)^{-1/2} \\exp\\left(-\\frac{(x - \\mu)^2}{2\\sigma^2}\\right)$$ Evaluate at x = 2, μ = 0, σ² = 4.",
+   "f": [
+    {
+     "l": "\\(\\mathcal{N}(2 \\mid 0, 4)\\)",
+     "a": 0.120985
+    }
+   ],
+   "why": "\\(e^{-0.5}/\\sqrt{8\\pi} = 0.6065/5.0133 = 0.1210\\).",
+   "hints": [
+    "Plug the numbers into the formula piece by piece. Start with the exponent: \\((x - \\mu)^2 / (2\\sigma^2)\\).",
+    "\\(\\mathcal{N}(2 \\mid 0, 4) = (2\\pi \\cdot 4)^{-1/2} \\exp\\left(-\\frac{(2 - 0)^2}{2 \\cdot 4}\\right) = \\frac{1}{\\sqrt{8\\pi}} e^{-4/8}\\)",
+    "\\(e^{-0.5} = 0.6065\\) and \\(\\sqrt{8\\pi} = 5.0133\\), so the density is \\(\\frac{0.6065}{5.0133} = \\ ?\\)"
+   ],
+   "steps": "Evaluate the 1D Gaussian density in pieces.\n\n1. \\((x - \\mu)^2 = (2 - 0)^2 = 4\\).\n2. \\(2\\sigma^2 = 2 \\cdot 4 = 8\\).\n3. Exponent: \\(-4/8 = -0.5\\), and \\(e^{-0.5} = 0.6065\\).\n4. \\(2\\pi\\sigma^2 = 8\\pi = 25.1327\\).\n5. \\((25.1327)^{-1/2} = 1/\\sqrt{25.1327} = 1/5.0133\\).\n6. Divide: \\(0.6065 / 5.0133 = 0.1210\\).\n\n**Answer:** 0.12"
+  },
+  {
+   "k": "n",
+   "q": "Drill (lessons 01, 04): x̄ = (2, −1), z̄ = (4, 3). Find \\(\\bar{x} \\cdot \\bar{z}\\), \\(\\lVert \\bar{x} - \\bar{z} \\rVert^2\\), and the mean of the two points.",
+   "f": [
+    {
+     "l": "\\(\\bar{x} \\cdot \\bar{z}\\)",
+     "a": 5
+    },
+    {
+     "l": "\\(\\lVert \\bar{x} - \\bar{z} \\rVert^2\\)",
+     "a": 20
+    },
+    {
+     "l": "mean, 1st coord",
+     "a": 3
+    },
+    {
+     "l": "mean, 2nd coord",
+     "a": 1
+    }
+   ],
+   "why": "\\(\\bar{x} \\cdot \\bar{z} = 8 - 3 = 5\\). \\(\\lVert \\bar{x} - \\bar{z} \\rVert^2 = 4 + 16 = 20\\). Mean = (3, 1).",
+   "hints": [
+    "Work coordinate by coordinate. Dot product: multiply matching entries and add. Squared distance: subtract matching entries, square, add. Mean: average each coordinate. Start with \\(2 \\cdot 4\\).",
+    "Dot: \\(2 \\cdot 4 + (-1) \\cdot 3\\). Squared distance: \\((2 - 4)^2 + (-1 - 3)^2\\). Mean: \\(\\left(\\frac{2 + 4}{2}, \\frac{-1 + 3}{2}\\right)\\).",
+    "Dot: \\(8 - 3 = \\ ?\\). Distance: \\(4 + 16 = \\ ?\\). Mean: \\(\\left(\\frac{6}{2}, \\frac{2}{2}\\right) = \\ ?\\)"
+   ],
+   "steps": "Do each quantity one coordinate at a time.\n\n1. Dot, 1st coords: \\(2 \\cdot 4 = 8\\).\n2. Dot, 2nd coords: \\((-1) \\cdot 3 = -3\\).\n3. Dot total: \\(8 + (-3) = 5\\).\n4. Difference \\(\\bar{x} - \\bar{z} = (2 - 4, -1 - 3) = (-2, -4)\\).\n5. Square each: \\((-2)^2 = 4\\) and \\((-4)^2 = 16\\).\n6. Squared distance: \\(4 + 16 = 20\\). Check: \\(5 - 2 \\cdot 5 + 25 = 20\\).\n7. Mean, 1st coord: \\((2 + 4)/2 = 3\\).\n8. Mean, 2nd coord: \\((-1 + 3)/2 = 1\\).\n\n**Answer:** dot = 5, squared distance = 20, mean = (3, 1)"
+  },
+  {
+   "k": "n",
+   "q": "Drill (lesson 09): γ = 0.9, reward 2 at every step t ≥ 3, 0 before. Discounted return?",
+   "f": [
+    {
+     "l": "return",
+     "a": 14.58,
+     "tol": 0.01
+    }
+   ],
+   "why": "\\(2 \\cdot 0.729/0.1 = 14.58\\).",
+   "hints": [
+    "Rewards start at step 3 and never stop, so this is the tail of a geometric series. Use \\(\\frac{c \\gamma^m}{1 - \\gamma}\\), with c the reward and m the first rewarded step.",
+    "\\(\\frac{2 \\cdot 0.9^3}{1 - 0.9}\\)",
+    "\\(0.9^3 = 0.729\\), so \\(\\frac{2 \\cdot 0.729}{0.1} = \\frac{1.458}{0.1} = \\ ?\\)"
+   ],
+   "steps": "Use the geometric tail \\(\\sum_{t \\ge m} c \\gamma^t = \\frac{c \\gamma^m}{1 - \\gamma}\\) with c = 2, m = 3, γ = 0.9.\n\n1. \\(0.9^2 = 0.81\\).\n2. \\(0.9^3 = 0.81 \\cdot 0.9 = 0.729\\).\n3. Numerator: \\(2 \\cdot 0.729 = 1.458\\).\n4. Denominator: \\(1 - 0.9 = 0.1\\).\n5. Divide: \\(1.458 / 0.1 = 14.58\\).\n\n**Answer:** 14.58"
+  },
+  {
+   "k": "h",
+   "t": "## Traps"
+  },
+  {
+   "k": "m",
+   "q": "\\(\\ln(a + b) = \\ln a + \\ln b\\).",
+   "o": [
+    "True",
+    "False"
+   ],
+   "a": 1,
+   "why": "False. \\(\\ln(ab) = \\ln a + \\ln b\\). With a = b = 1: ln 2 = 0.693 but \\(\\ln 1 + \\ln 1 = 0\\).",
+   "hints": [
+    "Test the claim with easy numbers. Start with a = b = 1.",
+    "Left side: \\(\\ln(1 + 1) = \\ln 2\\). Right side: \\(\\ln 1 + \\ln 1\\). Compare them.",
+    "The right side is 0 + 0 = 0. The left side is ln 2 = 0.693. Are they equal?"
+   ],
+   "steps": "One counterexample is enough to show a rule is false.\n\n1. Take a = b = 1.\n2. Left side: \\(\\ln(1 + 1) = \\ln 2 = 0.693\\).\n3. Right side: \\(\\ln 1 + \\ln 1 = 0 + 0 = 0\\).\n4. \\(0.693 \\ne 0\\), so the claim fails.\n5. The true rule is for a product: \\(\\ln(ab) = \\ln a + \\ln b\\). There is no rule for \\(\\ln(a + b)\\).\n\n**Answer:** False. \"True\" is wrong because a = b = 1 breaks it."
+  },
+  {
+   "k": "m",
+   "q": "\\(P(A \\mid B) = P(B \\mid A)\\) for any events A, B.",
+   "o": [
+    "True",
+    "False"
+   ],
+   "a": 1,
+   "why": "False. \\(P(A \\mid B) = P(B \\mid A)P(A)/P(B)\\). Two bags: \\(P(A \\mid \\text{red}) = 0.571\\) but \\(P(\\text{red} \\mid A) = 0.5\\).",
+   "hints": [
+    "Write \\(P(A \\mid B)\\) with Bayes' rule and compare it with \\(P(B \\mid A)\\). Then test with the two-bag numbers.",
+    "Bayes: \\(P(A \\mid B) = \\frac{P(B \\mid A) P(A)}{P(B)}\\). Two bags: \\(P(\\text{red} \\mid A) = 0.5\\) and \\(P(A \\mid \\text{red}) = \\frac{0.4 \\cdot 0.5}{0.35}\\).",
+    "\\(P(A \\mid \\text{red}) = 0.2 / 0.35 = 0.571\\). Is that equal to 0.5?"
+   ],
+   "steps": "Bayes' rule shows the two differ unless P(A) = P(B).\n\n1. Bayes: \\(P(A \\mid B) = P(B \\mid A) \\cdot P(A) / P(B)\\).\n2. So the two are equal only when P(A) = P(B).\n3. Two bags: \\(P(\\text{red} \\mid A) = 0.5\\).\n4. \\(P(A \\mid \\text{red}) = 0.4 \\cdot 0.5 / 0.35 = 0.2 / 0.35 = 0.571\\).\n5. \\(0.571 \\ne 0.5\\).\n\n**Answer:** False. \"True\" is wrong because the two-bag example gives 0.571 vs 0.5."
+  },
+  {
+   "k": "m",
+   "q": "If A and B are independent, then \\(P(A \\mid B) = P(A)\\).",
+   "o": [
+    "True",
+    "False"
+   ],
+   "a": 0,
+   "why": "True. \\(P(A \\mid B) = P(A,B)/P(B) = P(A)P(B)/P(B) = P(A)\\).",
+   "hints": [
+    "Start from the definition \\(P(A \\mid B) = P(A, B) / P(B)\\). Then use what independence says about P(A, B).",
+    "Independence gives \\(P(A, B) = P(A) P(B)\\), so \\(P(A \\mid B) = \\frac{P(A) P(B)}{P(B)}\\).",
+    "Cancel P(B) on top and bottom (P(B) > 0). What is left?"
+   ],
+   "steps": "Use the definition of conditional probability, then independence.\n\n1. Definition: \\(P(A \\mid B) = P(A, B) / P(B)\\).\n2. Independence: \\(P(A, B) = P(A) P(B)\\).\n3. Substitute: \\(P(A \\mid B) = P(A) P(B) / P(B)\\).\n4. Cancel P(B): \\(P(A \\mid B) = P(A)\\).\n5. In words: learning B tells you nothing about A.\n\n**Answer:** True. \"False\" is wrong because the algebra above holds for any independent A, B with P(B) > 0."
+  },
+  {
+   "k": "m",
+   "q": "\\(\\mathbb{E}[\\ln X] = \\ln \\mathbb{E}[X]\\) for any positive random variable X.",
+   "o": [
+    "True",
+    "False"
+   ],
+   "a": 1,
+   "why": "False. Jensen: \\(\\mathbb{E}[\\ln X] \\le \\ln \\mathbb{E}[X]\\); for X ∈ {1, 4}: 0.693 < 0.916. Equal only when X is constant.",
+   "hints": [
+    "Test with the example you already did: X ∈ {1, 4}, each with prob ½.",
+    "\\(\\mathbb{E}[\\ln X] = \\frac{1}{2} \\ln 1 + \\frac{1}{2} \\ln 4\\) and \\(\\ln \\mathbb{E}[X] = \\ln\\left(\\frac{1 + 4}{2}\\right)\\).",
+    "That is 0.693 vs ln 2.5 = 0.916. Are they equal?"
+   ],
+   "steps": "One counterexample shows the claim is false. Jensen's inequality says how it fails.\n\n1. \\(\\mathbb{E}[\\ln X] = \\frac{1}{2} \\cdot 0 + \\frac{1}{2} \\cdot 1.3863 = 0.693\\).\n2. \\(\\mathbb{E}[X] = (1 + 4)/2 = 2.5\\).\n3. \\(\\ln 2.5 = 0.916\\).\n4. \\(0.693 \\ne 0.916\\), so the claim fails.\n5. Jensen: ln is concave, so \\(\\mathbb{E}[\\ln X] \\le \\ln \\mathbb{E}[X]\\), with equality only when X is constant.\n\n**Answer:** False. \"True\" is wrong because X ∈ {1, 4} gives 0.693 < 0.916."
+  },
+  {
+   "k": "m",
+   "q": "For 0 < γ < 1, \\(\\sum_{t=2}^{\\infty} \\gamma^t = \\gamma^2/(1 - \\gamma)\\).",
+   "o": [
+    "True",
+    "False"
+   ],
+   "a": 0,
+   "why": "True. \\(\\gamma^2 + \\gamma^3 + \\dots = \\gamma^2(1 + \\gamma + \\dots) = \\gamma^2/(1 - \\gamma)\\). For γ = 0.5: 0.25/0.5 = 0.5.",
+   "hints": [
+    "Every term in the tail has at least γ² in it. Factor γ² out.",
+    "\\(\\gamma^2 + \\gamma^3 + \\gamma^4 + \\dots = \\gamma^2 (1 + \\gamma + \\gamma^2 + \\dots)\\)",
+    "The bracket is the full geometric series, \\(\\frac{1}{1 - \\gamma}\\). So the tail is γ² times what?"
+   ],
+   "steps": "Factor out the first term, then use the full geometric series.\n\n1. Tail: \\(\\gamma^2 + \\gamma^3 + \\gamma^4 + \\dots\\)\n2. Factor γ²: \\(\\gamma^2 (1 + \\gamma + \\gamma^2 + \\dots)\\).\n3. The bracket is \\(\\sum_{t \\ge 0} \\gamma^t = \\frac{1}{1 - \\gamma}\\).\n4. So the tail is \\(\\frac{\\gamma^2}{1 - \\gamma}\\).\n5. Check with γ = 0.5: \\(0.25 / 0.5 = 0.5\\), and 0.25 + 0.125 + 0.0625 + … = 0.5.\n\n**Answer:** True. \"False\" is wrong because the factoring above holds for any 0 < γ < 1."
+  },
+  {
+   "k": "h",
+   "t": "## Your turn\n\nA coin lands heads with probability θ. Ten independent flips give 7 heads and 3 tails. Natural log unless told otherwise.\n\n(a) Write the likelihood L(θ) and the log-likelihood l(θ). Evaluate l(0.5).\n(b) Differentiate l(θ), set it to 0, and find θ̂. Check it is a max with the second derivative at θ̂.\n(c) Entropy (bits) of one flip of a coin with heads prob θ̂.\n(d) The coin was chosen at random: a fair coin (θ = 0.5) with prob 0.8, or a biased coin (θ = 0.7) with prob 0.2. Using the same 10 flips, find \\(P(\\text{biased} \\mid \\text{data})\\)."
+  },
+  {
+   "k": "n",
+   "q": "(a) \\(l(\\theta) = 7 \\ln \\theta + 3 \\ln(1 - \\theta)\\). Evaluate l(0.5).",
+   "f": [
+    {
+     "l": "l(0.5)",
+     "a": -6.931472
+    }
+   ],
+   "why": "\\(l(0.5) = 10 \\ln 0.5 = -10 \\ln 2 = -6.9315\\). (\\(L(\\theta) = \\theta^7(1 - \\theta)^3\\); the log turns it into a sum.)",
+   "hints": [
+    "Plug θ = 0.5 into both terms. Note 1 − 0.5 = 0.5, so both logs are ln 0.5.",
+    "\\(l(0.5) = 7 \\ln 0.5 + 3 \\ln(1 - 0.5) = 7 \\ln 0.5 + 3 \\ln 0.5 = 10 \\ln 0.5\\)",
+    "\\(\\ln 0.5 = -0.6931\\), so \\(10 \\cdot (-0.6931) = \\ ?\\)"
+   ],
+   "steps": "Write the likelihood, take its log, then plug in θ = 0.5.\n\n1. The 10 flips are independent, so \\(L(\\theta) = \\theta^7 (1 - \\theta)^3\\).\n2. Take ln: \\(l(\\theta) = 7 \\ln \\theta + 3 \\ln(1 - \\theta)\\).\n3. At θ = 0.5: \\(1 - 0.5 = 0.5\\), so \\(l(0.5) = 7 \\ln 0.5 + 3 \\ln 0.5\\).\n4. Combine: \\(l(0.5) = 10 \\ln 0.5\\).\n5. \\(\\ln 0.5 = -0.6931\\).\n6. Multiply: \\(10 \\cdot (-0.6931) = -6.9315\\).\n\n**Answer:** −6.93"
+  },
+  {
+   "k": "n",
+   "q": "(b) θ̂ = ?",
+   "f": [
+    {
+     "l": "θ̂",
+     "a": 0.7
+    }
+   ],
+   "why": "\\(7(1 - \\theta) = 3\\theta\\), so θ̂ = 7/10 = 0.7.",
+   "hints": [
+    "Differentiate l(θ) (\\(\\frac{d}{d\\theta} \\ln \\theta = 1/\\theta\\), and the chain rule on ln(1 − θ)), then set it to 0 and solve.",
+    "\\(l'(\\theta) = \\frac{7}{\\theta} - \\frac{3}{1 - \\theta} = 0\\), so \\(7(1 - \\theta) = 3\\theta\\).",
+    "\\(7 - 7\\theta = 3\\theta\\) gives \\(7 = 10\\theta\\), so θ̂ = ?"
+   ],
+   "steps": "Set the derivative of the log-likelihood to zero.\n\n1. \\(\\frac{d}{d\\theta} 7 \\ln \\theta = \\frac{7}{\\theta}\\).\n2. \\(\\frac{d}{d\\theta} 3 \\ln(1 - \\theta) = 3 \\cdot \\frac{1}{1 - \\theta} \\cdot (-1) = -\\frac{3}{1 - \\theta}\\).\n3. \\(l'(\\theta) = \\frac{7}{\\theta} - \\frac{3}{1 - \\theta} = 0\\).\n4. Cross-multiply: \\(7(1 - \\theta) = 3\\theta\\).\n5. Expand: \\(7 - 7\\theta = 3\\theta\\).\n6. Add 7θ: \\(7 = 10\\theta\\).\n7. Divide: θ̂ = 0.7, the fraction of heads.\n\n**Answer:** θ̂ = 0.70"
+  },
+  {
+   "k": "n",
+   "q": "(b) l″(θ) at θ̂.",
+   "f": [
+    {
+     "l": "\\(l''(\\hat{\\theta})\\)",
+     "a": -47.619048,
+     "tol": 0.01
+    }
+   ],
+   "why": "\\(-7/0.49 - 3/0.09 = -14.286 - 33.333 = -47.619 < 0\\), so θ̂ is a max.",
+   "hints": [
+    "Differentiate \\(l'(\\theta) = \\frac{7}{\\theta} - \\frac{3}{1 - \\theta}\\) once more. \\(\\frac{d}{d\\theta} \\frac{1}{\\theta} = -\\frac{1}{\\theta^2}\\); for \\(\\frac{1}{1 - \\theta}\\) use the chain rule. Then plug in θ̂ = 0.7.",
+    "\\(l''(0.7) = -\\frac{7}{0.7^2} - \\frac{3}{(1 - 0.7)^2} = -\\frac{7}{0.49} - \\frac{3}{0.09}\\)",
+    "\\(= -14.286 - 33.333 = \\ ?\\)"
+   ],
+   "steps": "Take the second derivative, then evaluate at θ̂ = 0.7.\n\n1. \\(\\frac{d}{d\\theta} \\frac{7}{\\theta} = -\\frac{7}{\\theta^2}\\).\n2. \\(\\frac{d}{d\\theta} (1 - \\theta)^{-1} = -(1 - \\theta)^{-2} \\cdot (-1) = \\frac{1}{(1 - \\theta)^2}\\).\n3. So \\(\\frac{d}{d\\theta} \\left(-\\frac{3}{1 - \\theta}\\right) = -\\frac{3}{(1 - \\theta)^2}\\).\n4. \\(l''(\\theta) = -\\frac{7}{\\theta^2} - \\frac{3}{(1 - \\theta)^2}\\).\n5. \\(0.7^2 = 0.49\\), so \\(-7/0.49 = -14.286\\).\n6. \\(0.3^2 = 0.09\\), so \\(-3/0.09 = -33.333\\).\n7. Add: \\(-14.286 - 33.333 = -47.619\\).\n8. It is negative, so θ̂ is a max.\n\n**Answer:** −47.62"
+  },
+  {
+   "k": "n",
+   "q": "(c) H(θ̂) in bits.",
+   "f": [
+    {
+     "l": "H(0.7)",
+     "a": 0.881291
+    }
+   ],
+   "why": "\\(0.7 \\cdot 0.5146 + 0.3 \\cdot 1.7370 = 0.8813\\) bits.",
+   "hints": [
+    "This is entropy in bits of a coin with heads prob 0.7. Do one term at a time and use \\(\\log_2 x = \\ln x / \\ln 2\\). Start with \\(\\log_2 0.7\\).",
+    "\\(H(0.7) = -0.7 \\cdot \\frac{\\ln 0.7}{\\ln 2} - 0.3 \\cdot \\frac{\\ln 0.3}{\\ln 2}\\)",
+    "\\(\\log_2 0.7 = -0.5146\\) and \\(\\log_2 0.3 = -1.7370\\). So \\(H = 0.7 \\cdot 0.5146 + 0.3 \\cdot 1.7370 = 0.3602 + 0.5211 = \\ ?\\)"
+   ],
+   "steps": "Use the binary entropy formula with log base 2.\n\n1. \\(\\log_2 0.7 = \\ln 0.7 / \\ln 2 = -0.3567 / 0.6931 = -0.5146\\).\n2. First term: \\(-0.7 \\cdot (-0.5146) = 0.3602\\).\n3. \\(\\log_2 0.3 = \\ln 0.3 / \\ln 2 = -1.2040 / 0.6931 = -1.7370\\).\n4. Second term: \\(-0.3 \\cdot (-1.7370) = 0.5211\\).\n5. Add: \\(0.3602 + 0.5211 = 0.8813\\). Below 1 bit, since the coin is not fair.\n\n**Answer:** 0.88 bits"
+  },
+  {
+   "k": "n",
+   "q": "(d) \\(P(\\text{biased} \\mid \\text{data})\\).",
+   "f": [
+    {
+     "l": "\\(P(\\text{biased} \\mid \\text{data})\\)",
+     "a": 0.362746
+    }
+   ],
+   "why": "\\(L(0.5) = 0.5^{10} = 0.0009766\\). \\(L(0.7) = 0.7^7 \\cdot 0.3^3 = 0.0022236\\). Numerator \\(0.2 \\cdot 0.0022236 = 0.0004447\\). Denominator \\(0.0004447 + 0.8 \\cdot 0.0009766 = 0.0012260\\). P = 0.3627. Up from 0.2, since 7 heads favour θ = 0.7.",
+   "hints": [
+    "This is Bayes' rule over two coins. Start with the likelihood of the 10 flips under each coin: \\(L(\\theta) = \\theta^7 (1 - \\theta)^3\\), for θ = 0.7 and θ = 0.5.",
+    "$$P(\\text{biased} \\mid \\text{data}) = \\frac{0.2 \\cdot 0.7^7 \\cdot 0.3^3}{0.2 \\cdot 0.7^7 \\cdot 0.3^3 + 0.8 \\cdot 0.5^{10}}$$",
+    "\\(= \\frac{0.0004447}{0.0004447 + 0.0007813} = \\frac{0.0004447}{0.0012260} = \\ ?\\)"
+   ],
+   "steps": "Use Bayes' rule: prior × likelihood for each coin, divided by the sum over both coins.\n\n1. Likelihood, biased coin: \\(L(0.7) = 0.7^7 \\cdot 0.3^3 = 0.0823543 \\cdot 0.027 = 0.0022236\\).\n2. Likelihood, fair coin: \\(L(0.5) = 0.5^7 \\cdot 0.5^3 = 0.5^{10} = 0.0009766\\).\n3. Biased joint: \\(0.2 \\cdot 0.0022236 = 0.0004447\\).\n4. Fair joint: \\(0.8 \\cdot 0.0009766 = 0.0007813\\).\n5. Sum of joints: \\(0.0004447 + 0.0007813 = 0.0012260\\).\n6. Divide: \\(0.0004447 / 0.0012260 = 0.3627\\).\n7. It rose from the prior 0.2, since 7 heads favour θ = 0.7.\n\n**Answer:** 0.36"
+  }
+ ]
+}

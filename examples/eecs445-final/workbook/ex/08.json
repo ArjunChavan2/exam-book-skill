@@ -1,0 +1,663 @@
+{
+ "items": [
+  {
+   "k": "n",
+   "q": "Node Z takes 4 values. Its parents are X (3 values) and Y (binary). How many independent parameters does the table \\(P(Z \\mid X, Y)\\) have?",
+   "f": [
+    {
+     "l": "parameters",
+     "a": 18,
+     "tol": 0
+    }
+   ],
+   "why": "\\((4 - 1) \\cdot 3 \\cdot 2\\) = **18**.",
+   "hints": [
+    "Use the parameter count for one table: (values of the node − 1) × (number of parent settings). Start by finding r for Z.",
+    "Parameters \\(= (4 - 1) \\cdot 3 \\cdot 2\\).",
+    "\\(= 3 \\cdot 6 = \\ ?\\)"
+   ],
+   "steps": "Use \\(k = (r_Z - 1) \\prod_{j \\in \\mathrm{pa}(Z)} r_j\\).\n\n1. Z has 4 values, so each parent setting needs \\(4 - 1 = 3\\) free numbers.\n2. Parent settings: X has 3 values and Y has 2, so \\(3 \\cdot 2 = 6\\) settings.\n3. Parameters \\(= 3 \\cdot 6 = 18\\).\n\n**Answer:** 18"
+  },
+  {
+   "k": "m",
+   "q": "Edges: X → Y, Z → Y, Y → W. Is \\(X \\perp Z \\mid W\\)?",
+   "o": [
+    "True",
+    "False"
+   ],
+   "a": 1,
+   "why": "Kept: X, Y, Z, W. Y is a collider with parents X and Z, so add X–Z. Remove W: X–Z is still a direct edge. **False.** Observing W (a descendant of collider Y) opens the path. Without W, \\(X \\perp Z\\) holds.",
+   "hints": [
+    "Use the 4-step d-separation check. Start with step 1: list X, Z, W and all their ancestors.",
+    "W's ancestors are Y, X, Z, so keep X, Y, Z, W. Then marry the parents of Y, drop directions, and delete W.",
+    "X and Z share child Y, so add edge X–Z. Deleting W cannot remove the edge X–Z. Is X still connected to Z?"
+   ],
+   "steps": "Run the 4-step d-separation check for \\(X \\perp Z \\mid W\\).\n\n1. Ancestors of W: Y, and Y's parents X and Z.\n2. Kept nodes: X, Y, Z, W.\n3. Moralize: X and Z are both parents of Y, so add edge X–Z.\n4. Drop directions: edges X–Y, Z–Y, Y–W, X–Z.\n5. Delete W. Edges left: X–Y, Z–Y, X–Z.\n6. X–Z is a direct edge, so X and Z are connected.\n7. W is a descendant of the collider Y, so observing it opens the path.\n\n**Answer:** False.\n\nWhy \"True\" is wrong: \\(X \\perp Z\\) holds with nothing given, but observing W (a descendant of Y) opens the collider."
+  },
+  {
+   "k": "n",
+   "q": "Edge A → B, both binary. P(A=1) = 0.3, \\(P(B=1 \\mid A=1)\\) = 0.8, \\(P(B=1 \\mid A=0)\\) = 0.1. Find \\(P(A=1 \\mid B=1)\\).",
+   "f": [
+    {
+     "l": "P(A=1, B=1)",
+     "a": 0.24
+    },
+    {
+     "l": "P(B=1)",
+     "a": 0.31
+    },
+    {
+     "l": "\\(P(A=1 \\mid B=1)\\)",
+     "a": 0.7741935483870968
+    }
+   ],
+   "why": "Numerator \\(0.3 \\cdot 0.8 = 0.24\\). Denominator \\(0.24 + 0.7 \\cdot 0.1 = 0.31\\). Ratio \\(\\frac{24}{31}\\) ≈ **0.7742**.",
+   "hints": [
+    "This is Bayes' rule. Start by writing the numerator: P(A=1) times \\(P(B=1 \\mid A=1)\\).",
+    "$$P(A=1 \\mid B=1) = \\frac{0.3 \\cdot 0.8}{0.3 \\cdot 0.8 + 0.7 \\cdot 0.1}$$",
+    "\\(= \\frac{0.24}{0.24 + 0.07} = \\frac{0.24}{0.31} = \\ ?\\)"
+   ],
+   "steps": "Use Bayes' rule: numerator over the numerator summed over both values of A.\n\n1. P(A=0) \\(= 1 - 0.3 = 0.7\\).\n2. Numerator: \\(P(A=1, B=1) = 0.3 \\cdot 0.8 = 0.24\\).\n3. Other term: \\(P(A=0, B=1) = 0.7 \\cdot 0.1 = 0.07\\).\n4. \\(P(B=1) = 0.24 + 0.07 = 0.31\\).\n5. \\(P(A=1 \\mid B=1) = \\frac{0.24}{0.31} \\approx 0.7742\\).\n\n**Answer:** 0.24, 0.31, 0.77"
+  },
+  {
+   "k": "h",
+   "t": "## Traps"
+  },
+  {
+   "k": "m",
+   "q": "A Bayesian network may contain a directed cycle.",
+   "o": [
+    "True",
+    "False"
+   ],
+   "a": 1,
+   "why": "**False.** It must be a DAG (directed acyclic graph).",
+   "hints": [
+    "Recall the definition: a Bayesian network is drawn on a DAG. Start by spelling out what DAG stands for.",
+    "DAG = directed acyclic graph. Check whether 'acyclic' allows a directed cycle.",
+    "Acyclic means no cycles. So is the statement true or false?"
+   ],
+   "steps": "Use the definition of a Bayesian network.\n\n1. A Bayesian network lives on a DAG.\n2. DAG means directed acyclic graph.\n3. Acyclic means no directed cycles.\n4. A cycle would also break the product \\(\\prod_i P(x_i \\mid x_{\\mathrm{pa}(i)})\\), since no node could come first.\n\n**Answer:** False.\n\nWhy \"True\" is wrong: a cycle violates the \"acyclic\" in DAG."
+  },
+  {
+   "k": "m",
+   "q": "If \\(X \\perp Y\\), then \\(X \\perp Y \\mid Z\\) for any Z.",
+   "o": [
+    "True",
+    "False"
+   ],
+   "a": 1,
+   "why": "**False.** Given a common child (collider) or its descendant, they become dependent: in the worked example \\(A \\perp B\\) but not \\(A \\perp B \\mid E\\).",
+   "hints": [
+    "Test the claim with a counterexample. Start by thinking of the collider shape X → Z ← Y.",
+    "In a collider, X and Y are independent with nothing given. Ask what happens to them once Z is given.",
+    "Observing a collider opens it (explaining away). So is \\(X \\perp Y \\mid Z\\) guaranteed?"
+   ],
+   "steps": "Find a counterexample with a collider.\n\n1. Take X → Z ← Y.\n2. With nothing given, Z is an unobserved collider, so \\(X \\perp Y\\).\n3. Given Z, the collider opens: explaining away makes X and Y dependent.\n4. Example from the lesson: Flu and Allergy are independent, but given Sneezing, learning L = 1 dropped P(F=1) from 0.463 to 0.253.\n\n**Answer:** False.\n\nWhy \"True\" is wrong: marginal independence does not imply conditional independence; a common child breaks it."
+  },
+  {
+   "k": "m",
+   "q": "Adding an edge never lowers the best training log-likelihood.",
+   "o": [
+    "True",
+    "False"
+   ],
+   "a": 0,
+   "why": "**True.** The bigger model can learn to ignore the new parent. That is why we penalize with BIC.",
+   "hints": [
+    "Compare the two models' best fits. Start by asking: can the model with the extra edge copy the smaller model exactly?",
+    "With the new parent, set the child's table to the same numbers for every value of that parent. Check whether that reproduces the smaller model's likelihood.",
+    "If the bigger model can always match the smaller one, can its best likelihood ever be lower?"
+   ],
+   "steps": "Use nesting: the bigger model contains the smaller one.\n\n1. Adding an edge gives a node one more parent.\n2. Set that node's table to ignore the new parent: same row for every value of it.\n3. Then the bigger model gives the exact same distribution as the smaller one.\n4. So the bigger model's best training log-likelihood is at least the smaller one's.\n5. That is why structure learning adds a penalty such as BIC.\n\n**Answer:** True.\n\nWhy \"False\" is wrong: the larger model can always copy the smaller one, so its best fit cannot be worse."
+  },
+  {
+   "k": "m",
+   "q": "In the d-separation method, you keep the descendants of the query nodes.",
+   "o": [
+    "True",
+    "False"
+   ],
+   "a": 1,
+   "why": "**False.** Keep only the query nodes, the given nodes and their ancestors.",
+   "hints": [
+    "Recall step 1 of the d-separation method. Start by naming the graph it builds: the ancestral graph.",
+    "Step 1 keeps the query nodes, the given nodes and their ancestors. Check whether descendants are in that list.",
+    "Ancestors only. So is keeping the descendants right?"
+   ],
+   "steps": "Recall step 1 of the class d-separation method.\n\n1. Step 1 builds the ancestral graph.\n2. It keeps the query nodes, the given nodes, and their ancestors.\n3. Every other node, descendants included, is deleted.\n4. A collider with no observed descendant is deleted this way, which blocks it.\n\n**Answer:** False.\n\nWhy \"True\" is wrong: descendants are not kept unless they are themselves query or given nodes (or ancestors of one)."
+  },
+  {
+   "k": "m",
+   "q": "A binary node with two ternary parents has 9 independent parameters.",
+   "o": [
+    "True",
+    "False"
+   ],
+   "a": 0,
+   "why": "**True.** \\((2 - 1) \\cdot 3 \\cdot 3 = 9\\).",
+   "hints": [
+    "Use the parameter count for one table: (values of the node − 1) × (number of parent settings).",
+    "Parameters \\(= (2 - 1) \\cdot 3 \\cdot 3\\). Compare with 9.",
+    "\\(= 1 \\cdot 9 = \\ ?\\) Is that 9?"
+   ],
+   "steps": "Use \\(k = (r - 1) \\prod_j r_j\\).\n\n1. The node is binary, so \\(r - 1 = 2 - 1 = 1\\).\n2. Two ternary parents give \\(3 \\cdot 3 = 9\\) settings.\n3. Parameters \\(= 1 \\cdot 9 = 9\\).\n\n**Answer:** True.\n\nWhy \"False\" is wrong: the count is exactly 9."
+  },
+  {
+   "k": "m",
+   "q": "The MLE of \\(P(X_i = x \\mid \\text{parents} = u)\\) uses only the rows where the parents equal u.",
+   "o": [
+    "True",
+    "False"
+   ],
+   "a": 0,
+   "why": "**True.** It is \\(\\frac{\\text{count}(x, u)}{\\text{count}(u)}\\), a ratio inside that slice.",
+   "hints": [
+    "Write the MLE as a count ratio. Start with the denominator: which rows does it count?",
+    "$$\\hat{P}(X_i = x \\mid u) = \\frac{n(x, u)}{n(u)}$$ Check which rows feed n(x, u) and n(u).",
+    "Both counts only use rows where the parents equal u. So is the statement true?"
+   ],
+   "steps": "Write out the MLE of a conditional table.\n\n1. \\(\\hat{P}(X_i = x \\mid u) = \\frac{n(x, u)}{n(u)}\\).\n2. n(u) counts rows where the parents equal u.\n3. n(x, u) counts rows where the parents equal u and \\(X_i = x\\).\n4. Both counts use only that slice of rows.\n\n**Answer:** True.\n\nWhy \"False\" is wrong: rows with other parent settings appear in neither count."
+  },
+  {
+   "k": "h",
+   "t": "## Your turn\n\nEdges: P → Q, P → R, U → R, Q → S, R → S, S → T. P takes values {1,2,3}. All others are binary.\n\n(a) Write the factorized joint. (b) Count the independent parameters.\n\n(c) True or false: (i) \\(Q \\perp R \\mid P\\). (ii) \\(Q \\perp R \\mid \\{P, S\\}\\). (iii) \\(U \\perp P\\). (iv) \\(U \\perp P \\mid T\\). (v) \\(Q \\perp U \\mid R\\).\n\n(d) P(P=1,2,3) = 0.2, 0.5, 0.3. P(U=1) = 0.25. \\(P(R=1 \\mid P,U)\\): (1,0) 0.2, (1,1) 0.7, (2,0) 0.4, (2,1) 0.9, (3,0) 0.1, (3,1) 0.5. Find \\(P(U=1 \\mid R=1)\\).\n\n(e) 12 samples of (Q, R, S): (0,0,0) ×3, (0,0,1) ×1, (0,1,1) ×1, (0,1,0) ×1, (1,0,1) ×3, (1,0,0) ×1, (1,1,1) ×2. Find the MLE of \\(P(S=1 \\mid Q, R)\\) for all four parent settings."
+  },
+  {
+   "k": "m",
+   "q": "(a) Which is the factorized joint P(P,Q,R,S,T,U)?",
+   "o": [
+    "\\(P(P) P(U) P(Q \\mid P) P(R \\mid P,U) P(S \\mid Q,R) P(T \\mid S)\\)",
+    "\\(P(P) P(U) P(Q \\mid P) P(R \\mid P) P(S \\mid Q,R) P(T \\mid S)\\)",
+    "\\(P(P) P(Q \\mid P) P(R \\mid Q,U) P(U) P(S \\mid R) P(T \\mid S)\\)",
+    "\\(P(P) P(U) P(Q \\mid P) P(R \\mid P,U) P(S \\mid Q,R,P,U) P(T \\mid S)\\)"
+   ],
+   "a": 0,
+   "why": "Parents: P none, U none, Q {P}, R {P,U}, S {Q,R}, T {S}. So **\\(P(P) P(U) P(Q \\mid P) P(R \\mid P,U) P(S \\mid Q,R) P(T \\mid S)\\)**.",
+   "hints": [
+    "Each node conditions on exactly its parents. Start by listing the parents of each node from the edge list.",
+    "Parents: P none, U none, Q {P}, R {P, U}, S {Q, R}, T {S}. Check each option's factors against this list.",
+    "The option with \\(P(R \\mid P)\\) misses U. The option with \\(P(S \\mid Q,R,P,U)\\) adds extra parents. The one with \\(P(R \\mid Q,U)\\) has the wrong parent for R. Which option is left?"
+   ],
+   "steps": "Write one factor per node, conditioned on its parents only.\n\n1. Edges P → Q, P → R, U → R, Q → S, R → S, S → T.\n2. P has no parents: P(P).\n3. U has no parents: P(U).\n4. Q has parent P: \\(P(Q \\mid P)\\).\n5. R has parents P, U: \\(P(R \\mid P, U)\\).\n6. S has parents Q, R: \\(P(S \\mid Q, R)\\).\n7. T has parent S: \\(P(T \\mid S)\\).\n\n**Answer:** \\(P(P) P(U) P(Q \\mid P) P(R \\mid P,U) P(S \\mid Q,R) P(T \\mid S)\\).\n\nWhy the others are wrong:\n- \\(P(R \\mid P)\\): drops the edge U → R.\n- \\(P(R \\mid Q,U) \\dots P(S \\mid R)\\): R's parent is P, not Q, and S is missing Q.\n- \\(P(S \\mid Q,R,P,U)\\): S's parents are only Q and R."
+  },
+  {
+   "k": "n",
+   "q": "(b) Parameters per table, then the total.",
+   "f": [
+    {
+     "l": "P(P)",
+     "a": 2,
+     "tol": 0
+    },
+    {
+     "l": "P(U)",
+     "a": 1,
+     "tol": 0
+    },
+    {
+     "l": "\\(P(Q \\mid P)\\)",
+     "a": 3,
+     "tol": 0
+    },
+    {
+     "l": "\\(P(R \\mid P,U)\\)",
+     "a": 6,
+     "tol": 0
+    },
+    {
+     "l": "\\(P(S \\mid Q,R)\\)",
+     "a": 4,
+     "tol": 0
+    },
+    {
+     "l": "\\(P(T \\mid S)\\)",
+     "a": 2,
+     "tol": 0
+    },
+    {
+     "l": "total",
+     "a": 18,
+     "tol": 0
+    }
+   ],
+   "why": "P(P) 3−1 = 2; P(U) 1; \\(P(Q \\mid P)\\) 1·3 = 3; \\(P(R \\mid P,U)\\) 1·3·2 = 6; \\(P(S \\mid Q,R)\\) 1·2·2 = 4; \\(P(T \\mid S)\\) 2. Total **18**.",
+   "hints": [
+    "Use \\((r_i - 1) \\times\\) (number of parent settings) for each table. Start with P(P): P has 3 values and no parents.",
+    "P(P): \\((3-1) \\cdot 1\\). P(U): \\((2-1) \\cdot 1\\). \\(P(Q \\mid P)\\): \\((2-1) \\cdot 3\\). \\(P(R \\mid P,U)\\): \\((2-1) \\cdot 3 \\cdot 2\\). \\(P(S \\mid Q,R)\\): \\((2-1) \\cdot 2 \\cdot 2\\). \\(P(T \\mid S)\\): \\((2-1) \\cdot 2\\).",
+    "Tables: 2, 1, 3, 6, 4, 2. Total \\(= 2 + 1 + 3 + 6 + 4 + 2 = \\ ?\\)"
+   ],
+   "steps": "Use \\(k_i = (r_i - 1) \\prod_{j \\in \\mathrm{pa}(i)} r_j\\) for each table, then add.\n\n1. P(P): P has 3 values, no parents. \\((3 - 1) \\cdot 1 = 2\\).\n2. P(U): binary, no parents. \\((2 - 1) \\cdot 1 = 1\\).\n3. \\(P(Q \\mid P)\\): binary, parent P has 3 values. \\(1 \\cdot 3 = 3\\).\n4. \\(P(R \\mid P, U)\\): binary, parents have \\(3 \\cdot 2 = 6\\) settings. \\(1 \\cdot 6 = 6\\).\n5. \\(P(S \\mid Q, R)\\): binary, parents have \\(2 \\cdot 2 = 4\\) settings. \\(1 \\cdot 4 = 4\\).\n6. \\(P(T \\mid S)\\): binary, parent has 2 settings. \\(1 \\cdot 2 = 2\\).\n7. Total \\(= 2 + 1 + 3 + 6 + 4 + 2 = 18\\).\n\n**Answer:** 2, 1, 3, 6, 4, 2, total 18"
+  },
+  {
+   "k": "m",
+   "q": "(c)(i) \\(Q \\perp R \\mid P\\)",
+   "o": [
+    "True",
+    "False"
+   ],
+   "a": 0,
+   "why": "Kept: P, Q, R, U. Moral edge P–U (share R). Remove P: paths Q–P–R and Q–P–U–R both pass P, so Q is cut off. **True.**",
+   "hints": [
+    "Use the 4-step d-separation check. Start with step 1: list Q, R, P and all their ancestors.",
+    "Ancestors: Q has P; R has P and U. Keep P, Q, R, U. Marry parents that share a child, drop directions, delete P.",
+    "P and U share child R, so add P–U. Edges: P–Q, P–R, U–R, P–U. Delete P: which edges touch Q now?"
+   ],
+   "steps": "Run the 4-step d-separation check for \\(Q \\perp R \\mid P\\).\n\n1. Ancestors of Q: P. Ancestors of R: P, U.\n2. Kept nodes: P, Q, R, U.\n3. Moralize: P and U are both parents of R, so add P–U. (S is not kept, so Q and R are not married.)\n4. Drop directions: edges P–Q, P–R, U–R, P–U.\n5. Delete P. Edges left: U–R.\n6. Q has no edges left, so Q is cut off from R.\n\n**Answer:** True.\n\nWhy \"False\" is wrong: every path from Q goes through P, and P is given."
+  },
+  {
+   "k": "m",
+   "q": "(c)(ii) \\(Q \\perp R \\mid \\{P, S\\}\\)",
+   "o": [
+    "True",
+    "False"
+   ],
+   "a": 1,
+   "why": "Kept: P, Q, R, S, U. Moral edges P–U (share R) and Q–R (share S). Direct edge Q–R survives removal of P, S. **False.**",
+   "hints": [
+    "Use the 4-step d-separation check. Start with step 1: S is given now, so list S and its ancestors too.",
+    "Keep P, Q, R, S, U. Marry the parents of R (P, U) and the parents of S (Q, R). Drop directions, delete P and S.",
+    "The marriage at S adds the edge Q–R directly. Does deleting P and S remove that edge?"
+   ],
+   "steps": "Run the 4-step d-separation check for \\(Q \\perp R \\mid \\{P, S\\}\\).\n\n1. Ancestors of S: Q, R, P, U. Ancestors of Q, R, P add nothing new.\n2. Kept nodes: P, Q, R, S, U.\n3. Moralize: P, U share child R → add P–U. Q, R share child S → add Q–R.\n4. Drop directions: P–Q, P–R, U–R, Q–S, R–S, P–U, Q–R.\n5. Delete P and S. Edges left: U–R, Q–R.\n6. Q–R is a direct edge, so they are connected.\n\n**Answer:** False.\n\nWhy \"True\" is wrong: S is an observed collider between Q and R, which opens the path."
+  },
+  {
+   "k": "m",
+   "q": "(c)(iii) \\(U \\perp P\\)",
+   "o": [
+    "True",
+    "False"
+   ],
+   "a": 0,
+   "why": "Kept: P, U only (R is not an ancestor of either). No edge. **True.**",
+   "hints": [
+    "Use the 4-step d-separation check with nothing given. Start with step 1: list U, P and their ancestors.",
+    "U and P have no parents, so only U and P are kept. R is not an ancestor of either. Look for edges between them.",
+    "With R deleted, there is no shared child to marry U and P. Are they connected?"
+   ],
+   "steps": "Run the 4-step d-separation check for \\(U \\perp P\\).\n\n1. U has no parents. P has no parents.\n2. Kept nodes: U, P only. R is a descendant, so it is deleted.\n3. No two kept nodes share a kept child, so no marriages.\n4. There are no edges between U and P.\n5. Nothing to delete (nothing is given). U and P are disconnected.\n\n**Answer:** True.\n\nWhy \"False\" is wrong: R is an unobserved collider with no observed descendants, so it blocks the path."
+  },
+  {
+   "k": "m",
+   "q": "(c)(iv) \\(U \\perp P \\mid T\\)",
+   "o": [
+    "True",
+    "False"
+   ],
+   "a": 1,
+   "why": "Kept: all nodes. Moral edges P–U (share R), Q–R (share S). Direct edge P–U. **False.**",
+   "hints": [
+    "Use the 4-step d-separation check. Start with step 1: T is given, so list T and all its ancestors.",
+    "T's ancestors are S, Q, R, P, U, so every node is kept. Marry P–U (share R) and Q–R (share S). Drop directions, delete T.",
+    "P–U is a direct edge after moralizing. Does deleting T remove it?"
+   ],
+   "steps": "Run the 4-step d-separation check for \\(U \\perp P \\mid T\\).\n\n1. Ancestors of T: S, then Q, R, then P, U.\n2. Kept nodes: all six.\n3. Moralize: P, U share child R → add P–U. Q, R share child S → add Q–R.\n4. Drop directions.\n5. Delete T. The edge P–U is still there.\n6. U and P are connected.\n\n**Answer:** False.\n\nWhy \"True\" is wrong: T is a descendant of the collider R, so observing it opens the path P → R ← U."
+  },
+  {
+   "k": "m",
+   "q": "(c)(v) \\(Q \\perp U \\mid R\\)",
+   "o": [
+    "True",
+    "False"
+   ],
+   "a": 1,
+   "why": "Kept: P, Q, R, U. Moral edge P–U. Remove R: path Q–P–U remains. **False.**",
+   "hints": [
+    "Use the 4-step d-separation check. Start with step 1: list Q, U, R and all their ancestors.",
+    "Ancestors: Q has P; R has P, U. Keep P, Q, R, U. Marry P–U (share R). Drop directions, delete R.",
+    "Edges after deleting R: P–Q and P–U. Is there a path from Q to U?"
+   ],
+   "steps": "Run the 4-step d-separation check for \\(Q \\perp U \\mid R\\).\n\n1. Ancestors of Q: P. Ancestors of R: P, U. U has none.\n2. Kept nodes: P, Q, R, U.\n3. Moralize: P and U share child R, so add P–U.\n4. Drop directions: P–Q, P–R, U–R, P–U.\n5. Delete R. Edges left: P–Q, P–U.\n6. Path Q–P–U exists, so Q and U are connected.\n\n**Answer:** False.\n\nWhy \"True\" is wrong: observing the collider R links P and U, and Q is tied to P."
+  },
+  {
+   "k": "n",
+   "q": "(d) Sum out P for each value of U, then apply Bayes: numerator, denominator, and \\(P(U=1 \\mid R=1)\\).",
+   "f": [
+    {
+     "l": "\\(P(R=1 \\mid U=1)\\)",
+     "a": 0.74
+    },
+    {
+     "l": "\\(P(R=1 \\mid U=0)\\)",
+     "a": 0.27
+    },
+    {
+     "l": "P(U=1, R=1)",
+     "a": 0.185
+    },
+    {
+     "l": "P(R=1)",
+     "a": 0.3875
+    },
+    {
+     "l": "\\(P(U=1 \\mid R=1)\\)",
+     "a": 0.4774193548387097
+    }
+   ],
+   "why": "U=1: \\(0.2(0.7) + 0.5(0.9) + 0.3(0.5)\\) = **0.74**. U=0: \\(0.2(0.2) + 0.5(0.4) + 0.3(0.1)\\) = **0.27**. Numerator \\(0.25 \\cdot 0.74\\) = **0.185**. Denominator \\(0.185 + 0.75 \\cdot 0.27\\) = **0.3875**. Ratio \\(\\frac{74}{155}\\) ≈ **0.4774**, up from the prior 0.25.",
+   "hints": [
+    "This is Bayes' rule with P as a hidden variable. Q, S, T are not ancestors of R or U, so drop them. Start by summing P out of \\(P(R=1 \\mid P, U=1)\\), weighted by P(P).",
+    "$$P(R=1 \\mid U=1) = 0.2 \\cdot 0.7 + 0.5 \\cdot 0.9 + 0.3 \\cdot 0.5, \\quad P(R=1 \\mid U=0) = 0.2 \\cdot 0.2 + 0.5 \\cdot 0.4 + 0.3 \\cdot 0.1$$ Then numerator \\(= 0.25 \\cdot P(R=1 \\mid U=1)\\) and \\(P(R=1) = 0.25 \\cdot P(R=1 \\mid U=1) + 0.75 \\cdot P(R=1 \\mid U=0)\\).",
+    "\\(P(R=1 \\mid U=1) = 0.74\\), \\(P(R=1 \\mid U=0) = 0.27\\), numerator \\(= 0.185\\), \\(P(R=1) = 0.185 + 0.2025 = 0.3875\\). Last step: \\(\\frac{0.185}{0.3875} = \\ ?\\)"
+   ],
+   "steps": "Use Bayes' rule: sum out P for each value of U, then divide.\n\n1. Q, S, T are not ancestors of R or U, so their tables sum to 1 and drop out.\n2. U = 1: \\(P(R=1 \\mid U=1) = 0.2 \\cdot 0.7 + 0.5 \\cdot 0.9 + 0.3 \\cdot 0.5\\).\n3. Terms: \\(0.14 + 0.45 + 0.15 = 0.74\\).\n4. U = 0: \\(P(R=1 \\mid U=0) = 0.2 \\cdot 0.2 + 0.5 \\cdot 0.4 + 0.3 \\cdot 0.1\\).\n5. Terms: \\(0.04 + 0.20 + 0.03 = 0.27\\).\n6. Numerator: \\(P(U=1, R=1) = 0.25 \\cdot 0.74 = 0.185\\).\n7. U = 0 term: \\(0.75 \\cdot 0.27 = 0.2025\\).\n8. \\(P(R=1) = 0.185 + 0.2025 = 0.3875\\).\n9. \\(P(U=1 \\mid R=1) = \\frac{0.185}{0.3875} = \\frac{74}{155} \\approx 0.4774\\).\n10. Seeing R = 1 raised P(U=1) from 0.25 to about 0.48.\n\n**Answer:** 0.74, 0.27, 0.185, 0.3875, 0.48"
+  },
+  {
+   "k": "n",
+   "q": "(e) MLE of \\(P(S=1 \\mid Q, R)\\) for each parent setting.",
+   "f": [
+    {
+     "l": "Q=0, R=0",
+     "a": 0.25
+    },
+    {
+     "l": "Q=0, R=1",
+     "a": 0.5
+    },
+    {
+     "l": "Q=1, R=0",
+     "a": 0.75
+    },
+    {
+     "l": "Q=1, R=1",
+     "a": 1
+    }
+   ],
+   "why": "(0,0): n=4, S=1 once → **1/4**. (0,1): n=2, once → **1/2**. (1,0): n=4, three times → **3/4**. (1,1): n=2, twice → **1**.",
+   "hints": [
+    "The MLE is a count ratio inside each parent slice. Start by grouping the 12 samples by their (Q, R) values.",
+    "$$\\hat{P}(S=1 \\mid q, r) = \\frac{n(S=1, q, r)}{n(q, r)}$$ Slices: (0,0): (0,0,0) ×3, (0,0,1) ×1. (0,1): (0,1,1) ×1, (0,1,0) ×1. (1,0): (1,0,1) ×3, (1,0,0) ×1. (1,1): (1,1,1) ×2.",
+    "Ratios: \\(\\frac{1}{4}\\), \\(\\frac{1}{2}\\), \\(\\frac{3}{4}\\), \\(\\frac{2}{2}\\). Write each as a decimal: ?"
+   ],
+   "steps": "In each (Q, R) slice, divide the count of S = 1 by the slice size.\n\n1. Slice (0,0): (0,0,0) ×3 and (0,0,1) ×1, so n = 4. S = 1 once. \\(\\frac{1}{4} = 0.25\\).\n2. Slice (0,1): (0,1,1) ×1 and (0,1,0) ×1, so n = 2. S = 1 once. \\(\\frac{1}{2} = 0.5\\).\n3. Slice (1,0): (1,0,1) ×3 and (1,0,0) ×1, so n = 4. S = 1 three times. \\(\\frac{3}{4} = 0.75\\).\n4. Slice (1,1): (1,1,1) ×2, so n = 2. S = 1 twice. \\(\\frac{2}{2} = 1\\).\n5. Check: 4 + 2 + 4 + 2 = 12 samples.\n\n**Answer:** 0.25, 0.5, 0.75, 1"
+  }
+ ],
+ "discover": [
+  {
+   "k": "n",
+   "q": "A doctor tracks 5 yes/no facts about a patient: Flu F, Allergy L, Sneezing S, uses Tissues T, Fever V.\n\nYou want to store the full joint table P(F, L, S, T, V) with one number per row. How many rows are there, and how many of those numbers are actually free (the table must sum to 1)?",
+   "f": [
+    {
+     "l": "rows",
+     "a": 32,
+     "tol": 0
+    },
+    {
+     "l": "free numbers",
+     "a": 31,
+     "tol": 0
+    }
+   ],
+   "why": "2⁵ = **32** rows. Once 31 are set, the last is 1 minus their sum, so **31** free numbers.",
+   "hints": [
+    "This is counting combinations. Start by asking: how many values does each fact have, and how many facts are there?",
+    "Rows \\(= 2 \\cdot 2 \\cdot 2 \\cdot 2 \\cdot 2\\). Free numbers = rows minus the one row forced by the sum-to-1 rule.",
+    "Rows \\(= 2^5 = 32\\). Free numbers \\(= 32 - 1 = \\ ?\\)"
+   ],
+   "steps": "Count every combination of the 5 yes/no facts, then remove the one number the sum-to-1 rule fixes.\n\n1. Each fact has 2 values.\n2. There are 5 facts, so the number of rows is \\(2^5\\).\n3. \\(2^5 = 32\\) rows.\n4. All 32 numbers must add to 1.\n5. Once 31 of them are set, the last one is 1 minus their sum, so it is not free.\n6. Free numbers \\(= 32 - 1 = 31\\).\n\n**Answer:** rows = 32, free numbers = 31"
+  },
+  {
+   "k": "n",
+   "q": "The doctor knows more about how things work: Flu and Allergy just happen (no causes). Sneezing depends only on Flu and Allergy. Tissues depend only on Sneezing. Fever depends only on Flu.\n\nDraw it as arrows from cause to effect: F → S, L → S, S → T, F → V. Now store one small table per fact: P(F), P(L), \\(P(S \\mid F, L)\\), \\(P(T \\mid S)\\), \\(P(V \\mid F)\\). Count the free numbers in each, then the total.",
+   "f": [
+    {
+     "l": "P(F)",
+     "a": 1,
+     "tol": 0
+    },
+    {
+     "l": "P(L)",
+     "a": 1,
+     "tol": 0
+    },
+    {
+     "l": "\\(P(S \\mid F, L)\\)",
+     "a": 4,
+     "tol": 0
+    },
+    {
+     "l": "\\(P(T \\mid S)\\)",
+     "a": 2,
+     "tol": 0
+    },
+    {
+     "l": "\\(P(V \\mid F)\\)",
+     "a": 2,
+     "tol": 0
+    },
+    {
+     "l": "total",
+     "a": 10,
+     "tol": 0
+    }
+   ],
+   "why": "P(F) and P(L): 1 each. \\(P(S \\mid F,L)\\): 4 parent settings × 1 = 4. \\(P(T \\mid S)\\): 2. \\(P(V \\mid F)\\): 2. Total **10**, versus 31 for the full table.",
+   "hints": [
+    "Each small table needs one free number per setting of its causes (parents). Start with P(F): F has no parents, so how many settings is that?",
+    "Free numbers per table \\(= (2 - 1) \\times (\\text{number of parent settings})\\). Parent settings: P(F) none → 1, P(L) none → 1, \\(P(S \\mid F, L)\\): \\(2 \\cdot 2\\), \\(P(T \\mid S)\\): 2, \\(P(V \\mid F)\\): 2.",
+    "Tables: 1, 1, 4, 2, 2. Total \\(= 1 + 1 + 4 + 2 + 2 = \\ ?\\)"
+   ],
+   "steps": "Each binary node needs one number, \\(P(\\text{node} = 1 \\mid \\text{parents})\\), for every setting of its parents.\n\n1. P(F): F has no parents, so 1 setting. Free numbers \\(= 1 \\cdot 1 = 1\\).\n2. P(L): no parents. Free numbers \\(= 1\\).\n3. \\(P(S \\mid F, L)\\): F and L are binary, so \\(2 \\cdot 2 = 4\\) parent settings. Free numbers \\(= 1 \\cdot 4 = 4\\).\n4. \\(P(T \\mid S)\\): S is binary, so 2 settings. Free numbers \\(= 2\\).\n5. \\(P(V \\mid F)\\): F is binary, so 2 settings. Free numbers \\(= 2\\).\n6. Total \\(= 1 + 1 + 4 + 2 + 2 = 10\\).\n7. Compare: the full table needed 31.\n\n**Answer:** P(F) = 1, P(L) = 1, \\(P(S \\mid F, L)\\) = 4, \\(P(T \\mid S)\\) = 2, \\(P(V \\mid F)\\) = 2, total = 10"
+  },
+  {
+   "k": "insight",
+   "t": "**You just built a Bayesian network.** It is a DAG (directed graph, no cycles). Each node stores \\(P(\\text{node} \\mid \\text{its parents})\\), and the joint is their product:\n\n$$P(x_1, \\dots, x_m) = \\prod_{i} P(x_i \\mid x_{\\mathrm{pa}(i)})$$\n\nHere: \\(P(F) P(L) P(S \\mid F,L) P(T \\mid S) P(V \\mid F)\\).\n\n**Parameter count:** \\(k = \\sum_{i} (r_i - 1) \\prod_{j \\in \\mathrm{pa}(i)} r_j\\), where ri is the number of values of node i. Fewer edges means fewer parameters."
+  },
+  {
+   "k": "n",
+   "q": "Now: when does learning one fact change your belief about another?\n\nStart with a chain: Cloudy C → Rain R → Wet grass W. \\(P(R=1 \\mid C=1)\\) = 0.9, \\(P(R=1 \\mid C=0)\\) = 0.2. \\(P(W=1 \\mid R=1)\\) = 0.8, \\(P(W=1 \\mid R=0)\\) = 0.1.\n\nFind \\(P(W=1 \\mid C=1)\\) and \\(P(W=1 \\mid C=0)\\) by summing over R.",
+   "f": [
+    {
+     "l": "\\(P(W=1 \\mid C=1)\\)",
+     "a": 0.73
+    },
+    {
+     "l": "\\(P(W=1 \\mid C=0)\\)",
+     "a": 0.24
+    }
+   ],
+   "why": "C=1: \\(0.9(0.8) + 0.1(0.1)\\) = **0.73**. C=0: \\(0.2(0.8) + 0.8(0.1)\\) = **0.24**. So C tells you about W: they are dependent.",
+   "hints": [
+    "Use the law of total probability: split on the hidden middle variable R. Start by writing the two cases R = 1 and R = 0 for C = 1.",
+    "$$P(W=1 \\mid C=1) = 0.9 \\cdot 0.8 + 0.1 \\cdot 0.1$$ $$P(W=1 \\mid C=0) = 0.2 \\cdot 0.8 + 0.8 \\cdot 0.1$$",
+    "C = 1: \\(0.72 + 0.01 = \\ ?\\). C = 0: \\(0.16 + 0.08 = \\ ?\\)"
+   ],
+   "steps": "Sum over the middle variable R: \\(P(W=1 \\mid c) = \\sum_r P(r \\mid c) P(W=1 \\mid r)\\).\n\n1. For C = 1: \\(P(R=1 \\mid C=1) = 0.9\\), so \\(P(R=0 \\mid C=1) = 1 - 0.9 = 0.1\\).\n2. \\(P(W=1 \\mid C=1) = 0.9 \\cdot 0.8 + 0.1 \\cdot 0.1\\).\n3. \\(0.9 \\cdot 0.8 = 0.72\\) and \\(0.1 \\cdot 0.1 = 0.01\\).\n4. \\(0.72 + 0.01 = 0.73\\).\n5. For C = 0: \\(P(R=1 \\mid C=0) = 0.2\\), so \\(P(R=0 \\mid C=0) = 0.8\\).\n6. \\(P(W=1 \\mid C=0) = 0.2 \\cdot 0.8 + 0.8 \\cdot 0.1\\).\n7. \\(0.2 \\cdot 0.8 = 0.16\\) and \\(0.8 \\cdot 0.1 = 0.08\\).\n8. \\(0.16 + 0.08 = 0.24\\).\n9. The two values differ, so C and W are dependent.\n\n**Answer:** \\(P(W=1 \\mid C=1)\\) = 0.73, \\(P(W=1 \\mid C=0)\\) = 0.24"
+  },
+  {
+   "k": "m",
+   "q": "Same chain. Now you are told it rained (R = 1). Does also learning whether it was cloudy change P(W=1)?",
+   "o": [
+    "Yes: cloudy raises it to 0.73",
+    "No: \\(P(W=1 \\mid R=1, C)\\) = 0.8 for either value of C",
+    "Yes: cloudy lowers it",
+    "Cannot tell without P(C)"
+   ],
+   "a": 1,
+   "why": "W depends on C only through R. Given R = 1, P(W=1) = 0.8 whatever C is. **Observing the middle of a chain blocks it.**",
+   "hints": [
+    "Look at which variables W's table conditions on. Start by writing \\(P(W=1 \\mid R=1, C)\\) and asking whether C appears in W's table at all.",
+    "W's table is \\(P(W \\mid R)\\) only. So \\(P(W=1 \\mid R=1, C=1)\\) and \\(P(W=1 \\mid R=1, C=0)\\) are both read from the row R = 1. Check each option against that.",
+    "Both values equal the R = 1 row of W's table. That rules out the two 'Yes' options. 'Cannot tell without P(C)' is wrong too, since P(C) never enters. What number is in that row?"
+   ],
+   "steps": "Use the chain structure: W only listens to R.\n\n1. W's table is \\(P(W \\mid R)\\). C is not one of W's parents.\n2. Given R = 1, \\(P(W=1 \\mid R=1, C=1) = P(W=1 \\mid R=1) = 0.8\\).\n3. Given R = 1, \\(P(W=1 \\mid R=1, C=0) = P(W=1 \\mid R=1) = 0.8\\).\n4. The value is 0.8 either way, so learning C adds nothing once R is known.\n\n**Answer:** No: \\(P(W=1 \\mid R=1, C)\\) = 0.8 for either value of C.\n\nWhy the others are wrong:\n- \"Cloudy raises it to 0.73\": 0.73 is \\(P(W=1 \\mid C=1)\\) when R is unknown, not when R is given.\n- \"Cloudy lowers it\": C cannot move it at all once R is fixed.\n- \"Cannot tell without P(C)\": P(C) never appears in \\(P(W \\mid R, C)\\)."
+  },
+  {
+   "k": "m",
+   "q": "A fork: Fever V ← Flu F → Sneezing S. Question 1: a patient has a fever; does that change P(sneezing)? Question 2: you already know the patient has the flu; does the fever still change P(sneezing)?",
+   "o": [
+    "Yes, then No",
+    "Yes, then Yes",
+    "No, then No",
+    "No, then Yes"
+   ],
+   "a": 0,
+   "why": "**Yes, then No.** Fever raises P(F), which raises P(S). Once F is known, V and S each depend only on F. **Observing the common cause blocks a fork**, just like the chain.",
+   "hints": [
+    "This is a fork: Flu is the common cause. Start with question 1: does a fever change your belief about flu?",
+    "Q1: V raises P(F), and F raises P(S). Q2: with F known, S's table is \\(P(S \\mid F)\\) and V is not in it. Check each option's pair against these two answers.",
+    "Q1 is Yes, so the two 'No, then …' options are out. For Q2, does V appear in \\(P(S \\mid F)\\)?"
+   ],
+   "steps": "Trace the path V ← F → S, first with F unknown, then with F known.\n\n1. Q1: F is unknown. A fever is evidence for flu, so it raises P(F = 1).\n2. A higher P(F = 1) raises P(S = 1), because flu causes sneezing. So Q1 is Yes.\n3. Q2: F is known. Sneezing depends only on F through \\(P(S \\mid F)\\).\n4. V adds nothing once F is fixed, so Q2 is No.\n5. Rule: observing the common cause blocks a fork.\n\n**Answer:** Yes, then No.\n\nWhy the others are wrong:\n- \"Yes, then Yes\": once F is known, V says nothing more about S.\n- \"No, then No\": with F unknown, fever is evidence for flu, which changes P(S).\n- \"No, then Yes\": this is the collider pattern, not the fork."
+  },
+  {
+   "k": "n",
+   "q": "Now a collider: Flu F → Sneezing S ← Allergy L. P(F=1) = 0.2, P(L=1) = 0.3, independent causes.\n\n| F | L | \\(P(S=1 \\mid F,L)\\) |\n|---|---|---|\n| 0 | 0 | 0.05 |\n| 0 | 1 | 0.7 |\n| 1 | 0 | 0.8 |\n| 1 | 1 | 0.95 |\n\nCompute: (1) \\(P(F=1 \\mid L=1)\\), nothing else known. (2) \\(P(F=1 \\mid S=1)\\). (3) \\(P(F=1 \\mid S=1, L=1)\\).",
+   "f": [
+    {
+     "l": "\\(P(F=1 \\mid L=1)\\)",
+     "a": 0.2
+    },
+    {
+     "l": "\\(P(F=1 \\mid S=1)\\)",
+     "a": 0.463013698630137
+    },
+    {
+     "l": "\\(P(F=1 \\mid S=1, L=1)\\)",
+     "a": 0.25333333333333335
+    }
+   ],
+   "why": "(1) Summing S out leaves P(F)P(L), so **0.2**: no change. (2) Numerator \\(0.2(0.3 \\cdot 0.95 + 0.7 \\cdot 0.8) = 0.169\\). F=0 term \\(0.8(0.3 \\cdot 0.7 + 0.7 \\cdot 0.05) = 0.196\\). Ratio \\(\\frac{0.169}{0.365}\\) ≈ **0.463**. (3) \\(\\frac{0.19}{0.19 + 0.56} = \\frac{0.19}{0.75}\\) ≈ **0.253**.",
+   "hints": [
+    "Each part is Bayes' rule on the joint \\(P(F)P(L)P(S \\mid F,L)\\). For (1), start by summing S out of the joint and see what is left.",
+    "(1) \\(\\sum_s P(s \\mid F,L) = 1\\), leaving \\(P(F)P(L)\\). (2) $$P(F=1 \\mid S=1) = \\frac{0.2(0.3 \\cdot 0.95 + 0.7 \\cdot 0.8)}{0.2(0.3 \\cdot 0.95 + 0.7 \\cdot 0.8) + 0.8(0.3 \\cdot 0.7 + 0.7 \\cdot 0.05)}$$ (3) $$P(F=1 \\mid S=1, L=1) = \\frac{0.2 \\cdot 0.95}{0.2 \\cdot 0.95 + 0.8 \\cdot 0.7}$$",
+    "(1) = P(F=1) = ?. (2) \\(= \\frac{0.169}{0.169 + 0.196} = \\frac{0.169}{0.365} = \\ ?\\). (3) \\(= \\frac{0.19}{0.19 + 0.56} = \\frac{0.19}{0.75} = \\ ?\\)"
+   ],
+   "steps": "Use Bayes' rule on the factorized joint \\(P(F)P(L)P(S \\mid F,L)\\).\n\n**(1) \\(P(F=1 \\mid L=1)\\)**\n1. Sum S out: \\(\\sum_s P(s \\mid F, L) = 1\\), so \\(P(F, L) = P(F)P(L)\\).\n2. F and L are independent, so \\(P(F=1 \\mid L=1) = P(F=1) = 0.2\\).\n\n**(2) \\(P(F=1 \\mid S=1)\\)**\n3. For F = 1, sum over L: \\(0.3 \\cdot 0.95 + 0.7 \\cdot 0.8 = 0.285 + 0.56 = 0.845\\).\n4. Numerator \\(= 0.2 \\cdot 0.845 = 0.169\\).\n5. For F = 0, sum over L: \\(0.3 \\cdot 0.7 + 0.7 \\cdot 0.05 = 0.21 + 0.035 = 0.245\\).\n6. F = 0 term \\(= 0.8 \\cdot 0.245 = 0.196\\).\n7. Denominator \\(= 0.169 + 0.196 = 0.365\\).\n8. \\(P(F=1 \\mid S=1) = \\frac{0.169}{0.365} \\approx 0.4630\\).\n\n**(3) \\(P(F=1 \\mid S=1, L=1)\\)**\n9. Fix L = 1. F = 1 term: \\(0.2 \\cdot 0.95 = 0.19\\). (P(L=1) cancels top and bottom.)\n10. F = 0 term: \\(0.8 \\cdot 0.7 = 0.56\\).\n11. Denominator \\(= 0.19 + 0.56 = 0.75\\).\n12. \\(P(F=1 \\mid S=1, L=1) = \\frac{0.19}{0.75} \\approx 0.2533\\).\n\n**Answer:** (1) 0.20, (2) 0.46, (3) 0.25"
+  },
+  {
+   "k": "m",
+   "q": "What do you notice about F and L?",
+   "o": [
+    "They are dependent always",
+    "They are independent always",
+    "Independent until S is observed; then learning L = 1 lowers P(F=1) from 0.463 to 0.253",
+    "Observing S blocks them, like in the chain"
+   ],
+   "a": 2,
+   "why": "Alone, L says nothing about F. Once you see the sneeze, an allergy **explains it away**, so flu becomes less likely. **A collider is blocked by default and opens when it is observed.**",
+   "hints": [
+    "Compare the three numbers you computed. Start with (1): did knowing L alone move P(F=1) away from 0.2?",
+    "(1) shows P(F=1) stays 0.2 when only L is known. (2) → (3) shows P(F=1) going from 0.463 to 0.253 once S is known and L = 1 is added. Check which option says both facts.",
+    "'Dependent always' contradicts (1). 'Independent always' contradicts (2) → (3). That leaves two options: does observing S block or open the link?"
+   ],
+   "steps": "Read the pattern off the three numbers from the last step.\n\n1. With nothing observed, learning L = 1 leaves P(F=1) at 0.2. So F and L are independent.\n2. Once S = 1 is observed, P(F=1) = 0.463.\n3. Adding L = 1 drops it to 0.253. So given S, L changes F: they are dependent.\n4. The allergy explains the sneeze away, so flu becomes less likely.\n5. Rule: a collider is blocked by default and opens when it is observed.\n\n**Answer:** Independent until S is observed; then learning L = 1 lowers P(F=1) from 0.463 to 0.253.\n\nWhy the others are wrong:\n- \"Dependent always\": result (1) shows no change with S unobserved.\n- \"Independent always\": results (2) → (3) show a change once S is observed.\n- \"Observing S blocks them\": it is the reverse; observing a collider opens the path."
+  },
+  {
+   "k": "insight",
+   "t": "**The three triples.**\n\n| Triple | Shape | Blocked when |\n|---|---|---|\n| Chain | X → Z → Y | Z is given |\n| Fork | X ← Z → Y | Z is given |\n| Collider | X → Z ← Y | Z AND all its descendants are NOT given |\n\nThe collider is the odd one (explaining away). \\(X \\perp Y\\) does not imply \\(X \\perp Y \\mid Z\\)."
+  },
+  {
+   "k": "m",
+   "q": "Full network: F → S, L → S, S → T, F → V. You observe only that the patient used tissues (T = 1), not whether they sneezed. Are F and L still independent given T?",
+   "o": [
+    "Independent: T is not the collider S",
+    "Dependent: T is evidence about S, so it opens the collider"
+   ],
+   "a": 1,
+   "why": "**Dependent.** T is a descendant of S, so seeing T acts like partial evidence of S and opens the collider. That is why the table says 'S and all its descendants'.",
+   "hints": [
+    "T is a child of the collider S. Start by asking: what does seeing T = 1 tell you about S?",
+    "T = 1 makes S = 1 more likely. A collider opens when it or any of its descendants is observed. Check which option uses that rule.",
+    "The 'Independent' option only looks at whether T itself is the collider. Is T a descendant of S?"
+   ],
+   "steps": "Use the collider rule: the path opens if the collider or any descendant of it is observed.\n\n1. F → S ← L is a collider at S.\n2. T is a child of S, so T is a descendant of S.\n3. Seeing T = 1 is partial evidence that S = 1.\n4. Partial evidence about S lets explaining away happen between F and L.\n5. So the collider path opens and F, L become dependent given T.\n\n**Answer:** Dependent: T is evidence about S, so it opens the collider.\n\nWhy the other is wrong:\n- \"Independent: T is not the collider S\": the rule covers the collider and all its descendants, not the collider alone."
+  },
+  {
+   "k": "insight",
+   "t": "**d-separation (class method)** turns the triples into a graph check. To test \\(X \\perp Y \\mid Z\\):\n1. Keep only X, Y, Z and their ancestors. Delete every other node. (A collider with no observed descendant gets deleted: blocked.)\n2. Moralize: connect every pair of parents that share a child. (This is the explaining-away link.)\n3. Drop arrow directions.\n4. Delete the nodes in Z. X and Y disconnected → independent. Otherwise not.\n\nCheck: \\(F \\perp L \\mid T\\) keeps F, L, S, T, marries F–L, so they are **not** independent."
+  },
+  {
+   "k": "m",
+   "q": "Use the 4 steps on F → S, L → S, S → T, F → V. Is \\(V \\perp L \\mid T\\)?",
+   "o": [
+    "True",
+    "False"
+   ],
+   "a": 1,
+   "why": "Kept: V, L, T, S, F (all). Marry F–L (share S). Undirect, remove T: path V–F–L remains. **False.** (With nothing given, only V, L, F are kept, there is no marriage, and \\(V \\perp L\\) holds.)",
+   "hints": [
+    "Use the 4-step d-separation check. Start with step 1: list V, L, T and every ancestor of them.",
+    "Ancestors: V has F; T has S, and S has F and L. So keep V, L, T, S, F. Then marry parents that share a child, drop directions, and delete T.",
+    "F and L share child S, so add F–L. Undirected edges: F–S, L–S, S–T, F–V, F–L. After deleting T, is there still a path from V to L?"
+   ],
+   "steps": "Run the 4-step d-separation check for \\(V \\perp L \\mid T\\).\n\n1. Ancestors of V: F. Ancestors of T: S, F, L. L has none.\n2. Kept nodes: V, L, T, S, F (all five).\n3. Moralize: F and L are both parents of S, so add edge F–L.\n4. Drop directions: edges F–S, L–S, S–T, F–V, F–L.\n5. Delete T. Remaining edges: F–S, L–S, F–V, F–L.\n6. Path V–F–L exists, so V and L are connected.\n7. Connected means not independent.\n\n**Answer:** False.\n\nWhy \"True\" is wrong: it would hold with nothing given (then only V, L, F are kept, there is no marriage, and V, L are cut off), but T pulls in S and the F–L marriage."
+  },
+  {
+   "k": "m",
+   "q": "Back to numbers. You want \\(P(L=1 \\mid S=1)\\) in the full network. Write \\(P(L=1, S=1) = \\sum_{F, T, V} P(F)P(L)P(S \\mid F,L)P(T \\mid S)P(V \\mid F)\\). Which tables actually affect the answer?",
+   "o": [
+    "All five",
+    "P(F), P(L), \\(P(S \\mid F,L)\\) only",
+    "P(L), \\(P(S \\mid F,L)\\) only",
+    "P(L), \\(P(S \\mid F,L)\\), \\(P(T \\mid S)\\)"
+   ],
+   "a": 1,
+   "why": "\\(\\sum_t P(t \\mid S) = 1\\) and \\(\\sum_v P(v \\mid F) = 1\\), so T and V drop out: they are not ancestors of L or S. F is an ancestor and must be summed out. Answer: **P(F), P(L), \\(P(S \\mid F,L)\\)**.",
+   "hints": [
+    "Push each sum as far right as it goes. Start with T: which tables contain T, and what is \\(\\sum_t P(t \\mid S)\\)?",
+    "\\(\\sum_t P(t \\mid S) = 1\\) and \\(\\sum_v P(v \\mid F) = 1\\). After those drop, the sum is \\(\\sum_F P(F) P(L) P(S \\mid F, L)\\). Check which option lists exactly those tables.",
+    "T and V are gone, so the two options with all five tables or with \\(P(T \\mid S)\\) are out. F is still summed out: does P(F) stay or go?"
+   ],
+   "steps": "Drop every table whose variable sums to 1 and is not an ancestor of the query or evidence.\n\n1. Write \\(P(L=1, S=1) = \\sum_F \\sum_T \\sum_V P(F)P(L)P(S \\mid F,L)P(T \\mid S)P(V \\mid F)\\).\n2. Only \\(P(T \\mid S)\\) has T, so pull it to the right: \\(\\sum_t P(t \\mid S) = 1\\).\n3. Only \\(P(V \\mid F)\\) has V: \\(\\sum_v P(v \\mid F) = 1\\).\n4. What is left: \\(\\sum_F P(F) P(L) P(S \\mid F, L)\\).\n5. F is an ancestor of S, so P(F) still weighs the sum. It stays.\n\n**Answer:** P(F), P(L), \\(P(S \\mid F,L)\\) only.\n\nWhy the others are wrong:\n- \"All five\": T and V sum to 1 and drop out.\n- \"P(L), \\(P(S \\mid F,L)\\) only\": F must be summed out with P(F) as its weight.\n- \"… \\(P(T \\mid S)\\)\": T is not observed and sums to 1."
+  },
+  {
+   "k": "n",
+   "q": "Compute \\(P(L=1 \\mid S=1)\\) with the collider numbers above (P(F=1) = 0.2, P(L=1) = 0.3, same \\(P(S=1 \\mid F, L)\\) table).",
+   "f": [
+    {
+     "l": "\\(P(S=1 \\mid L=1)\\)",
+     "a": 0.75
+    },
+    {
+     "l": "\\(P(S=1 \\mid L=0)\\)",
+     "a": 0.2
+    },
+    {
+     "l": "P(L=1, S=1)",
+     "a": 0.225
+    },
+    {
+     "l": "P(S=1)",
+     "a": 0.365
+    },
+    {
+     "l": "\\(P(L=1 \\mid S=1)\\)",
+     "a": 0.6164383561643836
+    }
+   ],
+   "why": "L=1: \\(0.8(0.7) + 0.2(0.95)\\) = **0.75**. L=0: \\(0.8(0.05) + 0.2(0.8)\\) = **0.2**. Numerator \\(0.3 \\cdot 0.75\\) = **0.225**. Denominator \\(0.225 + 0.7 \\cdot 0.2\\) = **0.365**. Ratio ≈ **0.616**, up from 0.3.",
+   "hints": [
+    "This is Bayes' rule with F as a hidden variable. Start by summing F out of \\(P(S=1 \\mid F, L=1)\\), weighting by P(F).",
+    "$$P(S=1 \\mid L=1) = 0.8 \\cdot 0.7 + 0.2 \\cdot 0.95, \\quad P(S=1 \\mid L=0) = 0.8 \\cdot 0.05 + 0.2 \\cdot 0.8$$ Then \\(P(L=1, S=1) = 0.3 \\cdot P(S=1 \\mid L=1)\\), \\(P(S=1) = 0.3 \\cdot P(S=1 \\mid L=1) + 0.7 \\cdot P(S=1 \\mid L=0)\\).",
+    "\\(P(S=1 \\mid L=1) = 0.75\\), \\(P(S=1 \\mid L=0) = 0.2\\), numerator \\(= 0.225\\), \\(P(S=1) = 0.225 + 0.14 = 0.365\\). Last step: \\(\\frac{0.225}{0.365} = \\ ?\\)"
+   ],
+   "steps": "Use Bayes' rule: sum out F first, then divide the L = 1 term by the total.\n\n1. L = 1: \\(P(S=1 \\mid L=1) = 0.8 \\cdot 0.7 + 0.2 \\cdot 0.95\\).\n2. \\(0.8 \\cdot 0.7 = 0.56\\) and \\(0.2 \\cdot 0.95 = 0.19\\), so \\(0.56 + 0.19 = 0.75\\).\n3. L = 0: \\(P(S=1 \\mid L=0) = 0.8 \\cdot 0.05 + 0.2 \\cdot 0.8\\).\n4. \\(0.8 \\cdot 0.05 = 0.04\\) and \\(0.2 \\cdot 0.8 = 0.16\\), so \\(0.04 + 0.16 = 0.2\\).\n5. Numerator: \\(P(L=1, S=1) = 0.3 \\cdot 0.75 = 0.225\\).\n6. L = 0 term: \\(0.7 \\cdot 0.2 = 0.14\\).\n7. \\(P(S=1) = 0.225 + 0.14 = 0.365\\).\n8. \\(P(L=1 \\mid S=1) = \\frac{0.225}{0.365} \\approx 0.6164\\).\n9. The sneeze raised P(L=1) from 0.3 to about 0.62.\n\n**Answer:** 0.75, 0.20, 0.225, 0.365, 0.62"
+  },
+  {
+   "k": "n",
+   "q": "Where do the tables come from? 8 patient records of (F, L, S):\n\n(0,1,1) ×3, (0,1,0) ×1, (0,0,0) ×3, (1,0,1) ×1.\n\nYour best guess for \\(P(S=1 \\mid F=0, L=1)\\), and for \\(P(S=1 \\mid F=0, L=0)\\)?",
+   "f": [
+    {
+     "l": "\\(\\hat{P}(S=1 \\mid F=0, L=1)\\)",
+     "a": 0.75
+    },
+    {
+     "l": "\\(\\hat{P}(S=1 \\mid F=0, L=0)\\)",
+     "a": 0
+    }
+   ],
+   "why": "F=0, L=1: 4 rows, 3 sneezed → **3/4**. F=0, L=0: 3 rows, none sneezed → **0**. This count ratio is the MLE. (F=1, L=1 has no rows, so its MLE is undefined.)",
+   "hints": [
+    "The MLE of a conditional table is a count ratio. Start by picking out only the records with F = 0 and L = 1.",
+    "$$\\hat{P}(S=1 \\mid F=0, L=1) = \\frac{n(S=1, F=0, L=1)}{n(F=0, L=1)}, \\quad \\hat{P}(S=1 \\mid F=0, L=0) = \\frac{n(S=1, F=0, L=0)}{n(F=0, L=0)}$$",
+    "F=0, L=1 rows: (0,1,1) ×3 and (0,1,0) ×1, so \\(\\frac{3}{4} = \\ ?\\). F=0, L=0 rows: (0,0,0) ×3, so \\(\\frac{0}{3} = \\ ?\\)"
+   ],
+   "steps": "The MLE is the fraction of matching-parent rows where S = 1.\n\n1. Rows with F = 0, L = 1: (0,1,1) ×3 and (0,1,0) ×1, so 4 rows.\n2. Of those, S = 1 in 3 rows.\n3. \\(\\hat{P}(S=1 \\mid F=0, L=1) = \\frac{3}{4} = 0.75\\).\n4. Rows with F = 0, L = 0: (0,0,0) ×3, so 3 rows.\n5. Of those, S = 1 in 0 rows.\n6. \\(\\hat{P}(S=1 \\mid F=0, L=0) = \\frac{0}{3} = 0\\).\n\n**Answer:** 0.75 and 0"
+  },
+  {
+   "k": "insight",
+   "t": "**The recipe you just derived.**\n1. **Factorize:** \\(P(\\text{all}) = \\prod_{i} P(x_i \\mid \\text{parents of } x_i)\\); count \\(k = \\sum_{i} (r_i - 1) \\prod_{j \\in \\mathrm{pa}(i)} r_j\\), where \\(i\\) runs over the nodes and \\(j\\) over node \\(i\\)'s parents.\n2. **Independence:** ancestral graph, marry parents, undirect, remove given, check for a path.\n3. **Inference:** \\(P(q \\mid e) = \\frac{P(q, e)}{P(e)}\\); sum hidden variables, drop non-ancestors, denominator = numerator summed over q.\n4. **Learning (MLE):** \\(\\hat{P}(x \\mid u) = \\frac{n(x, u)}{n(u)}\\); undefined if n(u) = 0."
+  }
+ ]
+}

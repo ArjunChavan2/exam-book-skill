@@ -1,0 +1,607 @@
+{
+ "items": [
+  {
+   "k": "n",
+   "q": "Drill: γ = 1/2 and r_t = 2 for every t ≥ 3 (0 before). What is the discounted return?",
+   "f": [
+    {
+     "l": "return",
+     "a": 0.5
+    }
+   ],
+   "why": "\\(\\frac{2 \\cdot (1/2)^3}{1-1/2} = \\frac{0.25}{0.5} = 0.5\\).",
+   "hints": [
+    "A constant stream that starts late. Use the tail formula \\(\\frac{c\\,\\gamma^m}{1-\\gamma}\\). Start by reading off c, m and γ.",
+    "c = 2, m = 3, γ = 1/2: \\(\\frac{2 \\cdot (1/2)^3}{1 - 1/2}\\).",
+    "\\((1/2)^3 = 0.125\\), so the top is 0.25 and the bottom is 0.5: \\(\\frac{0.25}{0.5} = \\ ?\\)"
+   ],
+   "steps": "Use the tail formula \\(\\frac{c\\,\\gamma^m}{1-\\gamma}\\) for a constant reward c from step m on.\n\n1. c = 2, m = 3, γ = 1/2.\n2. \\(\\gamma^3 = (1/2)^3 = 0.125\\).\n3. Numerator: \\(2 \\cdot 0.125 = 0.25\\).\n4. Denominator: \\(1 - 0.5 = 0.5\\).\n5. \\(\\frac{0.25}{0.5} = 0.5\\).\n\n**Answer:** 0.5"
+  },
+  {
+   "k": "n",
+   "q": "Drill: one value-iteration backup. R(s,a) = 1, γ = 0.9. Action a leads to s' w.p. 0.6 and s'' w.p. 0.4. \\(Q_k(s',\\cdot) = (2, 5)\\), \\(Q_k(s'',\\cdot) = (3, 1)\\). Find \\(Q_{k+1}(s,a)\\).",
+   "f": [
+    {
+     "l": "\\(Q_{k+1}(s,a)\\)",
+     "a": 4.78
+    }
+   ],
+   "why": "Maxes: 5 and 3. \\(1 + 0.9(0.6 \\cdot 5 + 0.4 \\cdot 3) = 1 + 0.9 \\cdot 4.2 = 4.78\\).",
+   "hints": [
+    "This is one value-iteration backup. Start by taking the max of each next state's row of \\(Q_k\\).",
+    "Maxes: s' → 5, s'' → 3. Then \\(Q_{k+1}(s,a) = 1 + 0.9(0.6 \\cdot 5 + 0.4 \\cdot 3)\\).",
+    "\\(0.6 \\cdot 5 + 0.4 \\cdot 3 = 3 + 1.2 = 4.2\\), and \\(0.9 \\cdot 4.2 = 3.78\\). So the answer is \\(1 + 3.78 = \\ ?\\)"
+   ],
+   "steps": "Use the value-iteration backup: max each next-state row, average by Pr, multiply by γ, add R.\n\n1. \\(\\max Q_k(s',\\cdot) = \\max(2,5) = 5\\).\n2. \\(\\max Q_k(s'',\\cdot) = \\max(3,1) = 3\\).\n3. Average by Pr: \\(0.6 \\cdot 5 + 0.4 \\cdot 3 = 3 + 1.2 = 4.2\\).\n4. Times γ: \\(0.9 \\cdot 4.2 = 3.78\\).\n5. Add R: \\(1 + 3.78 = 4.78\\).\n\n**Answer:** 4.78"
+  },
+  {
+   "k": "n",
+   "q": "Drill: ε-greedy with k = 5 arms and ε = 0.1. Give P(pick the greedy arm) and P(pick one specific other arm).",
+   "f": [
+    {
+     "l": "P(greedy)",
+     "a": 0.92
+    },
+    {
+     "l": "P(other)",
+     "a": 0.02
+    }
+   ],
+   "why": "\\(P(\\text{greedy}) = 1 - 0.1 + \\frac{0.1}{5} = 0.92\\); each other arm \\(\\frac{0.1}{5} = 0.02\\).",
+   "hints": [
+    "There are two routes to an arm: greedy (chance 1−ε, only the greedy arm) and random (chance ε, split over k arms). Start with the random share per arm: \\(\\frac{\\varepsilon}{k}\\).",
+    "Random share: \\(\\frac{0.1}{5}\\). P(greedy) = \\((1 - 0.1) + \\frac{0.1}{5}\\). P(other) = \\(\\frac{0.1}{5}\\).",
+    "\\(\\frac{0.1}{5} = 0.02\\), so P(greedy) = \\(0.9 + 0.02 = \\ ?\\)"
+   ],
+   "steps": "Add the greedy route and the random route for each arm.\n\n1. Greedy route: \\(1 - \\varepsilon = 1 - 0.1 = 0.9\\), only to the greedy arm.\n2. Random route: \\(\\frac{\\varepsilon}{k} = \\frac{0.1}{5} = 0.02\\) to each of the 5 arms.\n3. P(greedy) = \\(0.9 + 0.02 = 0.92\\).\n4. P(one specific other arm) = 0.02.\n5. Check: \\(0.92 + 4 \\cdot 0.02 = 1\\).\n\n**Answer:** P(greedy) = 0.92, P(other) = 0.02"
+  },
+  {
+   "k": "h",
+   "t": "## Traps"
+  },
+  {
+   "k": "m",
+   "q": "With γ = 0 the agent only cares about the immediate reward.",
+   "o": [
+    "True",
+    "False"
+   ],
+   "a": 0,
+   "why": "True. Every term after r_0 is multiplied by \\(\\gamma^t = 0\\).",
+   "hints": [
+    "Look at the return \\(G = \\sum_t \\gamma^t r_t\\). Start by setting γ = 0 in each term.",
+    "Check each term: \\(\\gamma^0 r_0\\), \\(\\gamma^1 r_1\\), \\(\\gamma^2 r_2\\), ... with γ = 0. Which ones survive?",
+    "\\(\\gamma^0 = 1\\) (by convention \\(0^0 = 1\\)) and \\(\\gamma^t = 0\\) for t ≥ 1. So G = r_0 only. The answer starts with T."
+   ],
+   "steps": "Plug γ = 0 into the discounted return.\n\n1. \\(G = r_0 + \\gamma r_1 + \\gamma^2 r_2 + \\cdots\\).\n2. With γ = 0, every term from \\(r_1\\) on is multiplied by 0.\n3. So \\(G = r_0\\): only the immediate reward counts.\n\n**Answer:** True\n\nWhy False is wrong: no future reward has any weight when γ = 0."
+  },
+  {
+   "k": "m",
+   "q": "Value iteration can be run without knowing \\(\\Pr(s' \\mid s,a)\\).",
+   "o": [
+    "True",
+    "False"
+   ],
+   "a": 1,
+   "why": "False. The backup sums over \\(\\Pr(s' \\mid s,a)\\), so it needs the model; Q-learning is the model-free version.",
+   "hints": [
+    "Look at the right side of the value-iteration update and list what it needs.",
+    "The update is \\(Q_{k+1}(s,a) = R(s,a) + \\gamma \\sum_{s'} \\Pr(s' \\mid s,a) \\max_{a'} Q_k(s',a')\\). Does it use \\(\\Pr(s' \\mid s,a)\\)?",
+    "Yes, the sum is weighted by \\(\\Pr(s' \\mid s,a)\\), so you need the model. The answer starts with F."
+   ],
+   "steps": "Check what the value-iteration backup needs.\n\n1. Update: \\(Q_{k+1}(s,a) = R(s,a) + \\gamma \\sum_{s'} \\Pr(s' \\mid s,a) \\max_{a'} Q_k(s',a')\\).\n2. The sum weights each next state by \\(\\Pr(s' \\mid s,a)\\).\n3. So the transition model must be known.\n4. Q-learning is the model-free version: it uses sampled transitions instead.\n\n**Answer:** False\n\nWhy True is wrong: without Pr you cannot compute the average over next states."
+  },
+  {
+   "k": "m",
+   "q": "\\(Q^\\pi(s,a)\\) is only defined for a = π(s).",
+   "o": [
+    "True",
+    "False"
+   ],
+   "a": 1,
+   "why": "False. It is defined for every a: take a once, then follow π.",
+   "hints": [
+    "Recall what \\(Q^\\pi(s,a)\\) means in words: take action a first, then follow π.",
+    "\\(Q^\\pi(s,a) = R(s,a) + \\gamma \\sum_{s'} \\Pr(s' \\mid s,a)\\, V^\\pi(s')\\). Does anything in this formula need a = π(s)?",
+    "No: a is any action you try once. The answer starts with F."
+   ],
+   "steps": "Read the definition of \\(Q^\\pi\\).\n\n1. \\(Q^\\pi(s,a) = R(s,a) + \\gamma \\sum_{s'} \\Pr(s' \\mid s,a)\\, V^\\pi(s')\\).\n2. It means: take a once (any a), then follow π.\n3. Nothing requires a = π(s). When a = π(s), \\(Q^\\pi(s,a) = V^\\pi(s)\\).\n4. That is why we can compare \\(Q^\\pi(s,a)\\) across all a to improve π.\n\n**Answer:** False\n\nWhy True is wrong: policy improvement uses \\(Q^\\pi(s,a)\\) for actions π does not take."
+  },
+  {
+   "k": "m",
+   "q": "Total regret can be negative.",
+   "o": [
+    "True",
+    "False"
+   ],
+   "a": 1,
+   "why": "False. \\(\\mu^* \\ge \\mu(a_t)\\) every step, so each term is ≥ 0.",
+   "hints": [
+    "Write regret as a sum: \\(L_T = \\sum_t (\\mu^* - \\mu(a_t))\\). Start by asking the sign of one term.",
+    "μ* is the best true mean. For any pulled arm, compare \\(\\mu^*\\) with \\(\\mu(a_t)\\).",
+    "\\(\\mu^* \\ge \\mu(a_t)\\) always, so every term is ≥ 0 and the sum is ≥ 0. The answer starts with F."
+   ],
+   "steps": "Check the sign of each term in the regret sum.\n\n1. \\(L_T = \\sum_t (\\mu^* - \\mu(a_t))\\), using TRUE means.\n2. μ* is the largest true mean, so \\(\\mu^* \\ge \\mu(a_t)\\) for every arm.\n3. Each term is ≥ 0.\n4. A sum of terms ≥ 0 is ≥ 0.\n\n**Answer:** False\n\nWhy True is wrong: regret uses true means, not noisy rewards, so no term can be negative."
+  },
+  {
+   "k": "m",
+   "q": "In UCB, an arm not pulled for a long time gets a growing bonus.",
+   "o": [
+    "True",
+    "False"
+   ],
+   "a": 0,
+   "why": "True. ln t grows while \\(N_t(a)\\) stays fixed, so the bonus grows.",
+   "hints": [
+    "Recall the UCB bonus: it has \\(\\ln t\\) on top and \\(N_t(a)\\), the pull count of arm a, on the bottom.",
+    "The bonus is \\(\\sqrt{\\frac{\\ln t}{N_t(a)}}\\) (times a constant). If arm a is not pulled, \\(N_t(a)\\) stays fixed while t grows. What does the fraction do?",
+    "The top \\(\\ln t\\) grows and the bottom is fixed, so the bonus grows. The answer starts with T."
+   ],
+   "steps": "Track the UCB bonus for an arm that is not pulled.\n\n1. UCB bonus: \\(c\\sqrt{\\frac{\\ln t}{N_t(a)}}\\).\n2. Not pulling a keeps \\(N_t(a)\\) fixed.\n3. Time t keeps increasing, so \\(\\ln t\\) increases.\n4. A growing top over a fixed bottom grows.\n5. So neglected arms eventually get pulled again.\n\n**Answer:** True\n\nWhy False is wrong: the bonus only shrinks when \\(N_t(a)\\) grows, which needs a pull."
+  },
+  {
+   "k": "m",
+   "q": "If rewards have zero variance, greedy can do as well as ε-greedy.",
+   "o": [
+    "True",
+    "False"
+   ],
+   "a": 0,
+   "why": "True. One pull gives the exact mean, so little exploration is needed (Discussion 14).",
+   "hints": [
+    "Ask why we explore at all: to learn arm means from noisy rewards. Start by asking how noisy a zero-variance reward is.",
+    "Zero variance means every pull of an arm gives exactly its mean. How many pulls do you need to know that mean?",
+    "One pull per arm pins down its mean exactly, so after that there is little left to explore. The answer starts with T."
+   ],
+   "steps": "Think about what exploration buys when rewards have no noise.\n\n1. Exploration exists to learn the true means from noisy samples.\n2. Zero variance: every pull of arm a returns exactly μ(a).\n3. One pull per arm gives the exact means.\n4. After that, greedy picks the truly best arm forever, while ε-greedy keeps wasting an ε fraction on random arms.\n5. So greedy (after trying each arm once) can do as well or better (Discussion 14).\n\n**Answer:** True\n\nWhy False is wrong: ε-greedy's extra exploration gives no new information when rewards are exact."
+  },
+  {
+   "k": "h",
+   "t": "## Your turn\n\n**(a)** Plan A: r_0 = 3, r_t = 1 for t ≥ 1. Plan B: r_0 = r_1 = 0, r_t = 5 for t ≥ 2. Find both returns and the range of γ ∈ (0,1) where B is at least as good.\n\n**(b)** γ = 0.8. States A, B, C. Actions left, right.\nA-left: reward 2, stay in A. A-right: reward 0, go to B. B-left: reward 0, go to A. B-right: reward 6, go to C w.p. ½ or stay in B w.p. ½. C: absorbing, reward 0.\nπ = right everywhere. Find \\(V^\\pi(A)\\), \\(V^\\pi(B)\\), \\(Q^\\pi(A, \\text{left})\\). Is π greedy with respect to \\(Q^\\pi\\) at A?\n\n**(c)** From \\(Q_0 = 0\\), compute \\(Q_2\\) for all four non-C pairs.\n\n**(d)** 4 arms, true means μ = (1, 2, 1.5, 2.5). History: (1,1), (2,0), (3,2), (3,0), (2,3), (1,0), (2,3). Find \\(Q_8\\) for all arms (unpulled = 0), the greedy arm, P(each arm) under ε-greedy with ε = 0.2, and the regret so far."
+  },
+  {
+   "k": "n",
+   "q": "(a) Evaluate both returns at γ = 0.5.",
+   "f": [
+    {
+     "l": "A at γ=0.5",
+     "a": 4.0
+    },
+    {
+     "l": "B at γ=0.5",
+     "a": 2.5
+    }
+   ],
+   "why": "\\(A = 3 + \\frac{\\gamma}{1-\\gamma} = \\frac{3-2\\gamma}{1-\\gamma}\\) → 4 at γ = 0.5. \\(B = \\frac{5\\gamma^2}{1-\\gamma}\\) → 2.5. So B loses at γ = 0.5.",
+   "hints": [
+    "Each plan is a head plus a constant tail. Use \\(\\frac{c\\,\\gamma^m}{1-\\gamma}\\) for each tail. Start with A: r_0 = 3, then a tail of 1s from m = 1.",
+    "\\(A = 3 + \\frac{1 \\cdot 0.5}{1 - 0.5}\\). \\(B = \\frac{5 \\cdot 0.5^2}{1 - 0.5}\\).",
+    "\\(\\frac{0.5}{0.5} = 1\\), so \\(A = 3 + 1 = \\ ?\\). \\(\\frac{5 \\cdot 0.25}{0.5} = \\frac{1.25}{0.5} = \\ ?\\)"
+   ],
+   "steps": "Write each return as head + \\(\\frac{c\\,\\gamma^m}{1-\\gamma}\\), then plug in γ = 0.5.\n\n1. A: head r_0 = 3, tail c = 1 from m = 1: \\(A = 3 + \\frac{\\gamma}{1-\\gamma}\\).\n2. B: no head, tail c = 5 from m = 2: \\(B = \\frac{5\\gamma^2}{1-\\gamma}\\).\n3. \\(1 - \\gamma = 0.5\\).\n4. A: \\(\\frac{0.5}{0.5} = 1\\), so \\(A = 3 + 1 = 4\\).\n5. B: \\(\\gamma^2 = 0.25\\), \\(5 \\cdot 0.25 = 1.25\\), \\(\\frac{1.25}{0.5} = 2.5\\).\n\n**Answer:** A = 4, B = 2.5"
+  },
+  {
+   "k": "n",
+   "q": "(a) B ≥ A exactly when γ ≥ γ₀ (within (0,1)). Find γ₀ and the common return value at γ₀.",
+   "f": [
+    {
+     "l": "γ₀",
+     "a": 0.6
+    },
+    {
+     "l": "return at γ₀",
+     "a": 4.5
+    }
+   ],
+   "why": "\\(5\\gamma^2 \\ge 3 - 2\\gamma \\iff (5\\gamma - 3)(\\gamma + 1) \\ge 0 \\iff \\gamma \\ge \\frac{3}{5}\\). Answer γ ∈ [3/5, 1). At γ = 3/5: A = B = 9/2.",
+   "hints": [
+    "Set B ≥ A using the formulas from (a): \\(\\frac{5\\gamma^2}{1-\\gamma} \\ge 3 + \\frac{\\gamma}{1-\\gamma}\\). Start by multiplying both sides by 1−γ > 0.",
+    "After multiplying: \\(5\\gamma^2 \\ge 3(1-\\gamma) + \\gamma = 3 - 2\\gamma\\). Move everything left: \\(5\\gamma^2 + 2\\gamma - 3 \\ge 0\\). Factor it.",
+    "\\(5\\gamma^2 + 2\\gamma - 3 = (5\\gamma - 3)(\\gamma + 1)\\). Since γ + 1 > 0, you need \\(5\\gamma - 3 \\ge 0\\), so γ₀ = ? Then plug γ₀ into A."
+   ],
+   "steps": "Set B ≥ A, clear the denominator (1−γ > 0, sign stays), and solve the quadratic.\n\n1. \\(A = 3 + \\frac{\\gamma}{1-\\gamma}\\), \\(B = \\frac{5\\gamma^2}{1-\\gamma}\\).\n2. Want \\(\\frac{5\\gamma^2}{1-\\gamma} \\ge 3 + \\frac{\\gamma}{1-\\gamma}\\).\n3. Multiply by 1−γ > 0: \\(5\\gamma^2 \\ge 3(1-\\gamma) + \\gamma\\).\n4. Expand: \\(3 - 3\\gamma + \\gamma = 3 - 2\\gamma\\).\n5. Rearrange: \\(5\\gamma^2 + 2\\gamma - 3 \\ge 0\\).\n6. Factor: \\((5\\gamma - 3)(\\gamma + 1) \\ge 0\\).\n7. γ + 1 > 0 on (0,1), so need \\(5\\gamma - 3 \\ge 0\\): \\(\\gamma \\ge \\frac{3}{5} = 0.6\\).\n8. At γ = 0.6: \\(1 - \\gamma = 0.4\\). \\(A = 3 + \\frac{0.6}{0.4} = 3 + 1.5 = 4.5\\).\n9. Check B: \\(\\frac{5 \\cdot 0.36}{0.4} = \\frac{1.8}{0.4} = 4.5\\). Equal.\n\n**Answer:** γ₀ = 0.6, return 4.5"
+  },
+  {
+   "k": "n",
+   "q": "(b) Find \\(V^\\pi(B)\\), \\(V^\\pi(A)\\), then \\(Q^\\pi(A, \\text{left})\\) and \\(Q^\\pi(B, \\text{left})\\).",
+   "f": [
+    {
+     "l": "V(B)",
+     "a": 10.0
+    },
+    {
+     "l": "V(A)",
+     "a": 8.0
+    },
+    {
+     "l": "Q(A,left)",
+     "a": 8.4
+    },
+    {
+     "l": "Q(B,left)",
+     "a": 6.4
+    }
+   ],
+   "why": "\\(V(B) = 6 + 0.8(\\frac{1}{2} \\cdot 0 + \\frac{1}{2} V(B)) \\Rightarrow 0.6\\,V(B) = 6 \\Rightarrow V(B) = 10\\). V(A) = 0 + 0.8·10 = 8. Q(A,left) = 2 + 0.8·8 = 8.4. Q(B,left) = 0 + 0.8·8 = 6.4.",
+   "hints": [
+    "Use Bellman equations with π = right. V(C) = 0. Start with V(B): B-right has a self-loop, so V(B) appears on both sides.",
+    "\\(V(B) = 6 + 0.8\\left(\\frac{1}{2} \\cdot 0 + \\frac{1}{2} V(B)\\right)\\). Then \\(V(A) = 0 + 0.8\\,V(B)\\). Then \\(Q(A,\\text{left}) = 2 + 0.8\\,V(A)\\) and \\(Q(B,\\text{left}) = 0 + 0.8\\,V(A)\\).",
+    "\\(V(B) = 6 + 0.4\\,V(B)\\) gives \\(0.6\\,V(B) = 6\\), so V(B) = 10. Then V(A) = 8. Now \\(2 + 0.8 \\cdot 8 = \\ ?\\) and \\(0.8 \\cdot 8 = \\ ?\\)"
+   ],
+   "steps": "Solve the Bellman equations for π = right (B first, since A depends on it), then compute Q by taking the action once and using \\(V^\\pi\\) after.\n\n1. V(C) = 0 (absorbing, reward 0).\n2. B-right: reward 6, then C w.p. ½, B w.p. ½.\n3. \\(V(B) = 6 + 0.8\\left(\\frac{1}{2} \\cdot 0 + \\frac{1}{2} V(B)\\right) = 6 + 0.4\\,V(B)\\).\n4. \\(0.6\\,V(B) = 6\\), so \\(V(B) = 10\\).\n5. A-right: reward 0, go to B: \\(V(A) = 0 + 0.8 \\cdot 10 = 8\\).\n6. A-left: reward 2, stay in A: \\(Q(A,\\text{left}) = 2 + 0.8 \\cdot 8 = 2 + 6.4 = 8.4\\).\n7. B-left: reward 0, go to A: \\(Q(B,\\text{left}) = 0 + 0.8 \\cdot 8 = 6.4\\).\n\n**Answer:** V(B) = 10, V(A) = 8, Q(A,left) = 8.4, Q(B,left) = 6.4"
+  },
+  {
+   "k": "m",
+   "q": "(b) Is π = right greedy with respect to \\(Q^\\pi\\) at A?",
+   "o": [
+    "Yes, right is the argmax at A",
+    "No, left has larger \\(Q^\\pi\\) at A"
+   ],
+   "a": 1,
+   "why": "Q(A,left) = 8.4 > Q(A,right) = 8, so π is not greedy at A; switching A to left improves it.",
+   "hints": [
+    "π is greedy at A if its action (right) has the largest \\(Q^\\pi\\) at A. Start by writing \\(Q^\\pi(A,\\text{right})\\): it equals \\(V^\\pi(A)\\) because right is π's own action.",
+    "Compare \\(Q^\\pi(A,\\text{left}) = 8.4\\) with \\(Q^\\pi(A,\\text{right}) = V^\\pi(A) = 8\\).",
+    "8.4 > 8, so right is not the argmax. It is one of the two options; pick the one that says left is larger."
+   ],
+   "steps": "Compare \\(Q^\\pi\\) of both actions at A.\n\n1. \\(Q^\\pi(A,\\text{right}) = V^\\pi(A) = 8\\) (right is π's action).\n2. \\(Q^\\pi(A,\\text{left}) = 8.4\\) from (b).\n3. 8.4 > 8, so the argmax at A is left.\n4. π picks right, so π is not greedy at A. Switching A to left improves it.\n\n**Answer:** No, left has larger \\(Q^\\pi\\) at A\n\nWhy \"Yes\" is wrong: right's value 8 is less than left's 8.4."
+  },
+  {
+   "k": "n",
+   "q": "(c) \\(Q_2\\) for all four non-C pairs (\\(Q_1 = R\\)).",
+   "f": [
+    {
+     "l": "\\(Q_2(A,\\text{left})\\)",
+     "a": 3.6
+    },
+    {
+     "l": "\\(Q_2(A,\\text{right})\\)",
+     "a": 4.800000000000001
+    },
+    {
+     "l": "\\(Q_2(B,\\text{left})\\)",
+     "a": 1.6
+    },
+    {
+     "l": "\\(Q_2(B,\\text{right})\\)",
+     "a": 8.4
+    }
+   ],
+   "why": "A-left: 2 + 0.8·2 = 3.6. A-right: 0 + 0.8·6 = 4.8. B-left: 0 + 0.8·2 = 1.6. B-right: \\(6 + 0.8(\\frac{1}{2} \\cdot 0 + \\frac{1}{2} \\cdot 6) = 8.4\\).",
+   "hints": [
+    "Value iteration from \\(Q_1 = R\\). Start by writing \\(Q_1\\) and its row maxes: A: (left 2, right 0), B: (left 0, right 6), C: 0.",
+    "Row maxes: A → 2, B → 6, C → 0. A-left → A: \\(2 + 0.8 \\cdot 2\\). A-right → B: \\(0 + 0.8 \\cdot 6\\). B-left → A: \\(0 + 0.8 \\cdot 2\\). B-right: \\(6 + 0.8\\left(\\frac{1}{2} \\cdot 0 + \\frac{1}{2} \\cdot 6\\right)\\).",
+    "\\(0.8 \\cdot 2 = 1.6\\), \\(0.8 \\cdot 6 = 4.8\\), \\(0.8 \\cdot 3 = 2.4\\). So the four values are \\(2 + 1.6\\), 4.8, 1.6, and \\(6 + 2.4 = \\ ?\\)"
+   ],
+   "steps": "One value-iteration backup from \\(Q_1 = R\\): max each next-state row, average by Pr, times γ, add R.\n\n1. \\(Q_1\\): A: left 2, right 0. B: left 0, right 6. C: 0.\n2. Row maxes: A → 2, B → 6, C → 0.\n3. A-left (stay in A): \\(2 + 0.8 \\cdot 2 = 2 + 1.6 = 3.6\\).\n4. A-right (go to B): \\(0 + 0.8 \\cdot 6 = 4.8\\).\n5. B-left (go to A): \\(0 + 0.8 \\cdot 2 = 1.6\\).\n6. B-right: average next max \\(= \\frac{1}{2} \\cdot 0 + \\frac{1}{2} \\cdot 6 = 3\\).\n7. \\(Q_2(B,\\text{right}) = 6 + 0.8 \\cdot 3 = 6 + 2.4 = 8.4\\).\n\n**Answer:** 3.6, 4.8, 1.6, 8.4"
+  },
+  {
+   "k": "n",
+   "q": "(d) \\(Q_8\\) for arms 1 to 4 (unpulled = 0).",
+   "f": [
+    {
+     "l": "\\(Q_8(\\text{arm } 1)\\)",
+     "a": 0.5
+    },
+    {
+     "l": "\\(Q_8(\\text{arm } 2)\\)",
+     "a": 2.0
+    },
+    {
+     "l": "\\(Q_8(\\text{arm } 3)\\)",
+     "a": 1.0
+    },
+    {
+     "l": "\\(Q_8(\\text{arm } 4)\\)",
+     "a": 0.0
+    }
+   ],
+   "why": "Arm 1: \\(\\frac{1+0}{2} = 0.5\\). Arm 2: \\(\\frac{0+3+3}{3} = 2\\). Arm 3: \\(\\frac{2+0}{2} = 1\\). Arm 4: never pulled, 0.",
+   "hints": [
+    "Each estimate is the average of that arm's own rewards. Start by sorting the 7 pulls into one list per arm.",
+    "Arm 1: 1, 0. Arm 2: 0, 3, 3. Arm 3: 2, 0. Arm 4: none. Estimates: \\(\\frac{1+0}{2}\\), \\(\\frac{0+3+3}{3}\\), \\(\\frac{2+0}{2}\\), and 0 for arm 4.",
+    "Sums 1, 6, 2 over counts 2, 3, 2: \\(\\frac{1}{2}, \\frac{6}{3}, \\frac{2}{2}\\) = ? Arm 4 is 0."
+   ],
+   "steps": "Use the sample average of each arm's own rewards; an unpulled arm is 0.\n\n1. Arm 1: rewards 1, 0. Sum 1, count 2: \\(\\frac{1}{2} = 0.5\\).\n2. Arm 2: rewards 0, 3, 3. Sum 6, count 3: \\(\\frac{6}{3} = 2\\).\n3. Arm 3: rewards 2, 0. Sum 2, count 2: \\(\\frac{2}{2} = 1\\).\n4. Arm 4: never pulled, so 0.\n\n**Answer:** 0.5, 2, 1, 0"
+  },
+  {
+   "k": "t",
+   "q": "(d) Which arm does greedy pick? (number)",
+   "a": [
+    "2",
+    "arm2"
+   ],
+   "why": "\\(Q_8 = (0.5, 2, 1, 0)\\), so greedy picks arm 2, even though arm 4 is truly best and never tried.",
+   "hints": [
+    "Greedy picks the arm with the largest estimate \\(Q_8\\). Start from the four estimates you found.",
+    "\\(Q_8 = (0.5, 2, 1, 0)\\). Which entry is largest?",
+    "The largest is 2. Type that arm's number."
+   ],
+   "steps": "Greedy picks \\(\\operatorname{argmax}_a Q_8(a)\\).\n\n1. \\(Q_8 = (0.5, 2, 1, 0)\\).\n2. Largest value: 2, at arm 2.\n3. Note: arm 4 is truly best (μ = 2.5) but never tried, so greedy misses it.\n\n**Answer:** 2"
+  },
+  {
+   "k": "n",
+   "q": "(d) ε = 0.2: P(pick arm 2) and P(pick each other arm).",
+   "f": [
+    {
+     "l": "P(arm 2)",
+     "a": 0.8500000000000001
+    },
+    {
+     "l": "P(each other arm)",
+     "a": 0.05
+    }
+   ],
+   "why": "\\(P(\\text{arm } 2) = 1 - 0.2 + \\frac{0.2}{4} = 0.85\\); arms 1, 3, 4 each \\(\\frac{0.2}{4} = 0.05\\).",
+   "hints": [
+    "Two routes: greedy (chance 1−ε, only arm 2) and random (chance ε, split over k = 4 arms). Start with the random share \\(\\frac{\\varepsilon}{k}\\).",
+    "Random share: \\(\\frac{0.2}{4}\\). P(arm 2) = \\((1 - 0.2) + \\frac{0.2}{4}\\). Others: \\(\\frac{0.2}{4}\\).",
+    "\\(\\frac{0.2}{4} = 0.05\\), so P(arm 2) = \\(0.8 + 0.05 = \\ ?\\)"
+   ],
+   "steps": "Add the greedy and random routes for each arm (greedy arm is arm 2).\n\n1. Greedy route: \\(1 - 0.2 = 0.8\\), only to arm 2.\n2. Random route: \\(\\frac{0.2}{4} = 0.05\\) to each arm.\n3. P(arm 2) = \\(0.8 + 0.05 = 0.85\\).\n4. Arms 1, 3, 4: 0.05 each.\n5. Check: \\(0.85 + 3 \\cdot 0.05 = 1\\).\n\n**Answer:** P(arm 2) = 0.85, P(each other) = 0.05"
+  },
+  {
+   "k": "n",
+   "q": "(d) Regret so far (7 pulls).",
+   "f": [
+    {
+     "l": "regret",
+     "a": 6.5
+    }
+   ],
+   "why": "1.5 + 0.5 + 1 + 1 + 0.5 + 1.5 + 0.5 = 6.5. The best arm (4) was never tried, which is how greedy gets stuck.",
+   "hints": [
+    "This is regret with TRUE means. Start by finding μ*, the best true mean.",
+    "μ* = 2.5 (arm 4). Gaps: arm 1: 2.5 − 1, arm 2: 2.5 − 2, arm 3: 2.5 − 1.5. Pulls in order: 1, 2, 3, 3, 2, 1, 2. Add the gap for each pull.",
+    "Losses: 1.5, 0.5, 1, 1, 0.5, 1.5, 0.5. Their sum is ?"
+   ],
+   "steps": "Regret adds, for each pull, μ* minus the TRUE mean of the arm pulled.\n\n1. μ = (1, 2, 1.5, 2.5), so μ* = 2.5 (arm 4).\n2. Gaps: arm 1: 1.5. Arm 2: 0.5. Arm 3: 1. Arm 4: 0.\n3. Pulls: 1, 2, 3, 3, 2, 1, 2.\n4. Losses: 1.5, 0.5, 1, 1, 0.5, 1.5, 0.5.\n5. Running sum: 1.5, 2, 3, 4, 4.5, 6, 6.5.\n\n**Answer:** 6.5"
+  }
+ ],
+ "discover": [
+  {
+   "k": "n",
+   "q": "A friend offers you $10, but only 2 rounds from now. After every round there is a 10% chance the game ends for good, so each round of delay keeps 0.9 of the value. What is that $10 worth to you today?",
+   "f": [
+    {
+     "l": "value today",
+     "a": 8.1
+    }
+   ],
+   "why": "\\(10 \\cdot 0.9 \\cdot 0.9 = 10 \\cdot 0.9^2 = 8.1\\). A reward t steps away is worth \\(\\gamma^t\\) of itself; here γ = 0.9.",
+   "hints": [
+    "This is discounting. Each round of delay multiplies the value by 0.9. Start by counting how many rounds of delay there are.",
+    "Two rounds, so multiply by 0.9 twice: \\(10 \\cdot 0.9 \\cdot 0.9\\).",
+    "\\(0.9 \\cdot 0.9 = 0.81\\), so the value is \\(10 \\cdot 0.81 = \\ ?\\)"
+   ],
+   "steps": "Use discounting: a reward t rounds away is worth \\(\\gamma^t\\) of itself, with γ = 0.9.\n\n1. The $10 arrives after t = 2 rounds.\n2. Discount factor for 2 rounds: \\(0.9^2 = 0.81\\).\n3. Value today: \\(10 \\cdot 0.81 = 8.1\\).\n\n**Answer:** 8.1"
+  },
+  {
+   "k": "n",
+   "q": "Now you get 3 every round forever: r_t = 3 for t = 0, 1, 2, ... Each step of delay keeps γ = 0.75. Total value \\(G = 3 + 3\\gamma + 3\\gamma^2 + \\cdots\\)?",
+   "f": [
+    {
+     "l": "G",
+     "a": 12.0
+    }
+   ],
+   "why": "\\(G = 3 + 0.75G \\Rightarrow 0.25G = 3 \\Rightarrow G = 12\\). In general \\(\\sum_{t=0}^{\\infty} c\\,\\gamma^t = \\frac{c}{1-\\gamma}\\).",
+   "hints": [
+    "This is an infinite geometric sum. Start by noticing that after the first 3, the rest of the stream is the same stream again, one step later.",
+    "So \\(G = 3 + 0.75\\,G\\). Solve this for G.",
+    "Move the G terms to one side: \\(G - 0.75G = 0.25G = 3\\), so \\(G = \\frac{3}{0.25} = \\ ?\\)"
+   ],
+   "steps": "Use the self-similar trick: the stream after r_0 is the whole stream again, delayed one step.\n\n1. Write \\(G = 3 + \\gamma(3 + 3\\gamma + \\cdots) = 3 + \\gamma G\\).\n2. Plug in γ: \\(G = 3 + 0.75\\,G\\).\n3. Subtract \\(0.75G\\): \\(0.25\\,G = 3\\).\n4. Divide: \\(G = \\frac{3}{0.25} = 12\\).\n5. Check with the formula \\(\\frac{c}{1-\\gamma} = \\frac{3}{0.25} = 12\\).\n\n**Answer:** 12"
+  },
+  {
+   "k": "n",
+   "q": "Same γ = 0.75, but the stream starts late: r_0 = r_1 = 0, then r_t = 4 for every t ≥ 2. Total value?",
+   "f": [
+    {
+     "l": "G",
+     "a": 9.0
+    }
+   ],
+   "why": "\\(\\frac{4}{1-0.75} = 16\\) if it started now. Delayed 2 steps: \\(16 \\cdot 0.75^2 = 9\\). So \\(G = \\frac{4\\gamma^2}{1-\\gamma} = 9\\).",
+   "hints": [
+    "Start by pretending the stream of 4s begins now and find its value with \\(\\frac{c}{1-\\gamma}\\). Then account for the delay.",
+    "Starting now it is worth \\(\\frac{4}{1-0.75}\\). Delayed by 2 steps, multiply by \\(0.75^2\\): \\(\\frac{4}{1-0.75} \\cdot 0.75^2\\).",
+    "\\(\\frac{4}{0.25} = 16\\) and \\(0.75^2 = 0.5625\\), so \\(G = 16 \\cdot 0.5625 = \\ ?\\)"
+   ],
+   "steps": "Value the stream as if it started now, then discount it for the 2-step delay.\n\n1. If the 4s started at t = 0: \\(\\frac{4}{1-0.75} = \\frac{4}{0.25} = 16\\).\n2. They start at t = 2, so everything is delayed 2 steps.\n3. Delay factor: \\(0.75^2 = 0.5625\\).\n4. \\(G = 16 \\cdot 0.5625 = 9\\).\n5. Same as \\(\\frac{c\\,\\gamma^m}{1-\\gamma} = \\frac{4 \\cdot 0.5625}{0.25} = 9\\).\n\n**Answer:** 9"
+  },
+  {
+   "k": "n",
+   "q": "Two plans. Plan P: r_t = 2 for every t ≥ 0. Plan Q: r_0 = 0, then r_t = 3 for every t ≥ 1. Take γ = 1/2. Value of each?",
+   "f": [
+    {
+     "l": "P",
+     "a": 4.0
+    },
+    {
+     "l": "Q",
+     "a": 3.0
+    }
+   ],
+   "why": "\\(P = \\frac{2}{1/2} = 4\\). \\(Q = \\frac{3 \\cdot (1/2)}{1/2} = 3\\). At γ = 1/2, P wins.",
+   "hints": [
+    "Both plans are constant streams. P starts now; Q starts one step late. Start with P using \\(\\frac{c}{1-\\gamma}\\).",
+    "\\(P = \\frac{2}{1-1/2}\\). For Q, a stream of 3s that starts at t = 1: \\(Q = \\frac{3}{1-1/2} \\cdot \\frac{1}{2}\\).",
+    "\\(1 - \\frac{1}{2} = \\frac{1}{2}\\). So \\(P = \\frac{2}{1/2} = \\ ?\\) and \\(Q = 6 \\cdot \\frac{1}{2} = \\ ?\\)"
+   ],
+   "steps": "Value each constant stream with \\(\\frac{c}{1-\\gamma}\\), then discount Q for its 1-step delay.\n\n1. \\(1 - \\gamma = 1 - \\frac{1}{2} = \\frac{1}{2}\\).\n2. \\(P = \\frac{2}{1/2} = 4\\).\n3. Q's 3s, if they started now: \\(\\frac{3}{1/2} = 6\\).\n4. Q starts at t = 1, so multiply by \\(\\gamma^1 = \\frac{1}{2}\\): \\(Q = 6 \\cdot \\frac{1}{2} = 3\\).\n\n**Answer:** P = 4, Q = 3"
+  },
+  {
+   "k": "n",
+   "q": "Q is bigger per step but starts later. For which γ is Q at least as good as P? Q ≥ P exactly when γ ≥ γ₀. Find γ₀.",
+   "f": [
+    {
+     "l": "γ₀",
+     "a": 0.6666666666666666
+    }
+   ],
+   "why": "\\(3\\gamma \\ge 2 \\iff \\gamma \\ge \\frac{2}{3}\\). Answer γ ∈ [2/3, 1). Check γ = 2/3: P = Q = 6. A patient agent (large γ) waits for the bigger reward.",
+   "hints": [
+    "Write both returns as formulas in γ, then set Q ≥ P. From the last step: \\(P = \\frac{2}{1-\\gamma}\\) and \\(Q = \\frac{3\\gamma}{1-\\gamma}\\).",
+    "Solve \\(\\frac{3\\gamma}{1-\\gamma} \\ge \\frac{2}{1-\\gamma}\\). Since 1−γ > 0, multiply both sides by it; the sign does not flip.",
+    "After multiplying you get \\(3\\gamma \\ge 2\\), so \\(\\gamma \\ge \\frac{2}{3}\\). As a decimal γ₀ = ?"
+   ],
+   "steps": "Write both returns in terms of γ, set them against each other, and clear the denominator.\n\n1. \\(P = \\frac{2}{1-\\gamma}\\).\n2. \\(Q = \\frac{3\\gamma}{1-\\gamma}\\) (a stream of 3s starting at m = 1).\n3. Want \\(\\frac{3\\gamma}{1-\\gamma} \\ge \\frac{2}{1-\\gamma}\\).\n4. 0 < γ < 1, so 1−γ > 0. Multiply both sides by it; the sign stays: \\(3\\gamma \\ge 2\\).\n5. Divide by 3: \\(\\gamma \\ge \\frac{2}{3}\\).\n6. Check at γ = 2/3: \\(P = \\frac{2}{1/3} = 6\\), \\(Q = \\frac{2}{1/3} = 6\\). Equal, so ≥ holds at the boundary.\n\n**Answer:** γ₀ = 2/3 ≈ 0.67"
+  },
+  {
+   "k": "insight",
+   "t": "**Discounted return.** You just found \\(G = \\sum_t \\gamma^t r_t\\), 0 < γ < 1. If r_t = c for all t ≥ m, that tail is worth **\\(\\frac{c\\,\\gamma^m}{1-\\gamma}\\)**.\n\n**Comparing plans (recipe A).** Write each return as head + \\(\\frac{c\\,\\gamma^m}{1-\\gamma}\\). Set return₁ ≥ return₂, multiply by (1−γ) > 0 (sign stays), divide by \\(\\gamma^k > 0\\) if you can, solve, then intersect with 0 < γ < 1. Check ≥ vs > at the boundary."
+  },
+  {
+   "k": "n",
+   "q": "**The game.** γ = 0.8. States T (start), S, End (absorbing, reward 0 forever).\n\n| s | a | R(s,a) | next state |\n|---|---|---|---|\n| T | go | 1 | S |\n| T | wait | 2 | T |\n| S | spin | 3 | S w.p. ½, End w.p. ½ |\n| S | quit | 0 | End |\n\nPolicy π: go in T, spin in S. Let V(s) = total discounted reward starting in s and following π. V(End) = 0. Find V(S).",
+   "f": [
+    {
+     "l": "V(S)",
+     "a": 5.0
+    }
+   ],
+   "why": "\\(V(S) = 3 + 0.8(\\frac{1}{2} V(S) + \\frac{1}{2} \\cdot 0) = 3 + 0.4\\,V(S) \\Rightarrow 0.6\\,V(S) = 3 \\Rightarrow V(S) = 5\\).",
+   "hints": [
+    "This is a Bellman equation: V(S) = reward now + γ · (average V of the next state). Start by listing where spin sends you from S and with what chance.",
+    "Spin: reward 3, then S w.p. ½ or End w.p. ½, and V(End) = 0. So \\(V(S) = 3 + 0.8\\left(\\frac{1}{2} V(S) + \\frac{1}{2} \\cdot 0\\right)\\).",
+    "This is \\(V(S) = 3 + 0.4\\,V(S)\\), so \\(0.6\\,V(S) = 3\\) and \\(V(S) = \\frac{3}{0.6} = \\ ?\\)"
+   ],
+   "steps": "Use the Bellman equation for π at S. S loops to itself, so V(S) appears on both sides; solve the linear equation.\n\n1. π picks spin at S: reward 3.\n2. Next state: S w.p. ½, End w.p. ½. V(End) = 0.\n3. \\(V(S) = 3 + 0.8\\left(\\frac{1}{2} V(S) + \\frac{1}{2} \\cdot 0\\right)\\).\n4. \\(0.8 \\cdot \\frac{1}{2} = 0.4\\), so \\(V(S) = 3 + 0.4\\,V(S)\\).\n5. Subtract: \\(0.6\\,V(S) = 3\\).\n6. Divide: \\(V(S) = \\frac{3}{0.6} = 5\\).\n\n**Answer:** 5"
+  },
+  {
+   "k": "n",
+   "q": "Same game and π. Find V(T).",
+   "f": [
+    {
+     "l": "V(T)",
+     "a": 5.0
+    }
+   ],
+   "why": "\\(V(T) = 1 + 0.8\\,V(S) = 1 + 0.8 \\cdot 5 = 5\\).",
+   "hints": [
+    "Bellman equation again, at T. Start by asking what π does in T and where it sends you.",
+    "π says go: reward 1, then S for sure. So \\(V(T) = 1 + 0.8\\,V(S)\\) with V(S) = 5.",
+    "\\(0.8 \\cdot 5 = 4\\), so \\(V(T) = 1 + 4 = \\ ?\\)"
+   ],
+   "steps": "Use the Bellman equation at T with π(T) = go.\n\n1. go gives reward 1 and moves to S with probability 1.\n2. \\(V(T) = 1 + 0.8\\,V(S)\\).\n3. From the last step V(S) = 5: \\(0.8 \\cdot 5 = 4\\).\n4. \\(V(T) = 1 + 4 = 5\\).\n\n**Answer:** 5"
+  },
+  {
+   "k": "n",
+   "q": "In T, try wait ONCE (reward 2, stay in T), then follow π afterwards. Value of that? Compare it with V(T) = 5.",
+   "f": [
+    {
+     "l": "wait once, then π",
+     "a": 6.0
+    }
+   ],
+   "why": "\\(2 + 0.8\\,V(T) = 2 + 0.8 \\cdot 5 = 6 > 5\\). Doing wait once beats π's own choice at T, so switching T to wait improves the policy.",
+   "hints": [
+    "This is 'take one action, then follow π'. Start with the reward from wait, then ask where you end up and what that is worth under π.",
+    "wait: reward 2, stay in T, then follow π, worth V(T) = 5. So \\(2 + 0.8 \\cdot 5\\).",
+    "\\(0.8 \\cdot 5 = 4\\), so the value is \\(2 + 4 = \\ ?\\) Compare it with 5."
+   ],
+   "steps": "Compute 'do wait once, then follow π': reward now plus γ times the value of the next state under π.\n\n1. wait gives reward 2 and keeps you in T.\n2. From T, following π is worth V(T) = 5.\n3. Value: \\(2 + 0.8 \\cdot 5\\).\n4. \\(0.8 \\cdot 5 = 4\\).\n5. \\(2 + 4 = 6\\).\n6. 6 > 5 = V(T), so switching T to wait improves π.\n\n**Answer:** 6"
+  },
+  {
+   "k": "insight",
+   "t": "**Bellman equations (recipe B).** \\(V^\\pi(s) = R(s,\\pi(s)) + \\gamma \\sum_{s'} \\Pr(s' \\mid s,\\pi(s))\\, V^\\pi(s')\\). A self-loop puts V(s) on both sides: solve the linear equation. Absorbing 0-reward states have V = 0.\n\n\\(Q^\\pi(s,a) = R(s,a) + \\gamma \\sum_{s'} \\Pr(s' \\mid s,a)\\, V^\\pi(s')\\) is 'take a once, then follow π', defined for EVERY a. If some \\(Q^\\pi(s,a) > V^\\pi(s)\\), π is not greedy at s and switching to a improves it."
+  },
+  {
+   "k": "n",
+   "q": "Now forget π: find the best action values by repetition. Start with \\(Q_0(s,a) = 0\\) everywhere. Rule: \\(Q_{k+1}(s,a) = R(s,a) + \\gamma \\sum_{s'} \\Pr(s' \\mid s,a) \\cdot (\\text{best } Q_k \\text{ in } s')\\), where \\(s'\\) runs over the possible next states. Here \\(Q_1 = R\\). Find \\(Q_2(T,\\text{go})\\), \\(Q_2(T,\\text{wait})\\), \\(Q_2(S,\\text{spin})\\).",
+   "f": [
+    {
+     "l": "\\(Q_2(T,\\text{go})\\)",
+     "a": 3.4
+    },
+    {
+     "l": "\\(Q_2(T,\\text{wait})\\)",
+     "a": 3.6
+    },
+    {
+     "l": "\\(Q_2(S,\\text{spin})\\)",
+     "a": 4.2
+    }
+   ],
+   "why": "Row maxes of \\(Q_1\\): T 2, S 3, End 0. \\(Q_2(T,\\text{go}) = 1 + 0.8 \\cdot 3 = 3.4\\). \\(Q_2(T,\\text{wait}) = 2 + 0.8 \\cdot 2 = 3.6\\). \\(Q_2(S,\\text{spin}) = 3 + 0.8(\\frac{1}{2} \\cdot 3 + \\frac{1}{2} \\cdot 0) = 4.2\\).",
+   "hints": [
+    "This is value iteration. Start by taking the max of each state's row in \\(Q_1 = R\\): T has (go 1, wait 2), S has (spin 3, quit 0), End is 0.",
+    "Row maxes: T → 2, S → 3, End → 0. Then \\(Q_2(T,\\text{go}) = 1 + 0.8 \\cdot 3\\), \\(Q_2(T,\\text{wait}) = 2 + 0.8 \\cdot 2\\), \\(Q_2(S,\\text{spin}) = 3 + 0.8\\left(\\frac{1}{2} \\cdot 3 + \\frac{1}{2} \\cdot 0\\right)\\).",
+    "\\(0.8 \\cdot 3 = 2.4\\), \\(0.8 \\cdot 2 = 1.6\\), \\(0.8 \\cdot 1.5 = 1.2\\). Now add: \\(1 + 2.4\\), \\(2 + 1.6\\), \\(3 + 1.2\\) = ?"
+   ],
+   "steps": "Use one value-iteration backup: max each next-state row of \\(Q_1\\), average by Pr, multiply by γ, add R.\n\n1. \\(Q_1 = R\\): T: go 1, wait 2. S: spin 3, quit 0. End: 0.\n2. Row maxes: \\(\\max Q_1(T) = 2\\), \\(\\max Q_1(S) = 3\\), \\(\\max Q_1(\\text{End}) = 0\\).\n3. T-go goes to S: \\(Q_2(T,\\text{go}) = 1 + 0.8 \\cdot 3 = 1 + 2.4 = 3.4\\).\n4. T-wait stays in T: \\(Q_2(T,\\text{wait}) = 2 + 0.8 \\cdot 2 = 2 + 1.6 = 3.6\\).\n5. S-spin: average next max \\(= \\frac{1}{2} \\cdot 3 + \\frac{1}{2} \\cdot 0 = 1.5\\).\n6. \\(Q_2(S,\\text{spin}) = 3 + 0.8 \\cdot 1.5 = 3 + 1.2 = 4.2\\).\n\n**Answer:** \\(Q_2(T,\\text{go}) = 3.4\\), \\(Q_2(T,\\text{wait}) = 3.6\\), \\(Q_2(S,\\text{spin}) = 4.2\\)"
+  },
+  {
+   "k": "insight",
+   "t": "**Value iteration (recipe C).** \\(Q_{k+1}(s,a) = R(s,a) + \\gamma \\sum_{s'} \\Pr(s' \\mid s,a) \\max_{a'} Q_k(s',a')\\). Order: max each next-state row of \\(Q_k\\), average by Pr, scale by γ, add R. Use only \\(Q_k\\) on the right (all entries update together). Policy: \\(\\pi(s) = \\operatorname{argmax}_a Q_k(s,a)\\). It needs Pr; Q-learning is the model-free version."
+  },
+  {
+   "k": "n",
+   "q": "A new game: 3 slot machines (one state, so 'states' disappear). You only see the payout of the arm you pull. History (arm, reward): (1,3), (2,1), (3,2), (1,1), (2,2), (3,0). Estimate each arm by the average of its own rewards.",
+   "f": [
+    {
+     "l": "Q(arm 1)",
+     "a": 2.0
+    },
+    {
+     "l": "Q(arm 2)",
+     "a": 1.5
+    },
+    {
+     "l": "Q(arm 3)",
+     "a": 1.0
+    }
+   ],
+   "why": "Arm 1: \\(\\frac{3+1}{2} = 2\\). Arm 2: \\(\\frac{1+2}{2} = 1.5\\). Arm 3: \\(\\frac{2+0}{2} = 1\\).",
+   "hints": [
+    "Each arm's estimate is the average of its own rewards. Start by sorting the history into three lists, one per arm.",
+    "Arm 1 got 3 and 1. Arm 2 got 1 and 2. Arm 3 got 2 and 0. Estimates: \\(\\frac{3+1}{2}\\), \\(\\frac{1+2}{2}\\), \\(\\frac{2+0}{2}\\).",
+    "Sums are 4, 3, 2, each over 2 pulls. So the estimates are \\(\\frac{4}{2}, \\frac{3}{2}, \\frac{2}{2} = \\ ?\\)"
+   ],
+   "steps": "Use the sample average of each arm's own rewards.\n\n1. Arm 1 pulls: rewards 3, 1. Sum 4, count 2.\n2. \\(Q(\\text{arm } 1) = \\frac{4}{2} = 2\\).\n3. Arm 2 pulls: rewards 1, 2. Sum 3, count 2.\n4. \\(Q(\\text{arm } 2) = \\frac{3}{2} = 1.5\\).\n5. Arm 3 pulls: rewards 2, 0. Sum 2, count 2.\n6. \\(Q(\\text{arm } 3) = \\frac{2}{2} = 1\\).\n\n**Answer:** 2, 1.5, 1"
+  },
+  {
+   "k": "n",
+   "q": "Rule: with probability 1−ε pull the arm with the highest estimate; with probability ε pick one of the 3 arms uniformly at random. ε = 0.45. P(pull the top-estimate arm)? P(pull one specific other arm)?",
+   "f": [
+    {
+     "l": "P(top arm)",
+     "a": 0.7
+    },
+    {
+     "l": "P(each other arm)",
+     "a": 0.15
+    }
+   ],
+   "why": "Top arm (arm 1): \\(0.55 + \\frac{0.45}{3} = 0.70\\). Each other: \\(\\frac{0.45}{3} = 0.15\\). Sum 0.70 + 0.15 + 0.15 = 1.",
+   "hints": [
+    "There are two ways to pull an arm: the greedy pick (chance 1−ε) and the random pick (chance ε, split over 3 arms). Start with the random part: each arm gets \\(\\frac{\\varepsilon}{3}\\).",
+    "Each arm from the random pick: \\(\\frac{0.45}{3}\\). The top arm also gets the greedy pick: \\((1 - 0.45) + \\frac{0.45}{3}\\).",
+    "\\(\\frac{0.45}{3} = 0.15\\) and \\(1 - 0.45 = 0.55\\). So P(top) = \\(0.55 + 0.15 = \\ ?\\)"
+   ],
+   "steps": "Add the two routes to each arm: the greedy route (only the top arm) and the uniform random route (every arm).\n\n1. Greedy route: chance \\(1 - 0.45 = 0.55\\), always the top arm.\n2. Random route: chance 0.45, split over 3 arms: \\(\\frac{0.45}{3} = 0.15\\) each.\n3. P(top arm) = \\(0.55 + 0.15 = 0.70\\).\n4. P(one specific other arm) = 0.15 (random route only).\n5. Check: \\(0.70 + 0.15 + 0.15 = 1\\).\n\n**Answer:** P(top) = 0.7, P(each other) = 0.15"
+  },
+  {
+   "k": "n",
+   "q": "The TRUE mean payouts were μ = (2, 3, 0.5). Each pull loses (best true mean − true mean of the arm you pulled). Total loss over the 6 pulls above?",
+   "f": [
+    {
+     "l": "regret",
+     "a": 7.0
+    }
+   ],
+   "why": "Arms pulled 1,2,3,1,2,3: 1 + 0 + 2.5 + 1 + 0 + 2.5 = 7. Note the estimates rank arm 1 top, but arm 2 is truly best: greedy alone would get stuck, so it pays to explore.",
+   "hints": [
+    "This is regret. Start by finding the best TRUE mean μ*, not the best estimate.",
+    "μ* = 3 (arm 2). Each pull loses μ* − μ(arm pulled). Arms pulled: 1, 2, 3, 1, 2, 3. So add \\((3-2) + (3-3) + (3-0.5) + (3-2) + (3-3) + (3-0.5)\\).",
+    "The six losses are 1, 0, 2.5, 1, 0, 2.5. Their sum is ?"
+   ],
+   "steps": "Regret adds, for each pull, the gap between the best true mean and the true mean of the arm pulled.\n\n1. True means μ = (2, 3, 0.5). Best: μ* = 3 (arm 2).\n2. Gap per arm: arm 1: 3 − 2 = 1. Arm 2: 3 − 3 = 0. Arm 3: 3 − 0.5 = 2.5.\n3. Pulls in order: 1, 2, 3, 1, 2, 3.\n4. Losses: 1, 0, 2.5, 1, 0, 2.5.\n5. Sum: 1 + 0 = 1; 1 + 2.5 = 3.5; 3.5 + 1 = 4.5; 4.5 + 0 = 4.5; 4.5 + 2.5 = 7.\n\n**Answer:** 7"
+  },
+  {
+   "k": "insight",
+   "t": "**Bandits and the whole recipe.** A bandit is a one-state MDP: \\(Q_t(a)\\) = average reward of a so far (0 if never pulled). ε-greedy: \\(P(\\text{best}) = 1 - \\varepsilon + \\frac{\\varepsilon}{k}\\), others \\(\\frac{\\varepsilon}{k}\\). Regret \\(L_T = \\sum_t (\\mu^* - \\mu(a_t))\\) with TRUE means, always ≥ 0.\n\nRecipe: (A) returns as head + \\(\\frac{c\\,\\gamma^m}{1-\\gamma}\\), compare after multiplying by (1−γ). (B) Bellman: solve \\(V^\\pi\\), then \\(Q^\\pi\\) for any a. (C) value iteration: max, average, γ, add R. (D) bandits: averages, ε-greedy probabilities, regret."
+  }
+ ]
+}

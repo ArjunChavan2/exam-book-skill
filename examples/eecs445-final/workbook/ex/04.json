@@ -1,0 +1,622 @@
+{
+ "items": [
+  {
+   "k": "n",
+   "q": "Point x̄ = (2,1), means µ̄(1) = (0,0), µ̄(2) = (4,2). Give both squared distances and the assigned cluster c (ties to the smaller index).",
+   "f": [
+    {
+     "l": "to µ̄(1)",
+     "a": 5.0
+    },
+    {
+     "l": "to µ̄(2)",
+     "a": 5.0
+    },
+    {
+     "l": "c",
+     "a": 1
+    }
+   ],
+   "why": "To (0,0): 4+1 = 5. To (4,2): 4+1 = 5. Tie, so c = 1 (smaller index).",
+   "hints": [
+    "This is the assignment step. Start by subtracting µ̄(1) = (0,0) from x̄ = (2,1) coordinate by coordinate, then square each difference and add.",
+    "\\((2-0)^2 + (1-0)^2\\) for µ̄(1) and \\((2-4)^2 + (1-2)^2\\) for µ̄(2). The cluster is the one with the smaller sum; a tie goes to the smaller index.",
+    "Both sums are \\(4 + 1\\). That makes them equal at ?, so c is the smaller of the two indices."
+   ],
+   "steps": "Use the assignment step: compute the squared distance to each mean and pick the smallest, ties to the smaller index.\n\n1. Difference to µ̄(1): \\((2-0, 1-0) = (2, 1)\\).\n2. Squared distance to µ̄(1): \\(2^2 + 1^2 = 4 + 1 = 5\\).\n3. Difference to µ̄(2): \\((2-4, 1-2) = (-2, -1)\\).\n4. Squared distance to µ̄(2): \\((-2)^2 + (-1)^2 = 4 + 1 = 5\\).\n5. The two distances are equal (5 = 5), so it is a tie.\n6. Ties go to the smaller index, so c = 1.\n\n**Answer:** to µ̄(1) = 5, to µ̄(2) = 5, c = 1."
+  },
+  {
+   "k": "n",
+   "q": "Cluster 1 holds (1,2), (3,5), (5,2). What is the updated mean µ̄(1)?",
+   "f": [
+    {
+     "l": "x",
+     "a": 3.0
+    },
+    {
+     "l": "y",
+     "a": 3.0
+    }
+   ],
+   "why": "x: \\(\\frac{1+3+5}{3} = 3\\). y: \\(\\frac{2+5+2}{3} = 3\\). µ̄(1) = (3, 3).",
+   "hints": [
+    "This is the update step: the new mean is the average of the cluster's points. Start by adding the three x-coordinates.",
+    "$$\\mu_x = \\frac{1+3+5}{3}, \\quad \\mu_y = \\frac{2+5+2}{3}$$",
+    "\\(\\mu_x = \\frac{9}{3}\\) and \\(\\mu_y = \\frac{9}{3}\\). Each one equals ?"
+   ],
+   "steps": "Use the update step: the new mean is the coordinate-wise average of the points in the cluster.\n\n1. The cluster has 3 points, so divide by 3.\n2. Sum of x-coordinates: \\(1 + 3 + 5 = 9\\).\n3. Mean x: \\(\\frac{9}{3} = 3\\).\n4. Sum of y-coordinates: \\(2 + 5 + 2 = 9\\).\n5. Mean y: \\(\\frac{9}{3} = 3\\).\n\n**Answer:** µ̄(1) = (3, 3), so x = 3, y = 3."
+  },
+  {
+   "k": "n",
+   "q": "1D, k = 2. Points 0, 2, 9, 11. Init µ(1) = 1, µ(2) = 3. Do one assign + update step. Give the new means.",
+   "f": [
+    {
+     "l": "µ(1)",
+     "a": 1.0
+    },
+    {
+     "l": "µ(2)",
+     "a": 10.0
+    }
+   ],
+   "why": "Assign: 0→1, 2→1 (tie: distance 1 to both, smaller index), 9→2, 11→2, so c = (1,1,2,2). Update: \\(\\mu^{(1)} = \\frac{0+2}{2} = 1\\), \\(\\mu^{(2)} = \\frac{9+11}{2} = 10\\).",
+   "hints": [
+    "Do the assignment step first: for each point, compare \\((x - 1)^2\\) and \\((x - 3)^2\\). Start with point 0.",
+    "Point 0: \\((0-1)^2\\) vs \\((0-3)^2\\). Point 2: \\((2-1)^2\\) vs \\((2-3)^2\\). Point 9: \\((9-1)^2\\) vs \\((9-3)^2\\). Point 11: \\((11-1)^2\\) vs \\((11-3)^2\\). Then average each cluster.",
+    "Distances: 0 → 1 vs 9, 2 → 1 vs 1 (tie, smaller index), 9 → 64 vs 36, 11 → 100 vs 64. So c = (1, 1, 2, 2). Now \\(\\mu^{(1)} = \\frac{0+2}{2}\\) and \\(\\mu^{(2)} = \\frac{9+11}{2} = \\ ?\\)"
+   ],
+   "steps": "Run one k-means iteration: assign each point to the nearer mean, then move each mean to the average of its points.\n\n1. Point 0: \\((0-1)^2 = 1\\), \\((0-3)^2 = 9\\). Smaller is 1, so c = 1.\n2. Point 2: \\((2-1)^2 = 1\\), \\((2-3)^2 = 1\\). Tie, so c = 1 (smaller index).\n3. Point 9: \\((9-1)^2 = 64\\), \\((9-3)^2 = 36\\). Smaller is 36, so c = 2.\n4. Point 11: \\((11-1)^2 = 100\\), \\((11-3)^2 = 64\\). Smaller is 64, so c = 2.\n5. Assignments: c = (1, 1, 2, 2).\n6. Cluster 1 is {0, 2}: \\(\\mu^{(1)} = \\frac{0+2}{2} = \\frac{2}{2} = 1\\).\n7. Cluster 2 is {9, 11}: \\(\\mu^{(2)} = \\frac{9+11}{2} = \\frac{20}{2} = 10\\).\n\n**Answer:** µ(1) = 1, µ(2) = 10."
+  },
+  {
+   "k": "h",
+   "t": "## Traps"
+  },
+  {
+   "k": "m",
+   "q": "Each k-means iteration can increase J if a tie happens.",
+   "o": [
+    "True",
+    "False"
+   ],
+   "a": 1,
+   "why": "False. Both steps minimize J over one block of variables (c̄ with M fixed, then M with c̄ fixed), so J never goes up, ties or not.",
+   "hints": [
+    "Think of k-means as coordinate descent on J. Start by asking what the assignment step does to J when the means are held fixed.",
+    "Assignment step: each point picks the mean with the smallest \\(\\lVert \\bar{x}^{(i)} - \\bar{\\mu}^{(j)} \\rVert^2\\). Update step: each mean becomes the average, which minimizes the sum of squared distances. Check whether either step can make J larger.",
+    "With a tie, both choices give the same distance, so J is the same either way. A tie cannot push J up. So the statement is ?"
+   ],
+   "steps": "Check what each step does to J.\n\n1. Assignment step (means fixed): each point picks its smallest squared distance. The new J is the smallest possible for these means, so it is ≤ the old J.\n2. A tie means two means are at the same distance. Either choice adds the same amount to J, so a tie changes nothing.\n3. Update step (assignments fixed): each mean moves to its cluster's average, which minimizes the sum of squared distances. So J does not go up.\n4. Neither step can increase J, ties or not.\n\n**Answer:** False. J never goes up in any iteration.\n- \"True\" is wrong because both steps minimize J over one block of variables."
+  },
+  {
+   "k": "m",
+   "q": "k-means always reaches the global minimum of J.",
+   "o": [
+    "True",
+    "False"
+   ],
+   "a": 1,
+   "why": "False. J is not convex; the result depends on the init (see the 1D example: J = 101 vs 1.5).",
+   "hints": [
+    "Ask whether J is convex. If it is not, the end point can depend on where you start.",
+    "Look at the 1D example: points 0, 1, 10, 11, 20, 21 with k = 3. Compare the final J from init (0, 1, 15) and from init (0, 10, 20).",
+    "The two runs both converge, but one ends at J = 101 and the other at J = 1.5. Can both be the global minimum? So the statement is ?"
+   ],
+   "steps": "Use a counterexample from the lesson.\n\n1. J is not convex in (c̄, M), so k-means can stop at a local minimum.\n2. 1D points 0, 1, 10, 11, 20, 21, k = 3, init (0, 1, 15): it converges to {0}, {1}, {10, 11, 20, 21} with J = 101.\n3. Same data, init (0, 10, 20): it converges to {0, 1}, {10, 11}, {20, 21} with J = 1.5.\n4. Both runs stopped, but 101 > 1.5. So the first run did not reach the global minimum.\n\n**Answer:** False. k-means only reaches a local minimum, which depends on the init.\n- \"True\" is wrong because of the counterexample above."
+  },
+  {
+   "k": "m",
+   "q": "Choose k as the value that gives the lowest final J.",
+   "o": [
+    "True",
+    "False"
+   ],
+   "a": 1,
+   "why": "False. J keeps falling as k grows and hits 0 at k = n; use the elbow of the J-vs-k plot.",
+   "hints": [
+    "Think about what happens to J as you add more clusters. Start with the extreme case k = n.",
+    "With k = n, each point gets its own mean, so each term \\(\\lVert \\bar{x}^{(i)} - \\bar{\\mu}^{(c_i)} \\rVert^2\\) is 0. Ask what the lowest J would then tell you to pick.",
+    "J = 0 at k = n, so 'lowest J' always picks k = n, which is useless. So the statement is ?"
+   ],
+   "steps": "Check what \"lowest J\" would choose.\n\n1. Adding a cluster never makes the best J worse, so the best J keeps falling as k grows.\n2. At k = n, every point is its own center, so every distance is 0 and J = 0.\n3. So picking the k with the lowest J always picks k = n, one cluster per point. That tells you nothing.\n4. Instead, plot J against k and pick the elbow, where adding clusters stops helping much.\n\n**Answer:** False. Use the elbow of the J-vs-k plot.\n- \"True\" is wrong because min J always gives k = n."
+  },
+  {
+   "k": "m",
+   "q": "With a fixed init and fixed tie-breaking, k-means ends after finitely many iterations.",
+   "o": [
+    "True",
+    "False"
+   ],
+   "a": 0,
+   "why": "True. There are finitely many assignments, J never goes up, and tie-breaking stops cycles.",
+   "hints": [
+    "Count the possible assignments. Start by asking how many ways there are to give n points one of k labels.",
+    "There are \\(k^n\\) possible assignment vectors, a finite number. J never goes up, and ties always go to the smaller index. Ask whether the algorithm could visit the same assignment twice and loop.",
+    "Finitely many assignments + J never rising + fixed tie-breaking means no cycles, so it must stop. The statement is ?"
+   ],
+   "steps": "Argue from a finite number of states.\n\n1. Each of the n points gets one of k labels, so there are at most \\(k^n\\) assignments. That is finite.\n2. J never goes up from one iteration to the next.\n3. Fixed tie-breaking (smaller index) means the same means always give the same assignment, so the algorithm cannot bounce between two assignments with equal J.\n4. So no assignment repeats until the algorithm stops, and it must stop within \\(k^n\\) iterations.\n\n**Answer:** True. It ends after finitely many iterations.\n- \"False\" is wrong because a loop would need J to go up or ties to be broken differently."
+  },
+  {
+   "k": "m",
+   "q": "In the update step, the point that minimizes the sum of squared distances to a cluster's points is that cluster's mean.",
+   "o": [
+    "True",
+    "False"
+   ],
+   "a": 0,
+   "why": "True. Gradient \\(-2\\sum_{i:\\,c_i = j} (\\bar{x}^{(i)} - \\bar{\\mu}^{(j)}) = 0\\) (where \\(i\\) runs over the points in cluster \\(j\\)) gives µ̄ = average, which is why the update step is the mean.",
+   "hints": [
+    "Minimize \\(\\sum_i \\lVert \\bar{x}^{(i)} - \\bar{\\mu} \\rVert^2\\) over µ̄. Start by taking the gradient with respect to µ̄.",
+    "$$\\nabla_{\\bar{\\mu}} \\sum_i \\lVert \\bar{x}^{(i)} - \\bar{\\mu} \\rVert^2 = -2\\sum_i (\\bar{x}^{(i)} - \\bar{\\mu})$$ Set this equal to 0 and solve for µ̄.",
+    "\\(\\sum_i \\bar{x}^{(i)} = m\\,\\bar{\\mu}\\) for the m points of the cluster, so µ̄ = \\(\\frac{1}{m}\\sum_i \\bar{x}^{(i)}\\). Is that the mean? So the statement is ?"
+   ],
+   "steps": "Minimize the sum of squared distances with calculus.\n\n1. Let the cluster have m points \\(\\bar{x}^{(1)}, \\dots, \\bar{x}^{(m)}\\). Minimize \\(f(\\bar{\\mu}) = \\sum_i \\lVert \\bar{x}^{(i)} - \\bar{\\mu} \\rVert^2\\).\n2. Gradient: \\(\\nabla f = -2\\sum_i (\\bar{x}^{(i)} - \\bar{\\mu})\\).\n3. Set it to 0: \\(\\sum_i \\bar{x}^{(i)} - m\\,\\bar{\\mu} = 0\\).\n4. Solve: \\(\\bar{\\mu} = \\frac{1}{m}\\sum_i \\bar{x}^{(i)}\\), the mean.\n5. f is a convex quadratic in µ̄, so this zero of the gradient is the minimum.\n\n**Answer:** True. That is why the update step uses the mean.\n- \"False\" is wrong because the derivation above gives the mean exactly."
+  },
+  {
+   "k": "m",
+   "q": "k-means++ picks each new initial center uniformly at random from the data.",
+   "o": [
+    "True",
+    "False"
+   ],
+   "a": 1,
+   "why": "False. Points far from the already-chosen centers are more likely to be picked.",
+   "hints": [
+    "Recall what problem k-means++ fixes: a bad init can leave k-means stuck in a poor local minimum.",
+    "k-means++ picks the first center from the data, then each next center with probability that grows with its distance from the centers already chosen. Compare that to uniform random picking.",
+    "Uniform would give every point the same chance. k-means++ gives far points more chance. So the statement is ?"
+   ],
+   "steps": "Compare k-means++ with uniform sampling.\n\n1. Uniform sampling gives every data point the same chance to be a starting center.\n2. k-means++ picks each next center with probability that grows with its distance from the centers already picked.\n3. So far-away points are more likely to be picked, which spreads the starting centers out and avoids bad local minima.\n4. That is not uniform.\n\n**Answer:** False. k-means++ favors points far from the chosen centers.\n- \"True\" describes plain random init, not k-means++."
+  },
+  {
+   "k": "h",
+   "t": "## Your turn\n\nk = 3. Points x̄(1) = (0,0), x̄(2) = (0,2), x̄(3) = (3,0), x̄(4) = (6,0), x̄(5) = (6,4), x̄(6) = (4,4).\nInit µ̄(1) = (0,0), µ̄(2) = (2,2), µ̄(3) = (5,0). Ties go to the smaller cluster index.\n\n(a) Run k-means to convergence. Give the assignments at each iteration and the final means.\n(b) Give the final J."
+  },
+  {
+   "k": "t",
+   "q": "Iteration 1 assignments c = (c1, ..., c6), comma separated.",
+   "a": [
+    "1,1,3,3,3,2",
+    "(1,1,3,3,3,2)",
+    "1 1 3 3 3 2"
+   ],
+   "why": "Squared distances: (0,0): 0, 8, 25 → 1. (0,2): 4, 4, 29 → 1 (tie). (3,0): 9, 5, 4 → 3. (6,0): 36, 20, 1 → 3. (6,4): 52, 20, 17 → 3. (4,4): 32, 8, 17 → 2. c = (1,1,3,3,3,2).",
+   "hints": [
+    "This is the assignment step with the initial means (0,0), (2,2), (5,0). Start with x̄(1) = (0,0): compute its squared distance to each of the three means.",
+    "For each point x̄ = (a, b), compute \\((a-0)^2 + (b-0)^2\\), \\((a-2)^2 + (b-2)^2\\), \\((a-5)^2 + (b-0)^2\\). Pick the smallest; ties go to the smaller index. Watch x̄(2) = (0,2).",
+    "Distances (to µ̄1, µ̄2, µ̄3): (0,0): 0, 8, 25. (0,2): 4, 4, 29. (3,0): 9, 5, 4. (6,0): 36, 20, 1. (6,4): 52, 20, 17. (4,4): 32, 8, 17. So c = (1, 1, 3, 3, 3, ?)."
+   ],
+   "steps": "Use the assignment step: each point goes to the mean with the smallest squared distance, ties to the smaller index.\n\n1. x̄(1) = (0,0): to (0,0) is 0; to (2,2) is 4 + 4 = 8; to (5,0) is 25 + 0 = 25. Smallest is 0, so c1 = 1.\n2. x̄(2) = (0,2): to (0,0) is 0 + 4 = 4; to (2,2) is 4 + 0 = 4; to (5,0) is 25 + 4 = 29. Tie between 1 and 2, so c2 = 1.\n3. x̄(3) = (3,0): to (0,0) is 9 + 0 = 9; to (2,2) is 1 + 4 = 5; to (5,0) is 4 + 0 = 4. Smallest is 4, so c3 = 3.\n4. x̄(4) = (6,0): to (0,0) is 36; to (2,2) is 16 + 4 = 20; to (5,0) is 1 + 0 = 1. Smallest is 1, so c4 = 3.\n5. x̄(5) = (6,4): to (0,0) is 36 + 16 = 52; to (2,2) is 16 + 4 = 20; to (5,0) is 1 + 16 = 17. Smallest is 17, so c5 = 3.\n6. x̄(6) = (4,4): to (0,0) is 16 + 16 = 32; to (2,2) is 4 + 4 = 8; to (5,0) is 1 + 16 = 17. Smallest is 8, so c6 = 2.\n\n**Answer:** 1,1,3,3,3,2"
+  },
+  {
+   "k": "n",
+   "q": "J right after the iteration 1 assign step (old means).",
+   "f": [
+    {
+     "l": "J",
+     "a": 34.0
+    }
+   ],
+   "why": "0 + 4 + 4 + 1 + 17 + 8 = 34.",
+   "hints": [
+    "J with the old means is the sum of each point's distance to its assigned mean. Start by listing each point's smallest squared distance from the assignment step.",
+    "$$J = d_1 + d_2 + d_3 + d_4 + d_5 + d_6$$ where each \\(d_i\\) is the smallest of x̄(i)'s three distances to (0,0), (2,2), (5,0).",
+    "The smallest distances are 0, 4, 4, 1, 17, 8. So J = 0 + 4 + 4 + 1 + 17 + 8 = ?"
+   ],
+   "steps": "J is the sum of each point's squared distance to the mean it was assigned to (means still the initial ones).\n\n1. x̄(1) → µ̄(1): 0.\n2. x̄(2) → µ̄(1): 4.\n3. x̄(3) → µ̄(3): 4.\n4. x̄(4) → µ̄(3): 1.\n5. x̄(5) → µ̄(3): 17.\n6. x̄(6) → µ̄(2): 8.\n7. Add: 0 + 4 = 4; 4 + 4 = 8; 8 + 1 = 9; 9 + 17 = 26; 26 + 8 = 34.\n\n**Answer:** J = 34."
+  },
+  {
+   "k": "n",
+   "q": "Iteration 1 update: the new means.",
+   "f": [
+    {
+     "l": "µ̄(1) x",
+     "a": 0.0
+    },
+    {
+     "l": "µ̄(1) y",
+     "a": 1.0
+    },
+    {
+     "l": "µ̄(2) x",
+     "a": 4.0
+    },
+    {
+     "l": "µ̄(2) y",
+     "a": 4.0
+    },
+    {
+     "l": "µ̄(3) x",
+     "a": 5.0
+    },
+    {
+     "l": "µ̄(3) y",
+     "a": 1.3333333333333333
+    }
+   ],
+   "why": "µ̄(1) = avg (0,0),(0,2) = (0,1). µ̄(2) = (4,4). µ̄(3) = avg (3,0),(6,0),(6,4) = (5, 4/3).",
+   "hints": [
+    "This is the update step. Group the points by c = (1,1,3,3,3,2), then average each group coordinate by coordinate. Start with cluster 1.",
+    "$$\\bar{\\mu}^{(1)} = \\frac{(0,0) + (0,2)}{2}, \\quad \\bar{\\mu}^{(2)} = \\frac{(4,4)}{1}, \\quad \\bar{\\mu}^{(3)} = \\frac{(3,0) + (6,0) + (6,4)}{3}$$",
+    "µ̄(1) = (0, 1), µ̄(2) = (4, 4). For µ̄(3): x = \\(\\frac{15}{3}\\) = 5 and y = \\(\\frac{4}{3}\\) = ? (as a decimal)"
+   ],
+   "steps": "Use the update step: each mean becomes the average of the points assigned to it.\n\n1. Cluster 1 = {(0,0), (0,2)}. x: \\(\\frac{0+0}{2} = 0\\). y: \\(\\frac{0+2}{2} = 1\\). So µ̄(1) = (0, 1).\n2. Cluster 2 = {(4,4)}. One point, so µ̄(2) = (4, 4).\n3. Cluster 3 = {(3,0), (6,0), (6,4)}. x sum: 3 + 6 + 6 = 15, so x = \\(\\frac{15}{3} = 5\\).\n4. Cluster 3 y sum: 0 + 0 + 4 = 4, so y = \\(\\frac{4}{3} \\approx 1.33\\).\n\n**Answer:** µ̄(1) = (0, 1), µ̄(2) = (4, 4), µ̄(3) = (5, 1.33)."
+  },
+  {
+   "k": "n",
+   "q": "J after the iteration 1 update.",
+   "f": [
+    {
+     "l": "J",
+     "a": 18.666666666666668,
+     "tol": 0.01
+    }
+   ],
+   "why": "Cluster 1: 1+1 = 2. Cluster 2: 0. Cluster 3: 4+16/9 + 1+16/9 + 1+64/9 = 150/9. Total = 56/3 ≈ 18.67.",
+   "hints": [
+    "Keep the same assignments c = (1,1,3,3,3,2) and use the new means (0,1), (4,4), (5, 4/3). Start with cluster 1: distances from (0,0) and (0,2) to (0,1).",
+    "Cluster 1: \\(0^2 + 1^2\\) and \\(0^2 + 1^2\\). Cluster 2: 0. Cluster 3: \\((3-5)^2 + (0-\\tfrac43)^2\\), \\((6-5)^2 + (0-\\tfrac43)^2\\), \\((6-5)^2 + (4-\\tfrac43)^2\\).",
+    "Cluster 1 = 2, cluster 2 = 0, cluster 3 = \\(\\frac{52}{9} + \\frac{25}{9} + \\frac{73}{9} = \\frac{150}{9}\\). J = \\(2 + \\frac{150}{9} = \\frac{168}{9}\\) = ?"
+   ],
+   "steps": "Same assignments, new means. Add each point's squared distance to its own cluster's mean.\n\n1. x̄(1) = (0,0) to (0,1): \\(0 + 1 = 1\\).\n2. x̄(2) = (0,2) to (0,1): \\(0 + 1 = 1\\).\n3. x̄(6) = (4,4) to (4,4): 0.\n4. x̄(3) = (3,0) to (5, 4/3): \\(4 + \\frac{16}{9} = \\frac{52}{9}\\).\n5. x̄(4) = (6,0) to (5, 4/3): \\(1 + \\frac{16}{9} = \\frac{25}{9}\\).\n6. x̄(5) = (6,4) to (5, 4/3): \\(1 + (\\frac{8}{3})^2 = 1 + \\frac{64}{9} = \\frac{73}{9}\\).\n7. Cluster 3 total: \\(\\frac{52 + 25 + 73}{9} = \\frac{150}{9}\\).\n8. J = \\(1 + 1 + 0 + \\frac{150}{9} = \\frac{18}{9} + \\frac{150}{9} = \\frac{168}{9} = \\frac{56}{3}\\).\n\n**Answer:** J = \\(\\frac{56}{3}\\) ≈ 18.67 (down from 34)."
+  },
+  {
+   "k": "t",
+   "q": "Iteration 2 assignments c, comma separated.",
+   "a": [
+    "1,1,3,3,2,2",
+    "(1,1,3,3,2,2)",
+    "1 1 3 3 2 2"
+   ],
+   "why": "To (0,1) / (4,4) / (5,4/3): (0,0): 1, 32, 241/9 → 1. (0,2): 1, 20, 229/9 → 1. (3,0): 10, 17, 52/9 → 3. (6,0): 37, 20, 25/9 → 3. (6,4): 45, 4, 73/9 → 2. (4,4): 25, 0, 73/9 → 2. c = (1,1,3,3,2,2); x̄(5) moved from 3 to 2.",
+   "hints": [
+    "Assignment step again, now with means (0,1), (4,4), (5, 4/3). Start with x̄(1) = (0,0) and compute its three squared distances.",
+    "For x̄ = (a, b): \\(a^2 + (b-1)^2\\), \\((a-4)^2 + (b-4)^2\\), \\((a-5)^2 + (b-\\tfrac43)^2\\). Write the third one over 9 to compare. Pay attention to x̄(5) = (6,4).",
+    "x̄(5) = (6,4): 45, 4, \\(\\frac{73}{9} \\approx 8.1\\). x̄(6) = (4,4): 25, 0, \\(\\frac{73}{9}\\). The first four points keep c = (1, 1, 3, 3). So c = (1, 1, 3, 3, ?, ?)."
+   ],
+   "steps": "Use the assignment step with the means from iteration 1: µ̄(1) = (0,1), µ̄(2) = (4,4), µ̄(3) = (5, 4/3).\n\n1. x̄(1) = (0,0): 0 + 1 = 1; 16 + 16 = 32; 25 + 16/9 = 241/9 ≈ 26.8. Smallest 1, so c1 = 1.\n2. x̄(2) = (0,2): 0 + 1 = 1; 16 + 4 = 20; 25 + 4/9 = 229/9 ≈ 25.4. Smallest 1, so c2 = 1.\n3. x̄(3) = (3,0): 9 + 1 = 10; 1 + 16 = 17; 4 + 16/9 = 52/9 ≈ 5.78. Smallest 52/9, so c3 = 3.\n4. x̄(4) = (6,0): 36 + 1 = 37; 4 + 16 = 20; 1 + 16/9 = 25/9 ≈ 2.78. Smallest 25/9, so c4 = 3.\n5. x̄(5) = (6,4): 36 + 9 = 45; 4 + 0 = 4; 1 + 64/9 = 73/9 ≈ 8.11. Smallest 4, so c5 = 2.\n6. x̄(6) = (4,4): 16 + 9 = 25; 0; 1 + 64/9 = 73/9 ≈ 8.11. Smallest 0, so c6 = 2.\n7. x̄(5) moved from cluster 3 to cluster 2.\n\n**Answer:** 1,1,3,3,2,2"
+  },
+  {
+   "k": "n",
+   "q": "J right after the iteration 2 assign step.",
+   "f": [
+    {
+     "l": "J",
+     "a": 14.555555555555555,
+     "tol": 0.01
+    }
+   ],
+   "why": "1 + 1 + 52/9 + 25/9 + 4 + 0 = 131/9 ≈ 14.56.",
+   "hints": [
+    "Means are still (0,1), (4,4), (5, 4/3). Use the new assignments and add each point's smallest distance from the iteration 2 table.",
+    "$$J = 1 + 1 + \\frac{52}{9} + \\frac{25}{9} + 4 + 0$$",
+    "\\(\\frac{52}{9} + \\frac{25}{9} = \\frac{77}{9}\\). Then J = \\(6 + \\frac{77}{9} = \\frac{131}{9}\\) = ?"
+   ],
+   "steps": "J is the sum of each point's distance to its newly assigned mean (means not moved yet).\n\n1. x̄(1) → (0,1): 1.\n2. x̄(2) → (0,1): 1.\n3. x̄(3) → (5, 4/3): \\(\\frac{52}{9}\\).\n4. x̄(4) → (5, 4/3): \\(\\frac{25}{9}\\).\n5. x̄(5) → (4,4): 4.\n6. x̄(6) → (4,4): 0.\n7. Whole numbers: 1 + 1 + 4 + 0 = 6 = \\(\\frac{54}{9}\\).\n8. Fractions: \\(\\frac{52}{9} + \\frac{25}{9} = \\frac{77}{9}\\).\n9. J = \\(\\frac{54}{9} + \\frac{77}{9} = \\frac{131}{9}\\).\n\n**Answer:** J = \\(\\frac{131}{9}\\) ≈ 14.56 (down from 18.67)."
+  },
+  {
+   "k": "n",
+   "q": "Iteration 2 update: the new means.",
+   "f": [
+    {
+     "l": "µ̄(1) x",
+     "a": 0.0
+    },
+    {
+     "l": "µ̄(1) y",
+     "a": 1.0
+    },
+    {
+     "l": "µ̄(2) x",
+     "a": 5.0
+    },
+    {
+     "l": "µ̄(2) y",
+     "a": 4.0
+    },
+    {
+     "l": "µ̄(3) x",
+     "a": 4.5
+    },
+    {
+     "l": "µ̄(3) y",
+     "a": 0.0
+    }
+   ],
+   "why": "µ̄(1) = (0,1). µ̄(2) = avg (6,4),(4,4) = (5,4). µ̄(3) = avg (3,0),(6,0) = (4.5, 0).",
+   "hints": [
+    "Update step. Group by c = (1,1,3,3,2,2) and average each group. Start with cluster 2, which changed: it now holds x̄(5) and x̄(6).",
+    "$$\\bar{\\mu}^{(1)} = \\frac{(0,0) + (0,2)}{2}, \\quad \\bar{\\mu}^{(2)} = \\frac{(6,4) + (4,4)}{2}, \\quad \\bar{\\mu}^{(3)} = \\frac{(3,0) + (6,0)}{2}$$",
+    "µ̄(1) = (0, 1), µ̄(2) = (5, 4), and µ̄(3) has y = 0 and x = \\(\\frac{9}{2}\\) = ?"
+   ],
+   "steps": "Use the update step: average the points in each cluster.\n\n1. Cluster 1 = {(0,0), (0,2)}: x = \\(\\frac{0+0}{2} = 0\\), y = \\(\\frac{0+2}{2} = 1\\). µ̄(1) = (0, 1).\n2. Cluster 2 = {(6,4), (4,4)}: x = \\(\\frac{6+4}{2} = 5\\), y = \\(\\frac{4+4}{2} = 4\\). µ̄(2) = (5, 4).\n3. Cluster 3 = {(3,0), (6,0)}: x = \\(\\frac{3+6}{2} = 4.5\\), y = \\(\\frac{0+0}{2} = 0\\). µ̄(3) = (4.5, 0).\n\n**Answer:** µ̄(1) = (0, 1), µ̄(2) = (5, 4), µ̄(3) = (4.5, 0)."
+  },
+  {
+   "k": "m",
+   "q": "Iteration 3 assign with means (0,1), (5,4), (4.5,0). What happens?",
+   "o": [
+    "Assignments unchanged: converged",
+    "x̄(3) moves to cluster 2",
+    "x̄(6) moves to cluster 3",
+    "x̄(2) moves to cluster 2"
+   ],
+   "a": 0,
+   "why": "To (0,1): 1, 1, 10, 37, 45, 25. To (5,4): 41, 29, 20, 17, 1, 1. To (4.5,0): 20.25, 24.25, 2.25, 2.25, 18.25, 16.25. c = (1,1,3,3,2,2), same as before, so converged.",
+   "hints": [
+    "Run the assignment step once more with means (0,1), (5,4), (4.5,0). Compare the result with c = (1,1,3,3,2,2).",
+    "For each option, check the one point it names: x̄(3) = (3,0) to (5,4) vs (4.5,0); x̄(6) = (4,4) to (5,4) vs (4.5,0); x̄(2) = (0,2) to (0,1) vs (5,4).",
+    "x̄(3): 20 vs 2.25, stays in 3. x̄(6): 1 vs 16.25, stays in 2. x̄(2): 1 vs 29, stays in 1. That rules out the three 'moves' options. Which one is left?"
+   ],
+   "steps": "Assign every point to the new means and compare with the last assignments c = (1,1,3,3,2,2).\n\n1. x̄(1) = (0,0): 1, 41, 20.25. Smallest 1, so c1 = 1.\n2. x̄(2) = (0,2): 1, 29, 24.25. Smallest 1, so c2 = 1.\n3. x̄(3) = (3,0): 10, 20, 2.25. Smallest 2.25, so c3 = 3.\n4. x̄(4) = (6,0): 37, 17, 2.25. Smallest 2.25, so c4 = 3.\n5. x̄(5) = (6,4): 45, 1, 18.25. Smallest 1, so c5 = 2.\n6. x̄(6) = (4,4): 25, 1, 16.25. Smallest 1, so c6 = 2.\n7. c = (1,1,3,3,2,2), the same as iteration 2, so k-means has converged.\n\n**Answer:** Assignments unchanged: converged.\n- \"x̄(3) moves to cluster 2\" is wrong: 20 to (5,4) vs 2.25 to (4.5,0).\n- \"x̄(6) moves to cluster 3\" is wrong: 1 to (5,4) vs 16.25 to (4.5,0).\n- \"x̄(2) moves to cluster 2\" is wrong: 1 to (0,1) vs 29 to (5,4)."
+  },
+  {
+   "k": "n",
+   "q": "(b) Final J.",
+   "f": [
+    {
+     "l": "J",
+     "a": 8.5
+    }
+   ],
+   "why": "1 + 1 + 2.25 + 2.25 + 1 + 1 = 17/2. J sequence 34 → 18.67 → 14.56 → 8.5, never goes up.",
+   "hints": [
+    "Use the final means (0,1), (5,4), (4.5,0) and the final assignments (1,1,3,3,2,2). Start by writing each point's distance to its own mean.",
+    "$$J = 1 + 1 + (3-4.5)^2 + (6-4.5)^2 + \\big[(6-5)^2 + 0\\big] + \\big[(4-5)^2 + 0\\big]$$",
+    "= 1 + 1 + 2.25 + 2.25 + 1 + 1 = ?"
+   ],
+   "steps": "J is the sum of each point's squared distance to its final mean.\n\n1. x̄(1) = (0,0) to (0,1): 0 + 1 = 1.\n2. x̄(2) = (0,2) to (0,1): 0 + 1 = 1.\n3. x̄(3) = (3,0) to (4.5,0): \\(1.5^2 + 0 = 2.25\\).\n4. x̄(4) = (6,0) to (4.5,0): \\(1.5^2 + 0 = 2.25\\).\n5. x̄(5) = (6,4) to (5,4): 1 + 0 = 1.\n6. x̄(6) = (4,4) to (5,4): 1 + 0 = 1.\n7. Add: 1 + 1 + 2.25 + 2.25 + 1 + 1 = 8.5.\n8. Check: 34 → 18.67 → 14.56 → 8.5. J never went up.\n\n**Answer:** J = 8.5."
+  }
+ ],
+ "discover": [
+  {
+   "k": "h",
+   "t": "## A road with no labels\n\nHouses stand on a straight road at positions **1, 2, 9**. You will dig **one well** for all of them. A house's cost is its **squared** distance to the well, and the total cost is the sum over houses.\n\nNobody tells you where the well goes. You have to find the best spot."
+  },
+  {
+   "k": "n",
+   "q": "Try three spots. Give the total cost if the well is at w = 2 (the middle house), w = 4, and w = 5 (halfway between the two end houses).",
+   "f": [
+    {
+     "l": "cost at w = 2",
+     "a": 50
+    },
+    {
+     "l": "cost at w = 4",
+     "a": 38
+    },
+    {
+     "l": "cost at w = 5",
+     "a": 41
+    }
+   ],
+   "why": "w = 2: 1 + 0 + 49 = 50. w = 4: 9 + 4 + 25 = 38. w = 5: 16 + 9 + 16 = 41. So w = 4 is cheapest of the three.",
+   "hints": [
+    "For each spot w, find every house's squared distance \\((x - w)^2\\) and add the three. Start with w = 2.",
+    "$$w=2: (1-2)^2 + (2-2)^2 + (9-2)^2, \\quad w=4: (1-4)^2 + (2-4)^2 + (9-4)^2, \\quad w=5: (1-5)^2 + (2-5)^2 + (9-5)^2$$",
+    "w = 2: 1 + 0 + 49. w = 4: 9 + 4 + 25. w = 5: 16 + 9 + 16. Add each row: ?"
+   ],
+   "steps": "Total cost = sum over houses of \\((x - w)^2\\).\n\n1. w = 2: \\((1-2)^2 = 1\\), \\((2-2)^2 = 0\\), \\((9-2)^2 = 49\\).\n2. Sum: 1 + 0 + 49 = 50.\n3. w = 4: \\((1-4)^2 = 9\\), \\((2-4)^2 = 4\\), \\((9-4)^2 = 25\\).\n4. Sum: 9 + 4 + 25 = 38.\n5. w = 5: \\((1-5)^2 = 16\\), \\((2-5)^2 = 9\\), \\((9-5)^2 = 16\\).\n6. Sum: 16 + 9 + 16 = 41.\n\n**Answer:** cost at w = 2 is 50, at w = 4 is 38, at w = 5 is 41."
+  },
+  {
+   "k": "m",
+   "q": "What is special about w = 4 for the houses 1, 2, 9?",
+   "o": [
+    "It is the median house",
+    "It is the average (1 + 2 + 9)/3",
+    "It is halfway between the two end houses",
+    "It is the house closest to the middle"
+   ],
+   "a": 1,
+   "why": "(1 + 2 + 9)/3 = 4, the mean. The median is 2 and the halfway point is 5, and both cost more. Setting \\(\\frac{d}{dw} \\sum_{i=1}^{3} (x_i - w)^2 = -2\\sum_{i=1}^{3} (x_i - w) = 0\\) (where \\(i\\) runs over the 3 houses) gives w = the average, so no other spot beats it.",
+   "hints": [
+    "Check each option against the houses 1, 2, 9. Start with the median: sort the houses and take the middle one.",
+    "Median = middle of 1, 2, 9. Average = \\(\\frac{1+2+9}{3}\\). Halfway between the ends = \\(\\frac{1+9}{2}\\). Which of these equals 4?",
+    "The median is 2 and the halfway point is 5, so those two are out. 'Closest house to the middle' is also a house, and 4 is not a house. Which option is left?"
+   ],
+   "steps": "Test each option and see which one gives 4.\n\n1. Median: sorted houses are 1, 2, 9, the middle one is 2. Not 4.\n2. Average: \\(\\frac{1+2+9}{3} = \\frac{12}{3} = 4\\). Matches.\n3. Halfway between the end houses: \\(\\frac{1+9}{2} = 5\\). Not 4.\n4. Closest house to the middle: any house is 1, 2 or 9, and none is 4.\n5. Why the average wins: \\(\\frac{d}{dw}\\sum_{i=1}^{3} (x_i - w)^2 = -2\\sum_{i=1}^{3} (x_i - w)\\), where \\(i\\) runs over the 3 houses. Setting it to 0 gives \\(3w = 12\\), so w = 4.\n\n**Answer:** It is the average (1 + 2 + 9)/3.\n- \"Median\" is wrong: the median is 2, cost 50.\n- \"Halfway\" is wrong: that is 5, cost 41.\n- \"Closest house\" is wrong: 4 is not a house."
+  },
+  {
+   "k": "insight",
+   "t": "**You found the update step.** For squared distance, the best single center for a group of points is their **mean**.\n\nIn class notation, with c_i the group of point x̄(i):\n\n$$\\bar{\\mu}^{(j)} = \\frac{\\sum_i [c_i = j]\\, \\bar{x}^{(i)}}{\\sum_i [c_i = j]}$$\n\nThis holds coordinate by coordinate in any dimension, because \\(-2\\sum_{i:\\,c_i = j} (\\bar{x}^{(i)} - \\bar{\\mu}^{(j)}) = 0\\) gives µ̄ = average."
+  },
+  {
+   "k": "n",
+   "q": "## Two wells\n\nNow six houses at **0, 2, 4, 9, 11, 16**, and you may dig **two wells**. Each house uses its **nearer** well, and pays the squared distance to it. Total cost J = sum of those.\n\nA bad first guess puts the wells at µ(1) = 1 and µ(2) = 5.\n\nHouse 4 compares the two wells. Give its squared distance to µ(1) = 1 and to µ(2) = 5, and the well it uses (1 or 2).",
+   "f": [
+    {
+     "l": "to µ(1)",
+     "a": 9
+    },
+    {
+     "l": "to µ(2)",
+     "a": 1
+    },
+    {
+     "l": "uses well",
+     "a": 2
+    }
+   ],
+   "why": "\\((4-1)^2 = 9\\) and \\((4-5)^2 = 1\\), so house 4 uses well 2.",
+   "hints": [
+    "In 1D the squared distance is \\((x - \\mu)^2\\). Start with house 4 and well 1.",
+    "$$(4-1)^2 \\quad \\text{and} \\quad (4-5)^2$$ The house uses the well with the smaller value.",
+    "\\(3^2 = 9\\) and \\((-1)^2 = 1\\). Which well has the smaller distance: ?"
+   ],
+   "steps": "Compare the two squared distances.\n\n1. To µ(1) = 1: \\(4 - 1 = 3\\), and \\(3^2 = 9\\).\n2. To µ(2) = 5: \\(4 - 5 = -1\\), and \\((-1)^2 = 1\\).\n3. 1 < 9, so house 4 uses well 2.\n\n**Answer:** to µ(1) = 9, to µ(2) = 1, uses well 2."
+  },
+  {
+   "k": "n",
+   "q": "Give every house its nearer well (wells still at 1 and 5). How many houses use well 1, and what is the total cost J?",
+   "f": [
+    {
+     "l": "houses at well 1",
+     "a": 2
+    },
+    {
+     "l": "J",
+     "a": 176
+    }
+   ],
+   "why": "0 and 2 go to well 1 (cost 1 + 1). 4, 9, 11, 16 go to well 2 (cost 1 + 16 + 36 + 121). J = 2 + 174 = 176.",
+   "hints": [
+    "Do what you did for house 4 for every house: compare \\((x - 1)^2\\) with \\((x - 5)^2\\). Start with house 0.",
+    "Houses 0, 2, 4, 9, 11, 16. For each, compute \\((x-1)^2\\) and \\((x-5)^2\\), keep the smaller, then count the houses at well 1 and add all kept costs.",
+    "Kept costs: house 0 → 1 (well 1), house 2 → 1 (well 1), house 4 → 1, house 9 → 16, house 11 → 36, house 16 → 121. Count at well 1 = 2, J = 1 + 1 + 1 + 16 + 36 + 121 = ?"
+   ],
+   "steps": "Each house picks its nearer well and pays the squared distance.\n\n1. House 0: \\((0-1)^2 = 1\\), \\((0-5)^2 = 25\\). Well 1, cost 1.\n2. House 2: \\((2-1)^2 = 1\\), \\((2-5)^2 = 9\\). Well 1, cost 1.\n3. House 4: \\((4-1)^2 = 9\\), \\((4-5)^2 = 1\\). Well 2, cost 1.\n4. House 9: \\((9-1)^2 = 64\\), \\((9-5)^2 = 16\\). Well 2, cost 16.\n5. House 11: \\((11-1)^2 = 100\\), \\((11-5)^2 = 36\\). Well 2, cost 36.\n6. House 16: \\((16-1)^2 = 225\\), \\((16-5)^2 = 121\\). Well 2, cost 121.\n7. Houses at well 1: 0 and 2, so 2 houses.\n8. J = 1 + 1 + 1 + 16 + 36 + 121: 2 + 1 = 3; 3 + 16 = 19; 19 + 36 = 55; 55 + 121 = 176.\n\n**Answer:** 2 houses at well 1, J = 176."
+  },
+  {
+   "k": "insight",
+   "t": "**You found the assignment step.** With the centers fixed, each point picks the center with the smallest squared distance (no square root needed, it does not change which is smaller):\n\n$$c_i = \\operatorname{argmin}_j \\lVert \\bar{x}^{(i)} - \\bar{\\mu}^{(j)} \\rVert^2$$\n\nTies go to the **smaller** j.\n\nThe total cost is the k-means objective \\(J(\\bar{c}, M) = \\sum_i \\lVert \\bar{x}^{(i)} - \\bar{\\mu}^{(c_i)} \\rVert^2\\)."
+  },
+  {
+   "k": "n",
+   "q": "Keep the groups you just made: {0, 2} at well 1 and {4, 9, 11, 16} at well 2. Move each well to its best spot for its own group. Give the new wells and the new J (same groups).",
+   "f": [
+    {
+     "l": "µ(1)",
+     "a": 1
+    },
+    {
+     "l": "µ(2)",
+     "a": 10
+    },
+    {
+     "l": "J",
+     "a": 76
+    }
+   ],
+   "why": "\\(\\mu^{(1)} = \\frac{0+2}{2} = 1\\). \\(\\mu^{(2)} = \\frac{4+9+11+16}{4} = 10\\). J = 1 + 1 + 36 + 1 + 1 + 36 = 76.",
+   "hints": [
+    "Each group needs its own best single well. Use what you found with one well for houses 1, 2, 9. Start with the group {0, 2}.",
+    "$$\\mu^{(1)} = \\frac{0+2}{2}, \\quad \\mu^{(2)} = \\frac{4+9+11+16}{4}$$ Then J = sum of each house's squared distance to its own group's well.",
+    "µ(1) = 1 and µ(2) = \\(\\frac{40}{4}\\) = 10. J = \\((0-1)^2 + (2-1)^2 + (4-10)^2 + (9-10)^2 + (11-10)^2 + (16-10)^2\\) = 1 + 1 + 36 + 1 + 1 + 36 = ?"
+   ],
+   "steps": "The best single well for a group is the group's average. Then recompute the cost with the same groups.\n\n1. Group 1 = {0, 2}: \\(\\mu^{(1)} = \\frac{0+2}{2} = 1\\).\n2. Group 2 = {4, 9, 11, 16}: sum = 40, so \\(\\mu^{(2)} = \\frac{40}{4} = 10\\).\n3. Costs in group 1: \\((0-1)^2 = 1\\), \\((2-1)^2 = 1\\).\n4. Costs in group 2: \\((4-10)^2 = 36\\), \\((9-10)^2 = 1\\), \\((11-10)^2 = 1\\), \\((16-10)^2 = 36\\).\n5. J = 1 + 1 + 36 + 1 + 1 + 36 = 76.\n\n**Answer:** µ(1) = 1, µ(2) = 10, J = 76."
+  },
+  {
+   "k": "m",
+   "q": "Wells are now at 1 and 10. Does any house now prefer the other well?",
+   "o": [
+    "No, every house keeps its well",
+    "House 4 switches to well 1",
+    "House 9 switches to well 1",
+    "House 2 switches to well 2"
+   ],
+   "a": 1,
+   "why": "House 4: 9 to well 1, 36 to well 2, so it switches to well 1. House 9: 64 vs 1, stays. Moving the wells changed who is nearest.",
+   "hints": [
+    "Assign again: compare each house's \\((x-1)^2\\) with \\((x-10)^2\\). Start with the houses near the border between the groups, 4 and 9.",
+    "Each option names one house. Check it: house 4: \\((4-1)^2\\) vs \\((4-10)^2\\). House 9: \\((9-1)^2\\) vs \\((9-10)^2\\). House 2: \\((2-1)^2\\) vs \\((2-10)^2\\).",
+    "House 9: 64 vs 1, stays at well 2, so that option is out. House 2: 1 vs 64, stays at well 1, also out. House 4: 9 vs 36. Does house 4 switch?"
+   ],
+   "steps": "Reassign every house with the wells at 1 and 10.\n\n1. House 0: 1 vs 100. Stays at well 1.\n2. House 2: 1 vs 64. Stays at well 1.\n3. House 4: \\((4-1)^2 = 9\\) vs \\((4-10)^2 = 36\\). 9 < 36, so it switches from well 2 to well 1.\n4. House 9: 64 vs 1. Stays at well 2.\n5. House 11: 100 vs 1. Stays at well 2.\n6. House 16: 225 vs 36. Stays at well 2.\n\n**Answer:** House 4 switches to well 1.\n- \"No, every house keeps its well\" is wrong: house 4 switches.\n- \"House 9 switches to well 1\" is wrong: 64 vs 1, it stays.\n- \"House 2 switches to well 2\" is wrong: 1 vs 64, it stays."
+  },
+  {
+   "k": "n",
+   "q": "Let house 4 switch (wells still at 1 and 10). What is J now?",
+   "f": [
+    {
+     "l": "J",
+     "a": 49
+    }
+   ],
+   "why": "House 4 now pays 9 instead of 36. J = 1 + 1 + 9 + 1 + 1 + 36 = 49.",
+   "hints": [
+    "Only house 4 changed wells, so only its cost changes. Start from the old J = 76.",
+    "House 4 used to pay \\((4-10)^2\\) and now pays \\((4-1)^2\\). New J = 76 − old cost + new cost.",
+    "76 − 36 + 9 = ?"
+   ],
+   "steps": "Only house 4's cost changes.\n\n1. Old J (before the switch) = 76.\n2. House 4's old cost at well 2: \\((4-10)^2 = 36\\).\n3. House 4's new cost at well 1: \\((4-1)^2 = 9\\).\n4. New J = 76 − 36 + 9 = 40 + 9 = 49.\n5. Check by listing: 1 + 1 + 9 + 1 + 1 + 36 = 49.\n\n**Answer:** J = 49."
+  },
+  {
+   "k": "n",
+   "q": "Groups are now {0, 2, 4} and {9, 11, 16}. Move both wells again and give the new wells and J.",
+   "f": [
+    {
+     "l": "µ(1)",
+     "a": 2
+    },
+    {
+     "l": "µ(2)",
+     "a": 12
+    },
+    {
+     "l": "J",
+     "a": 34
+    }
+   ],
+   "why": "µ(1) = 6/3 = 2, µ(2) = 36/3 = 12. J = 4 + 0 + 4 + 9 + 1 + 16 = 34.",
+   "hints": [
+    "Same move as before: put each well at the average of its group. Start with {0, 2, 4}.",
+    "$$\\mu^{(1)} = \\frac{0+2+4}{3}, \\quad \\mu^{(2)} = \\frac{9+11+16}{3}$$ Then add each house's squared distance to its own well.",
+    "µ(1) = 2 and µ(2) = 12. J = \\((0-2)^2 + 0 + (4-2)^2 + (9-12)^2 + (11-12)^2 + (16-12)^2\\) = 4 + 0 + 4 + 9 + 1 + 16 = ?"
+   ],
+   "steps": "Move each well to its group's average, then recompute the cost.\n\n1. Group 1 = {0, 2, 4}: sum = 6, so \\(\\mu^{(1)} = \\frac{6}{3} = 2\\).\n2. Group 2 = {9, 11, 16}: sum = 36, so \\(\\mu^{(2)} = \\frac{36}{3} = 12\\).\n3. Costs in group 1: \\((0-2)^2 = 4\\), \\((2-2)^2 = 0\\), \\((4-2)^2 = 4\\).\n4. Costs in group 2: \\((9-12)^2 = 9\\), \\((11-12)^2 = 1\\), \\((16-12)^2 = 16\\).\n5. J = 4 + 0 + 4 + 9 + 1 + 16 = 34.\n\n**Answer:** µ(1) = 2, µ(2) = 12, J = 34."
+  },
+  {
+   "k": "m",
+   "q": "Wells at 2 and 12: you reassign every house again. What happens, and what do you notice about the costs 176 → 76 → 49 → 34?",
+   "o": [
+    "Nobody switches, so we can stop; J never went up",
+    "House 9 switches; J went up once",
+    "Nobody switches; J happened to fall but could rise next time",
+    "House 4 switches back; J is now 0"
+   ],
+   "a": 0,
+   "why": "House 4: 4 vs 64, house 9: 49 vs 9, so no switches and the next update gives the same wells: converged at J = 34. J can never rise: the assignment step picks the cheapest well for each house with wells fixed, and the update step picks the cheapest wells with groups fixed.",
+   "hints": [
+    "Reassign with wells at 2 and 12. Only the border houses 4 and 9 could switch, so start there.",
+    "House 4: \\((4-2)^2\\) vs \\((4-12)^2\\). House 9: \\((9-2)^2\\) vs \\((9-12)^2\\). Then ask: can the assign step or the move-the-wells step ever raise J?",
+    "House 4: 4 vs 64, stays. House 9: 49 vs 9, stays. So nobody switches, which rules out the 'house 9' and 'house 4' options. Between the two 'nobody switches' options, decide if J could ever rise."
+   ],
+   "steps": "Reassign, then look at why the cost keeps falling.\n\n1. House 4: \\((4-2)^2 = 4\\) vs \\((4-12)^2 = 64\\). Stays at well 1.\n2. House 9: \\((9-2)^2 = 49\\) vs \\((9-12)^2 = 9\\). Stays at well 2.\n3. The other houses are even farther from the border, so nobody switches.\n4. Same groups means the next average step gives the same wells, so we can stop.\n5. Each assign step picks the cheapest well for every house with wells fixed, so J cannot go up.\n6. Each move step puts each well at its group's average, the cheapest spot for that group, so J cannot go up.\n7. So 176 → 76 → 49 → 34 had to be non-increasing.\n\n**Answer:** Nobody switches, so we can stop; J never went up.\n- \"House 9 switches; J went up once\" is wrong: 49 vs 9, and J never rose.\n- \"Nobody switches; J happened to fall but could rise next time\" is wrong: neither step can raise J.\n- \"House 4 switches back; J is now 0\" is wrong: 4 vs 64, and J = 34."
+  },
+  {
+   "k": "insight",
+   "t": "**You just ran k-means.** Alternate:\n\n1. Assign: \\(c_i = \\operatorname{argmin}_j \\lVert \\bar{x}^{(i)} - \\bar{\\mu}^{(j)} \\rVert^2\\) (ties to the smaller j).\n2. Update: µ̄(j) = mean of the points with c_i = j.\n\nThis is coordinate descent on J: fix M and choose c̄, then fix c̄ and choose M. So J is **non-increasing**. There are finitely many assignments and ties are broken the same way, so it never cycles and stops when the assignments repeat."
+  },
+  {
+   "k": "n",
+   "q": "Same six houses, now **three** wells. Run A starts at 0, 2, 4 and converges to wells **0, 3, 12**. Run B starts at 0, 9, 11 and converges to wells **2, 10, 16**. Give the final J of each run (each house uses its nearest well).",
+   "f": [
+    {
+     "l": "J of run A",
+     "a": 28
+    },
+    {
+     "l": "J of run B",
+     "a": 10
+    }
+   ],
+   "why": "A: 0 + (1 + 1) + (9 + 1 + 16) = 28. B: (4 + 0 + 4) + (1 + 1) + 0 = 10. Both runs converged, yet A is stuck at a worse answer.",
+   "hints": [
+    "For each run, put each house with its nearest well and add the squared distances. Start with run A and house 0.",
+    "Run A groups {0}, {2, 4}, {9, 11, 16} with wells 0, 3, 12. Run B groups {0, 2, 4}, {9, 11}, {16} with wells 2, 10, 16. Each J is a sum of \\((x - \\mu)^2\\).",
+    "A: 0 + (1 + 1) + (9 + 1 + 16). B: (4 + 0 + 4) + (1 + 1) + 0. Add each: ?"
+   ],
+   "steps": "Each house pays the squared distance to its nearest well; add them for each run.\n\n1. Run A, wells 0, 3, 12. House 0 → 0: cost 0.\n2. Houses 2 and 4 → 3: \\((2-3)^2 = 1\\), \\((4-3)^2 = 1\\).\n3. Houses 9, 11, 16 → 12: \\((9-12)^2 = 9\\), \\((11-12)^2 = 1\\), \\((16-12)^2 = 16\\).\n4. J of run A = 0 + 2 + 26 = 28.\n5. Run B, wells 2, 10, 16. Houses 0, 2, 4 → 2: 4, 0, 4.\n6. Houses 9, 11 → 10: 1, 1.\n7. House 16 → 16: 0.\n8. J of run B = 8 + 2 + 0 = 10.\n\n**Answer:** J of run A = 28, J of run B = 10."
+  },
+  {
+   "k": "m",
+   "q": "Both runs stopped, so neither can improve by another step. What follows?",
+   "o": [
+    "k-means only finds a local minimum; run several inits and keep the lowest final J",
+    "Run A has a bug, since k-means always finds the global minimum",
+    "Pick the run with fewer iterations",
+    "Use more wells until J = 0, which is always best"
+   ],
+   "a": 0,
+   "why": "J is not convex, so where k-means ends depends on the init. Restart several times (same k) and keep the lowest J, or use k-means++, which picks far-apart starting centers more often. More wells is not a fix: with 6 wells for 6 houses J = 0, so J always drops as k grows. Pick k by the elbow of J vs k, not by the minimum J.",
+   "hints": [
+    "Same data, same k, different start, different end. Ask what kind of minimum k-means can stop at.",
+    "Check each option: Does k-means promise the global minimum? Does iteration count say anything about quality? Does adding wells until J = 0 give a useful answer?",
+    "Run A is not a bug (it converged correctly), and fewer iterations says nothing about J. 'More wells' always drives J to 0. That leaves the option about local minima and restarts."
+   ],
+   "steps": "Both runs converged, but to different answers.\n\n1. Each run stops when no assign or move step can lower J. That is a local minimum.\n2. Run A stops at J = 28 and run B at J = 10, so run A's minimum is not the global one.\n3. So k-means can get stuck depending on the start. The fix is to run several inits with the same k and keep the lowest final J (k-means++ also helps).\n\n**Answer:** k-means only finds a local minimum; run several inits and keep the lowest final J.\n- \"Run A has a bug\" is wrong: k-means does not promise the global minimum.\n- \"Pick the run with fewer iterations\" is wrong: iteration count says nothing about J.\n- \"Use more wells until J = 0\" is wrong: with 6 wells J = 0 always; choose k by the elbow."
+  },
+  {
+   "k": "insight",
+   "t": "**The recipe you derived:**\n\n1. Start from the given means µ̄(1), ..., µ̄(k).\n2. Assign each point to the mean with the smallest \\(\\lVert \\bar{x}^{(i)} - \\bar{\\mu}^{(j)} \\rVert^2\\), ties to the smaller j.\n3. Move each mean to the average of its points.\n4. Repeat until assignments stop changing; then \\(J = \\sum_i \\lVert \\bar{x}^{(i)} - \\bar{\\mu}^{(c_i)} \\rVert^2\\). J never goes up, but the result is only a local min (try several inits; choose k by the elbow, never by min J)."
+  }
+ ]
+}
