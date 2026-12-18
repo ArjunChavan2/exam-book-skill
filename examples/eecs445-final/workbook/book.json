@@ -1,26 +1,27 @@
 {
-  "title": "EECS 445 Final Exam Practice",
-  "course": "EECS 445",
-  "cover_lines": [
-    "EECS 445",
-    "Final Exam",
-    "Practice"
-  ],
-  "subtitle": "A recap and nine lessons · Lectures 15 to 26 · one midterm problem",
-  "search": "A study workbook for a machine learning final exam, drawn as a cloth-bound book that opens to a table of contents. Coloured index-tab dividers on the left and right pages jump between nine lessons, each with an idea, a recipe, cheat-sheet formulas, a worked example, and practice questions the reader answers and the page checks.",
-  "storage_key": "e445wb",
-  "lessons_dir": "..",
-  "short": [
-    "Recap",
-    "Kernels",
-    "Trees",
-    "Boosting",
-    "k-means",
-    "MLE",
-    "EM",
-    "VAE",
-    "Bayes net",
-    "RL"
-  ],
-  "intro_md": "# Before Thursday\n\n| | |\n|---|---|\n| **Final** | Thu Dec 17, 7:00 to 9:00 PM, 110 min |\n| **Allowed** | One 8.5×11 double-sided cheat sheet, simple scientific calculator |\n| **Given** | Algorithm appendix, same as the Sample Final |\n| **Scope** | Lecture 15 onward, plus one modified midterm problem |\n\n## Order of work\n\n1. Start with the **Recap** tab if logs, probability or derivatives feel rusty.\n2. Sit the Sample Final timed, then mark it.\n3. Open the lessons for the topics you missed first. Use the tabs on the page edges.\n4. In each lesson, work the discovery on the left page; the notes and practice unlock when you finish.\n5. Answer every practice question; the page checks it. Type fractions or expressions like `1/2 ln 3`, or a decimal rounded as shown next to the box (2 decimals; 3 significant figures for small numbers).\n6. Copy each lesson's *Formulas for the sheet* onto your cheat sheet, skipping what the appendix gives.\n\nA lesson's tab sits on the right edge until you pass it, then moves to the left. A ✓ on a tab means every question in it is correct."
+ "title": "EECS 445 Final Exam Practice",
+ "course": "EECS 445",
+ "cover_lines": [
+  "EECS 445",
+  "Final Exam",
+  "Practice"
+ ],
+ "subtitle": "A recap and nine lessons · Lectures 15 to 26 · one midterm problem",
+ "search": "A study workbook for a machine learning final exam, drawn as a cloth-bound book that opens to a table of contents. Coloured index-tab dividers on the left and right pages jump between nine lessons, each with an idea, a recipe, cheat-sheet formulas, a worked example, and practice questions the reader answers and the page checks.",
+ "storage_key": "e445wb",
+ "lessons_dir": "..",
+ "short": [
+  "Recap",
+  "Kernels",
+  "Trees",
+  "Boosting",
+  "k-means",
+  "MLE",
+  "EM",
+  "VAE",
+  "Bayes net",
+  "RL"
+ ],
+ "intro_md": "# Before Thursday\n\n| | |\n|---|---|\n| **Final** | Thu Dec 17, 7:00 to 9:00 PM, 110 min |\n| **Allowed** | One 8.5×11 double-sided cheat sheet, simple scientific calculator |\n| **Given** | Algorithm appendix, same as the Sample Final |\n| **Scope** | Lecture 15 onward, plus one modified midterm problem |\n\n## Order of work\n\n1. Start with the **Recap** tab if logs, probability or derivatives feel rusty.\n2. Sit the Sample Final timed, then mark it.\n3. Open the lessons for the topics you missed first. Use the tabs on the page edges.\n4. In each lesson, work the discovery on the left page; the notes and practice unlock when you finish.\n5. Answer every practice question; the page checks it. Type fractions or expressions like `1/2 ln 3`, or a decimal rounded as shown next to the box (2 decimals; 3 significant figures for small numbers).\n6. Copy each lesson's *Formulas for the sheet* onto your cheat sheet, skipping what the appendix gives.\n\nA lesson's tab sits on the right edge until you pass it, then moves to the left. A ✓ on a tab means every question in it is correct.",
+ "sheet_px": 9.2
 }

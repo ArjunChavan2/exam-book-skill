@@ -131,11 +131,16 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .gp .katex-display{margin:4px 0}
 .gp .side{position:absolute;top:1%;right:2%;font:600 10.5px "Red Hat Display",sans-serif;color:#5f6672;letter-spacing:.06em;text-transform:uppercase}
 .gp.over .side{color:#b3261e}.gp.over{outline:2px solid #b3261e}
+.appxbtn{right:150px}
+.appx .sheetbody{display:block;background:var(--paper);padding:6px 22px 18px}
+.appx .katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0}
 .sheetbody .empty{color:#5f6672;font-style:italic}
 .hints{margin-top:10px;display:grid;gap:6px}.hint{background:var(--soft);border-left:3px solid var(--acc);border-radius:4px;padding:6px 10px;font-size:15px}.hint>p{display:inline}.hint b{font:600 12.5px "Red Hat Display",sans-serif;color:var(--acc);margin-right:4px}
 .steps{margin-top:8px}.steps summary{cursor:pointer;font:600 13.5px "Red Hat Display",sans-serif;color:var(--acc)}
 </style></head><body>
 <button class="sheetbtn" id="sheetbtn" hidden aria-haspopup="dialog">Cheat sheet</button>
+<button class="sheetbtn appxbtn" id="appxbtn" hidden aria-haspopup="dialog">Exam appendix</button>
+<dialog class="sheet appx" id="appx" aria-label="Exam appendix"><div class="sheethead"><b>Exam appendix</b><button id="appxx" aria-label="Close exam appendix">Close</button></div><div class="sheetbody" id="appxbody"></div></dialog>
 <dialog class="sheet" id="sheet" aria-label="Cheat sheet"><div class="sheethead"><b>Cheat sheet</b><button id="sheetx" aria-label="Close cheat sheet">Close</button></div><div class="sheetbody" id="sheetbody"></div></dialog>
 <div class="stage">
 <div class="book" id="book">
@@ -279,8 +284,8 @@ function act(b){
   if (a === 'reset') { save(sk(l,'p'), {}); return rerender(); }
   if (a === 'dreset') { save(sk(l,'d'), {}); lesson(i); marks(); pl.scrollTop = 0; return; }
   if (a === 'missed') {
-    const st = load(sk(l,'p')), miss = l.ex.map((x,k)=>[x,k]).filter(([x,k]) => scored(x) && st[k]?.r !== 'ok').map(([x]) => '- ' + (x.q||'').split('\n')[0].slice(0,160));
-    const text = `${B.course} ${lab(l)} (${SHORT[i]}): ${miss.length} not yet correct\n` + miss.join('\n');
+    const st = load(sk(l,'p')), miss = l.ex.map((x,k)=>[x,k]).filter(([x,k]) => scored(x) && (st[k]?.r !== 'ok' || st[k]?.ever)).map(([x,k]) => '- ' + (x.q||'').split('\n')[0].slice(0,160) + (st[k]?.r === 'ok' ? '  (fixed later)' : ''));
+    const text = `${B.course} ${lab(l)} (${SHORT[i]}): ${miss.length} missed or needed hints\n` + miss.join('\n');
     const msg = document.getElementById('missed-msg');
     navigator.clipboard.writeText(text).then(() => msg.textContent = 'Copied. Paste it to Claude to go over them.', () => msg.textContent = text);
     return;
@@ -296,6 +301,7 @@ function act(b){
   if (a === 'reveal') s.r = 'rev';
   if (a === 'model') s.open = !s.open;
   if (a === 'self') s.r = b.dataset.ok === '1' ? 'ok' : 'rev';
+  if (s.r === 'bad' || s.r === 'rev' || a === 'hint') s.ever = 1;  // keep misses listed after they are fixed
   save(sk(l,set), st); rerender(j, set, !wasDone && discDone(l));
 }
 function rerender(j, set, unlocked){
@@ -343,12 +349,19 @@ addEventListener('keydown', e => {
 });
 addEventListener('hashchange', () => show(location.hash.slice(1), true));
 show(location.hash.slice(1)); marks();
+if (B.appendix) {   // given on the exam, so the cheat sheet need not repeat it
+  const b = document.getElementById('appxbtn'), d = document.getElementById('appx');
+  b.hidden = false;
+  b.onclick = () => { if (!d.dataset.done) { document.getElementById('appxbody').innerHTML = md(B.appendix); d.dataset.done = 1; } d.showModal(); };
+  document.getElementById('appxx').onclick = () => d.close();
+  d.addEventListener('click', e => { if (e.target === d) d.close(); });
+}
 if (B.sheet !== null && B.sheet !== undefined) {
   const btn = document.getElementById('sheetbtn'), dlg = document.getElementById('sheet');
   btn.hidden = false;
   const SIDES = ['Front', 'Back'];
   const newPage = (body, i) => { const p = document.createElement('div'); p.className = 'gp' + (i >= SIDES.length ? ' over' : '');
-    p.innerHTML = `<span class="side">${SIDES[i] || "Won't fit on the sheet"}</span><div class="gpin"></div>`; body.append(p); return p.querySelector('.gpin'); };
+    p.innerHTML = `<span class="side">${SIDES[i] || "Won't fit on the sheet"}</span><div class="gpin"></div>`; body.append(p); const g = p.querySelector('.gpin'); if (B.sheet_px) g.style.fontSize = B.sheet_px + 'px'; return g; };   // book.json sheet_px: smaller text as the sheet fills up
   const paginate = () => { const body = document.getElementById('sheetbody'); body.innerHTML = '';
     const src = document.createElement('div'); src.innerHTML = B.sheet.trim() ? md(B.sheet) : '<p class="empty">Empty for now. Ask Claude to add formulas as you learn them.</p>';
     let i = 0, cur = newPage(body, i);

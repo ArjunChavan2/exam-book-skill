@@ -21,6 +21,8 @@ assert len(tabs) <= 10, "tab column fits 10 lessons at most"
 
 sheet = BOOK / "cheatsheet.md"  # optional popup cheat sheet; absent = no button
 cfg["sheet"] = sheet.read_text() if sheet.exists() else None
+appx = BOOK / "appendix.md"  # optional popup of the exam's given appendix
+cfg["appendix"] = appx.read_text() if appx.exists() else None
 
 safe = lambda o: json.dumps(o).replace("</", "<\\/")  # keep </script> inside strings from closing the tag
 esc = lambda s: s.replace("&", "&amp;").replace('"', "&quot;").replace("<", "&lt;")
