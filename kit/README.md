@@ -31,7 +31,9 @@ First used for EECS 445 F26 final: `../eecs445/final-lessons/` (lessons) and `..
 
 ## Notes
 - Math: `$$...$$` display, `\(...\)` inline (KaTeX 0.16.11); a single `$` stays literal. Plain `x_j` outside math becomes a subscript. The answer box shows a live typeset preview.
-- Cheat sheet: `BOOK_DIR/cheatsheet.md` (markdown + math) shows as a floating "Cheat sheet" popup on 8.5×11 graph paper (Front, Back, then red "won't fit" pages); delete the file to hide the button. Start it empty and add to it as the student learns.
+- Cheat sheet: `BOOK_DIR/cheatsheet.md` (markdown + math) shows as a floating "Cheat sheet" popup on 8.5×11 graph paper (Front, Back, then red "won't fit" pages); delete the file to hide the button. Start it empty and add to it as the student learns. If it overflows the Back, set `"sheet_px": 9.5` (or smaller) in book.json; the default is 12.5.
+- Exam appendix: `BOOK_DIR/appendix.md` shows as an "Exam appendix" popup, so the sheet never repeats what the exam gives. No file, no button. Keep it out of public repos if it comes from a sample exam.
+- "Copy what I missed" lists items that were ever wrong, revealed or hinted, marking later fixes "(fixed later)"; Reset clears it.
 - Rounding: every numeric box says how far to round (2 dp, or 3 sig figs when |a| < 0.1; `dp` per field overrides) and accepts anything within half a unit of that place.
 - Answers are typed as numbers or expressions: `7/3`, `1/2 ln 3`, `2sqrt(2)`, `e^-1`, `log2(3)`. Tolerance per field (`tol`, default 0.001).
 - Everything from `## Traps` down in a lesson is replaced by the exercises, so traps are never shown with answers.
